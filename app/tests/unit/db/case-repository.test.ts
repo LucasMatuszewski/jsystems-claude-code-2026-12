@@ -124,6 +124,31 @@ describe("case lifecycle", () => {
     );
   });
 
+  it("decide during analysis fails with CASE_ANALYSING and leaves the case analysing", () => {
+    const caseId = repo.createCase(input);
+    repo.startAssessment(caseId, { trigger: "initial", photoId: null });
+    expect(() => repo.decide(caseId, { action: "override", decision: "reject", note: "wystarczająco długa notatka" })).toThrowError(
+      expect.objectContaining({ code: "CASE_ANALYSING" }),
+    );
+    expect(getCaseDetail(reader, caseId)!.case.status).toBe("analysing");
+  });
+
+  it("a closed case stays closed when a late finishAssessment or failAssessment arrives", () => {
+    const { caseId } = newReadyCase();
+    const late1 = repo.startAssessment(caseId, { trigger: "reassess", photoId: null }).assessmentId;
+    const late2 = repo.startAssessment(caseId, { trigger: "reassess", photoId: null }).assessmentId;
+    const raw = new DatabaseSync(tmp.path);
+    raw.prepare("UPDATE cases SET status = 'closed' WHERE id = ?").run(caseId); // closed by some other path while analysing
+    raw.close();
+    repo.finishAssessment(late1, { routingStatus: "requires_human" as never, routingReasons: [], flags: [] });
+    expect(getCaseDetail(reader, caseId)!.case.status).toBe("closed");
+    repo.failAssessment(late2, "agent", { code: "X", message: "y" });
+    const d = getCaseDetail(reader, caseId)!;
+    expect(d.case.status).toBe("closed");
+    expect(d.assessments.find((x) => x.id === late1)!.status).toBe("done");
+    expect(d.assessments.find((x) => x.id === late2)!.status).toBe("failed");
+  });
+
   it("unknown case fails with CASE_NOT_FOUND", () => {
     expect(() => repo.decide("nope", { action: "confirm" })).toThrowError(expect.objectContaining({ code: "CASE_NOT_FOUND" }));
     expect(new RepositoryError("CASE_NOT_FOUND", "x")).toBeInstanceOf(Error);

@@ -8,7 +8,7 @@ import { mapRow } from "./rows";
 
 /** The only module that opens the writer connection (ADR-003 D-302, TAC-05). */
 
-export type RepositoryErrorCode = "CASE_NOT_FOUND" | "CASE_CLOSED" | "NOT_CONFIRMABLE" | "NOTE_TOO_SHORT";
+export type RepositoryErrorCode = "CASE_NOT_FOUND" | "CASE_CLOSED" | "CASE_ANALYSING" | "NOT_CONFIRMABLE" | "NOTE_TOO_SHORT";
 
 export class RepositoryError extends Error {
   constructor(
@@ -245,7 +245,7 @@ export function createCaseRepository(dbPath: string) {
         db.prepare(
           "UPDATE assessments SET status = 'done', routing_status = ?, routing_reasons_json = ?, flags_json = ?, completed_at = ? WHERE id = ?",
         ).run(input.routingStatus, JSON.stringify(input.routingReasons), JSON.stringify(input.flags), ts, assessmentId);
-        db.prepare("UPDATE cases SET status = ?, updated_at = ? WHERE id = ?").run(input.routingStatus, ts, caseId);
+        db.prepare("UPDATE cases SET status = ?, updated_at = ? WHERE id = ? AND status != 'closed'").run(input.routingStatus, ts, caseId);
       });
     },
 
@@ -258,7 +258,7 @@ export function createCaseRepository(dbPath: string) {
         db.prepare("UPDATE assessments SET status = 'failed', failed_stage = ?, stage_outputs_json = ?, completed_at = ? WHERE id = ?").run(
           stage, JSON.stringify(merged), ts, assessmentId,
         );
-        db.prepare("UPDATE cases SET status = 'analysis_error', updated_at = ? WHERE id = ?").run(ts, caseId);
+        db.prepare("UPDATE cases SET status = 'analysis_error', updated_at = ? WHERE id = ? AND status != 'closed'").run(ts, caseId);
       });
     },
 
@@ -293,6 +293,7 @@ export function createCaseRepository(dbPath: string) {
         const c = getCaseRow(caseId);
         if (!c) throw new RepositoryError("CASE_NOT_FOUND", "Nie znaleziono zgłoszenia");
         if (c.status === "closed") throw new RepositoryError("CASE_CLOSED", "Zgłoszenie jest już zamknięte");
+        if (c.status === "analysing") throw new RepositoryError("CASE_ANALYSING", "Trwa analiza sprawy");
 
         const a = c.currentAssessmentId
           ? (db.prepare("SELECT id, proposal_json FROM assessments WHERE id = ?").get(c.currentAssessmentId) as

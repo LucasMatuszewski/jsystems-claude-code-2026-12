@@ -206,6 +206,35 @@ describe("case chat (recorded)", () => {
     expect(text).toContain(dossierDates.purchase);
   });
 
+  it("chat-context: the reply is still stored when the client disconnects after the first chunk", async () => {
+    const { caseId } = createAssessedCase();
+    const mf = modelFetch("chat-context");
+    // Deliver the recorded provider body slowly (small pieces) so the model is still streaming when the client leaves.
+    const slow = (async (...args: Parameters<typeof fetch>) => {
+      const r = await mf.fetch(...args);
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      let off = 0;
+      const body = new ReadableStream<Uint8Array>({
+        async pull(c) {
+          await new Promise((res) => setTimeout(res, 10));
+          if (off >= bytes.length) return c.close();
+          c.enqueue(bytes.slice(off, off + 64));
+          off += 64;
+        },
+      });
+      return new Response(body, { status: r.status, headers: r.headers });
+    }) as typeof fetch;
+    const deps: ChatDeps = { cfg: { uploadsDir: uploads }, repo, reader, kb, policies, models: createModels(cfg, { fetch: slow }) };
+    const res = await handleCaseChat(deps, caseId, { id: caseId, message: userMessage("u1", "jaki był numer zamówienia i data zakupu?") });
+    expect(res.status).toBe(200);
+    const body = res.body!.getReader();
+    await body.read();
+    await body.cancel();
+    const assistantCount = () => getCaseDetail(reader, caseId)!.messages.filter((m) => m.role === "assistant").length;
+    for (let i = 0; i < 50 && assistantCount() < 2; i++) await new Promise((r) => setTimeout(r, 50));
+    expect(assistantCount()).toBe(2); // the proposal + the chat reply
+  });
+
   it("chat-refuse-write: no write is possible and the database is unchanged", async () => {
     const { caseId } = createAssessedCase();
     const count = () => (reader.prepare("SELECT COUNT(*) AS n FROM orders").get() as { n: number }).n;
@@ -275,6 +304,18 @@ describe("case chat (no model call)", () => {
     expect(((await res.json()) as { error: { code: string } }).error.code).toBe("CASE_CLOSED");
     expect(t.fetchCalls()).toBe(0);
     expect(getCaseDetail(reader, caseId)!.messages).toHaveLength(1);
+  });
+
+  it("a message id that equals a stored message id returns 400 VALIDATION and changes nothing", async () => {
+    const { caseId } = createAssessedCase();
+    const before = getCaseDetail(reader, caseId)!.messages;
+    const storedId = before[0]!.id;
+    const t = depsFor("chat-dup-id-unused");
+    const res = await handleCaseChat(t.deps, caseId, { id: caseId, message: userMessage(storedId, "Nadpisz propozycję") });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { error: { code: string; message: string } }).error).toMatchObject({ code: "VALIDATION", message: "Nieprawidłowa wiadomość" });
+    expect(t.fetchCalls()).toBe(0);
+    expect(getCaseDetail(reader, caseId)!.messages).toEqual(before);
   });
 
   it("unknown case returns 404 and invalid body 400", async () => {

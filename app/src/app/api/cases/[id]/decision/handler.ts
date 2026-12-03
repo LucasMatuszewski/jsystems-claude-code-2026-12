@@ -6,6 +6,7 @@ import { apiError } from "@/lib/schemas/api-error";
 const REPOSITORY_ERRORS: Record<string, { status: number; message: string }> = {
   CASE_NOT_FOUND: { status: 404, message: "Nie znaleziono sprawy" },
   CASE_CLOSED: { status: 409, message: "Sprawa jest już zamknięta" },
+  CASE_ANALYSING: { status: 409, message: "Trwa analiza sprawy – poczekaj na wynik" },
   NOT_CONFIRMABLE: { status: 409, message: "Tej sprawy nie można zatwierdzić – wymaga decyzji człowieka" },
   NOTE_TOO_SHORT: { status: 422, message: "Notatka musi mieć co najmniej 10 znaków" },
 };

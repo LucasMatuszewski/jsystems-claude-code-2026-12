@@ -99,6 +99,8 @@ export async function handleCaseChat(deps: ChatDeps, caseId: string, body: unkno
   if (!detail) return fail(404, "CASE_NOT_FOUND", "Nie znaleziono sprawy");
   if (detail.case.status === "closed") return fail(409, "CASE_CLOSED", "Sprawa jest już zamknięta");
 
+  if (detail.messages.some((m) => m.id === incoming.id)) return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
+
   // At most one image per message; any other file part is refused.
   const parts = incoming.parts as Part[];
   const files = parts.filter((p) => p.type === "file");
@@ -173,6 +175,9 @@ export async function handleCaseChat(deps: ChatDeps, caseId: string, body: unkno
     abortSignal: AbortSignal.timeout(STEP_TIMEOUT_MS),
     maxRetries: 2,
   });
+
+  // Consume the stream on the server (no await) so onEnd runs and the reply is stored even if the client disconnects.
+  void result.consumeStream();
 
   return createUIMessageStreamResponse({
     stream: toUIMessageStream({

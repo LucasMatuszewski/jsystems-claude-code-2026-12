@@ -93,7 +93,7 @@ export type ProposalContext = {
 };
 
 const DATE_RE = /\d{4}-\d{2}-\d{2}/g;
-const COUNT_RE = /(?<![\d-])(\d+)\s*(?:dni|dnia|dzień|dzien|miesięcy|miesiące|miesiąca)(?![\p{L}])/gu;
+const COUNT_RE = /(?<![\d-])(\d+)\s*(dni|dnia|dzień|dzien|miesięcy|miesiące|miesiąca)(?![\p{L}])/gu;
 
 function confidentJev(jev: JevJudgment[] | null, key: JevQuestionKey): JevJudgment | undefined {
   return jev?.find((j) => j.key === key && j.status === "confident");
@@ -139,15 +139,19 @@ export function checkProposal(p: Proposal, ctx: ProposalContext): { ok: boolean;
     if (!allowedDates.has(date)) add("FOREIGN_DATE", `date ${date} is not a computed or history date`);
   }
 
-  const allowedNumbers = new Set<number>([d.daysSincePurchase, 14, 24]);
-  if (d.returnDaysLeft >= 0) allowedNumbers.add(d.returnDaysLeft);
-  if (d.warrantyDaysLeft >= 0) allowedNumbers.add(d.warrantyDaysLeft);
-  const seen = new Set<number>();
+  // Day counts: computed values and the 14-day window; month counts: only the 24-month warranty.
+  const allowedDays = new Set<number>([d.daysSincePurchase, 14]);
+  if (d.returnDaysLeft >= 0) allowedDays.add(d.returnDaysLeft);
+  if (d.warrantyDaysLeft >= 0) allowedDays.add(d.warrantyDaysLeft);
+  const allowedMonths = new Set<number>([24]);
+  const seen = new Set<string>();
   for (const m of text.matchAll(COUNT_RE)) {
     const n = Number(m[1]);
-    if (!allowedNumbers.has(n) && !seen.has(n)) {
-      seen.add(n);
-      add("WRONG_NUMBER", `number ${n} does not match any computed value`);
+    const months = m[2]!.startsWith("miesi");
+    const key = `${months ? "m" : "d"}${n}`;
+    if (!(months ? allowedMonths : allowedDays).has(n) && !seen.has(key)) {
+      seen.add(key);
+      add("WRONG_NUMBER", `number ${n} ${months ? "months" : "days"} does not match any computed value`);
     }
   }
 
@@ -250,7 +254,8 @@ export function route(input: RoutingInput): RoutingResult {
 
   if (jev) {
     for (const j of jev) {
-      if (j.key === "description_injection") continue;
+      // description_injection only feeds the injection flag when unsure, but a refusal always goes to a human (ADR-002 3.4).
+      if (j.key === "description_injection" && j.status !== "refusal") continue;
       if (j.status === "low_confidence") human.push({ code: "JEV_LOW_CONFIDENCE", questionKey: j.key });
       if (j.status === "refusal") human.push({ code: "JEV_REFUSAL", questionKey: j.key });
     }

@@ -122,6 +122,23 @@ describe("checkProposal", () => {
     it.each(["13 miesięcy", "3 miesiące", "7 dnia", "9 dzień"])("wrong %s", (t) => {
       expect(codes(rproposal({ message_markdown_pl: msg(`Okres ${t}.`) }), rc)).toEqual(["WRONG_NUMBER"]);
     });
+    describe("units are checked (14 only as days, 24 only as months)", () => {
+      const r12 = returnRules({ form: form("2026-06-19"), order: null });
+      const c12 = ctx({ caseType: "return", rules: r12, jev: null });
+      it("days since purchase is 12 in this fixture", () => {
+        expect(r12.dates.daysSincePurchase).toBe(12);
+      });
+      it.each([
+        ["zakup 24 dni temu", ["WRONG_NUMBER"]],
+        ["24 miesiące gwarancji", []],
+        ["okres 14 dni", []],
+        ["okres 14 miesięcy", ["WRONG_NUMBER"]],
+        ["zakup 12 dni temu", []],
+        ["zakup 12 miesięcy temu", ["WRONG_NUMBER"]],
+      ])("%s", (t, expected) => {
+        expect(codes(rproposal({ message_markdown_pl: msg(t) }), c12)).toEqual(expected);
+      });
+    });
     it("allows return days left >= 0 and not a negative one", () => {
       const inWindow = returnRules({ form: form("2026-06-25"), order: null });
       expect(inWindow.dates.returnDaysLeft).toBe(8);

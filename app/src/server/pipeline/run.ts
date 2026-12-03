@@ -238,7 +238,7 @@ export async function runPipeline(
       const state = buildState({
         caseType,
         reasonCategory: reason,
-        descriptionUntrusted: c.description,
+        descriptionUntrusted,
         product: { name: productName, category: c.category, hasCard: productId !== null && deps.kb.getCardForProduct(productId) !== null },
         rules,
         knownIssue: entry,
@@ -298,6 +298,7 @@ export async function runPipeline(
       const dossier = buildDossier({
         caseType,
         reasonCategory: reason,
+        // The added information has its own dossier field (added_information_untrusted).
         descriptionUntrusted: c.description,
         product: {
           id: productId,
@@ -355,9 +356,12 @@ export async function runPipeline(
         check: res.check,
       };
       deps.repo.saveStage(assessmentId, "agent", out);
-      deps.repo.appendMessages(caseId, [
-        buildProposalMessage(res.proposal, res.check, { id: `msg_${uuidv7()}`, assessmentId, seq: assessment.seq }),
-      ]);
+      // The case may have been closed by a human decision while the agent was working: no proposal after the decision.
+      if (getCaseDetail(deps.reader, caseId)?.case.status !== "closed") {
+        deps.repo.appendMessages(caseId, [
+          buildProposalMessage(res.proposal, res.check, { id: `msg_${uuidv7()}`, assessmentId, seq: assessment.seq }),
+        ]);
+      }
       deps.repo.finishAssessment(assessmentId, { routingStatus: final.status, routingReasons: final.reasons, flags: final.flags });
       safeEmit({ type: "stage", stage: "agent", status: "done" });
       safeEmit({ type: "done", caseId, status: final.status });

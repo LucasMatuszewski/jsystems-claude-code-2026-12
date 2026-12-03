@@ -1,3 +1,4 @@
+import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PipelineEventSchema, type PipelineEvent } from "@/lib/schemas/pipeline-event";
 import { getCaseDetail } from "@/server/db/read-queries";
@@ -172,6 +173,9 @@ describe("pipeline (recorded)", () => {
     expect(d.messages.map((m) => m.role)).toEqual(["assistant", "user", "assistant"]);
     const dossier = d.assessments[1]!.dossier as { added_information_untrusted: string | null };
     expect(dossier.added_information_untrusted).toBe(info);
+    // PRD 4.5 step 4 / AC-39: the added information is what Jev receives with the description
+    const jevState = (d.assessments[1]!.stageOutputs as { jev: { state: { case: { customer_description_untrusted: string } } } }).jev.state;
+    expect(jevState.case.customer_description_untrusted).toContain(info);
     expect((d.assessments[0]!.dossier as { added_information_untrusted: string | null }).added_information_untrusted).toBeNull();
 
     async function runInitial0(dd: PipelineDeps) {
@@ -179,6 +183,34 @@ describe("pipeline (recorded)", () => {
       await runPipeline(dd, { caseId, assessmentId, mode: "initial" }, () => undefined);
       return { caseId, assessmentId };
     }
+  });
+});
+
+describe.skipIf(capture)("pipeline finishing after the case was closed (replay of the happy recording)", () => {
+  it("adds no proposal message and does not reopen the case", async () => {
+    const mf = modelFetch("pipeline-complaint-happy");
+    let closed = false;
+    let caseIdForClose = "";
+    const closing: typeof fetch = async (input, init) => {
+      if (!closed && caseIdForClose) {
+        closed = true;
+        const raw = new DatabaseSync(env.db.path);
+        raw.prepare("UPDATE cases SET status = 'closed' WHERE id = ?").run(caseIdForClose);
+        raw.close();
+      }
+      return mf.fetch(input, init);
+    };
+    const deps = depsFor(closing);
+    const { caseId, assessmentId } = await newCase(deps);
+    caseIdForClose = caseId;
+    await runPipeline(deps, { caseId, assessmentId, mode: "initial" }, () => undefined);
+    await mf.done();
+
+    const d = getCaseDetail(deps.reader, caseId)!;
+    expect(closed).toBe(true);
+    expect(d.case.status).toBe("closed");
+    expect(d.assessments[0]!.status).toBe("done");
+    expect(d.messages).toHaveLength(0);
   });
 });
 

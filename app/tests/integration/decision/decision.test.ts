@@ -105,6 +105,16 @@ describe("handleDecision", () => {
     expect(res.json).toMatchObject({ error: { code: "CASE_CLOSED" } });
   });
 
+  it("a decision while the case is analysing returns 409 CASE_ANALYSING", async () => {
+    const caseId = createAssessedCase("requires_human", "accept");
+    repo.startAssessment(caseId, { trigger: "reassess", photoId: null });
+
+    const res = await handleDecision(repo, caseId, { action: "override", decision: "reject", note: "wystarczająco długa notatka" });
+
+    expect(res.status).toBe(409);
+    expect(res.json).toMatchObject({ error: { code: "CASE_ANALYSING", message: "Trwa analiza sprawy – poczekaj na wynik" } });
+  });
+
   it("unknown case id returns 404", async () => {
     const res = await handleDecision(repo, UNKNOWN_CASE_ID, { action: "confirm" });
 

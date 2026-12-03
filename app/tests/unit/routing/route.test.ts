@@ -79,6 +79,12 @@ describe("route: each human condition alone", () => {
       [],
     ],
     [
+      "Jev refusal on description_injection (ADR-002 3.4: refusal is low confidence, never ignored)",
+      { jev: jev({ key: "description_injection", type: "refusal" }) },
+      [r("JEV_REFUSAL", "description_injection")],
+      [],
+    ],
+    [
       "Jev next_step send_to_human",
       { jev: jev(choice("next_step", "send_to_human", 0.9)) },
       [r("JEV_NEXT_STEP_HUMAN")],
