@@ -1,0 +1,120 @@
+{
+  "$source": "https://jsystems.pl/ (extracted 2026-12-03 with Playwright CLI, headed Chrome, cookies rejected)",
+  "colors": {
+    "brand": {
+      "primary": "#800000",
+      "primaryBright": "#C00000",
+      "logoRed": "#ED1C24",
+      "logoGrey": "#656263",
+      "accentBlue": "#1976D2",
+      "accentBlueDark": "#1565C0",
+      "warning": "#EDC82B",
+      "warningOrange": "#F57F17",
+      "error": "#FF7A7A",
+      "success": "#2E7D32",
+      "successBright": "#4CAF50",
+      "successLight": "#8FD694"
+    },
+    "background": {
+      "default": "#FFFFFF",
+      "light": "#F5F5F5",
+      "dark": "#0B0F1A",
+      "darkSurface": "#111827",
+      "darkCode": "#0D1117",
+      "black": "#000000",
+      "promoBar": "rgba(128, 0, 0, 0.92)",
+      "successTint": "#E8F5E9",
+      "warningTint": "#FFF8E1",
+      "infoTint": "rgba(0, 110, 233, 0.1)",
+      "glass": "rgba(255, 255, 255, 0.15)",
+      "glassSubtle": "rgba(255, 255, 255, 0.06)",
+      "overlay": "rgba(0, 0, 0, 0.45)",
+      "heroPillGradient": "linear-gradient(135deg, #E0E0E0, #F5F5F5, #E0E0E0)"
+    },
+    "text": {
+      "primary": "#000000",
+      "body": "#141414",
+      "input": "#333333",
+      "secondary": "#B5B5B5",
+      "onDark": "#FFFFFF",
+      "onDarkHeading": "#F0F0F0",
+      "onDarkMuted": "rgba(255, 255, 255, 0.6)",
+      "onDarkSubtle": "rgba(255, 255, 255, 0.5)",
+      "onDarkStrong": "rgba(255, 255, 255, 0.85)",
+      "link": "#800000",
+      "price": "#FF7A7A"
+    },
+    "border": {
+      "light": "#E6E6E6",
+      "onDark": "rgba(255, 255, 255, 0.3)",
+      "onDarkSubtle": "rgba(255, 255, 255, 0.15)"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": "\"Poppins\", \"Poppins Fallback\", Arial, sans-serif",
+      "icons": "\"Font Awesome 6 Free\""
+    },
+    "fontSource": "https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap",
+    "fontWeights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700, "extrabold": 800, "black": 900 },
+    "fontSize": {
+      "xxs": "9px",
+      "sm": "14px",
+      "base": "16px",
+      "md": "18px",
+      "lg": "22px",
+      "xl": "26px",
+      "2xl": "32px",
+      "3xl": "34px",
+      "4xl": "42px"
+    },
+    "lineHeight": { "tight": "1.25", "base": "1.3", "relaxed": "1.6" },
+    "letterSpacing": { "normal": "normal", "slight": "0.5px", "badge": "1.5px", "motto": "4px" }
+  },
+  "spacing": {
+    "1": "4px", "2": "8px", "3": "12px", "4": "16px",
+    "5": "20px", "6": "24px", "7": "28px", "8": "32px",
+    "10": "40px", "12": "50px", "15": "60px", "22": "90px"
+  },
+  "borderRadius": {
+    "none": "0px",
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "20px",
+    "pill": "50px",
+    "circle": "50%"
+  },
+  "shadows": {
+    "button": "0 4px 20px rgba(0, 0, 0, 0.2)",
+    "buttonStrong": "0 4px 25px rgba(0, 0, 0, 0.25)",
+    "buttonBrand": "0 4px 25px rgba(128, 0, 0, 0.3)",
+    "iconButton": "0 4px 14px rgba(0, 0, 0, 0.12)"
+  },
+  "components": {
+    "button": {
+      "primary": { "backgroundColor": "#800000", "color": "#FFFFFF", "padding": "14px 50px", "borderRadius": "50px", "fontSize": "20px", "fontWeight": 700, "border": "1px solid #800000", "boxShadow": "0 4px 25px rgba(128, 0, 0, 0.3)" },
+      "secondary": { "backgroundColor": "#FFFFFF", "color": "#800000", "padding": "12px 35px", "borderRadius": "50px", "fontSize": "17px", "fontWeight": 600 },
+      "secondaryCompact": { "backgroundColor": "#FFFFFF", "color": "#800000", "padding": "10px 28px", "borderRadius": "50px", "fontSize": "15px", "fontWeight": 700, "boxShadow": "0 4px 20px rgba(0, 0, 0, 0.2)" },
+      "outlineOnDark": { "backgroundColor": "transparent", "color": "#FFFFFF", "padding": "14px 50px", "borderRadius": "50px", "fontSize": "24px", "fontWeight": 600, "border": "1px solid #FFFFFF" },
+      "accentBlue": { "background": "linear-gradient(135deg, #1565C0, #1976D2, #1565C0)", "color": "#FFFFFF", "padding": "22px 60px", "borderRadius": "50px", "fontSize": "22px", "fontWeight": 800 },
+      "searchSubmit": { "backgroundColor": "#800000", "color": "#FFFFFF", "padding": "16px 30px", "borderRadius": "0px", "fontSize": "16px", "fontWeight": 700 },
+      "iconCircle": { "backgroundColor": "#FFFFFF", "color": "#800000", "borderRadius": "50%", "border": "1px solid #E6E6E6", "boxShadow": "0 4px 14px rgba(0, 0, 0, 0.12)" }
+    },
+    "promoBar": { "backgroundColor": "rgba(128, 0, 0, 0.92)", "color": "#FFFFFF", "padding": "11px 24px", "fontSize": "17px", "fontWeight": 700, "letterSpacing": "0.5px" },
+    "header": { "backgroundColor": "transparent (over hero)", "padding": "20px 50px", "fontSize": "16px", "logoFilterOnDark": "brightness(0) invert(1)" },
+    "nav": { "color": "#000000", "activeColor": "#800000", "fontSize": "18px", "fontWeight": 700 },
+    "badge": {
+      "hot": { "background": "linear-gradient(135deg, #800000, #C00000)", "color": "#FFFFFF", "padding": "2px 7px", "borderRadius": "4px", "fontSize": "9px", "fontWeight": 700, "letterSpacing": "0.8px" },
+      "glass": { "backgroundColor": "rgba(255, 255, 255, 0.15)", "color": "#FFFFFF", "padding": "12px 28px", "borderRadius": "50px", "border": "1px solid rgba(255, 255, 255, 0.3)", "fontSize": "18px", "fontWeight": 700, "letterSpacing": "1.5px", "textTransform": "uppercase" },
+      "success": { "backgroundColor": "#E8F5E9", "color": "#2E7D32", "borderRadius": "50px" }
+    },
+    "heroMotto": { "background": "#800000 pill with silver gradient text", "textGradient": "linear-gradient(135deg, #E0E0E0, #F5F5F5, #E0E0E0)", "fontSize": "25.6px", "fontWeight": 900, "letterSpacing": "4px", "textTransform": "uppercase", "borderRadius": "50px" },
+    "darkSection": { "backgroundColor": "#0B0F1A", "headingColor": "#F0F0F0", "headingSize": "32px", "headingWeight": 800 },
+    "card": { "backgroundColor": "#111827", "borderRadius": "16px", "titleColor": "#F5F5F5", "titleSize": "18px", "titleWeight": 700 },
+    "contactSection": { "backgroundColor": "#800000", "padding": "90px 20px", "headingColor": "#FFFFFF", "headingSize": "34px", "headingWeight": 800 },
+    "input": { "color": "#333333", "fontSize": "14px", "fontWeight": 500, "padding": "8px 14px", "borderRadius": "50px", "backgroundColor": "#FFFFFF" },
+    "price": { "color": "#FF7A7A", "fontSize": "19px", "fontWeight": 800 }
+  }
+}

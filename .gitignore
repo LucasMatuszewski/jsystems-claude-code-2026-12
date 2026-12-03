@@ -32,6 +32,15 @@ playwright/.cache/
 
 # Private agent briefs and Java build artifacts
 .agent-briefs/
+# Briefs of the decision-copilot implementation plan are reviewed and committed
+!docs/.agent-briefs/
+# App runtime data (SQLite files, uploaded photos) and eval reports
+app/data/
+app/eval/reports/
 **/target/
 *.class
 /.idea
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Skills installed locally from skills-lock.json (restore with the skills CLI)
+.agents/skills/
