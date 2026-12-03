@@ -91,6 +91,11 @@ describe("checkProposal", () => {
       expect(codes(p, ctx({ historyDates: ["2025-12-24"] }))).toEqual([]);
       expect(codes(p, ctx())).toEqual(["FOREIGN_DATE"]);
     });
+    it("allows the known-issue batch window dates the agent is told to quote", () => {
+      const p = proposal({ message_markdown_pl: msg("Partia od 2025-10-01 do 2026-02-28 jest objęta znaną wadą.") });
+      expect(codes(p, ctx({ knownIssueDates: ["2025-10-01", "2026-02-28"] }))).toEqual([]);
+      expect(codes(p, ctx())).toEqual(["FOREIGN_DATE", "FOREIGN_DATE"]);
+    });
   });
 
   const rproposal = (over: Partial<Parameters<typeof proposal>[0]> = {}) =>

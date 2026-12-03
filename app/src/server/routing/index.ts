@@ -88,6 +88,8 @@ export type ProposalContext = {
   rules: RulesOutput;
   jev: JevJudgment[] | null;
   historyDates: string[];
+  /** Batch window dates of the product's known issue (from the card); the agent is told to quote them. */
+  knownIssueDates?: string[];
 };
 
 const DATE_RE = /\d{4}-\d{2}-\d{2}/g;
@@ -130,6 +132,7 @@ export function checkProposal(p: Proposal, ctx: ProposalContext): { ok: boolean;
     d.returnDeadline,
     d.warrantyEndDate,
     ...ctx.historyDates,
+    ...(ctx.knownIssueDates ?? []),
   ]);
   const text = p.message_markdown_pl;
   for (const date of new Set(text.match(DATE_RE) ?? [])) {

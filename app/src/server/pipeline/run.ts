@@ -327,7 +327,13 @@ export async function runPipeline(
       const res = await proposeWithCheck(deps.models, dossier, {
         policyMarkdown: caseType === "return" ? deps.policies.returns : deps.policies.complaints,
         cardMarkdown: productId !== null ? deps.kb.cardMarkdown(productId) : null,
-        checkContext: { caseType, rules, jev: classified, historyDates: history.items.map((h) => h.date) },
+        checkContext: {
+          caseType,
+          rules,
+          jev: classified,
+          historyDates: history.items.map((h) => h.date),
+          knownIssueDates: [entry?.batchWindow?.from, entry?.batchWindow?.to].filter((x): x is string => typeof x === "string"),
+        },
       });
       const violations: Violation[] = res.check.violations;
       const final = route({
