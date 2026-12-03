@@ -1,4 +1,3 @@
-import type { Route } from "next";
 import Link from "next/link";
 import { CaseFilters } from "@/components/cases/case-filters";
 import { CaseTable } from "@/components/cases/case-table";
@@ -26,7 +25,7 @@ export default async function CasesPage({ searchParams }: PageProps<"/cases">) {
         <h1 className="text-[32px] font-bold text-brand-primary">Sprawy</h1>
         <Button
           nativeButton={false}
-          render={<Link href={"/cases/new" as Route} />}
+          render={<Link href="/cases/new" />}
           className="h-10 rounded-full px-8 font-bold shadow-[0_4px_25px_rgba(128,0,0,0.3)]"
         >
           Nowa sprawa
