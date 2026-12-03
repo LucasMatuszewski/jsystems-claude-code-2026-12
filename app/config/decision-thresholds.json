@@ -1,0 +1,8 @@
+{
+  "noul": { "yes_min": 0.7, "no_max": 0.3 },
+  "choice": {
+    "recommended_decision": { "min": 0.67 },
+    "next_step": { "min": 0.67 }
+  },
+  "injection": { "flag_min": 0.5 }
+}
