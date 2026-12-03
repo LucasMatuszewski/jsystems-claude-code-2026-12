@@ -128,14 +128,8 @@ describe("route: each human condition alone", () => {
       [],
     ],
     [
-      "photo shows no device",
-      { image: { ...GOOD_IMAGE, shows_device: false } },
-      [r("PHOTO_UNUSABLE_NO_INFO_REQUEST")],
-      [],
-    ],
-    [
-      "complaint photo does not show the reported problem",
-      { image: { ...GOOD_IMAGE, complaint: { ...GOOD_IMAGE.complaint!, shows_reported_problem: false } } },
+      "photo shows neither the device nor the reported problem (PRD 11.4)",
+      { image: { ...GOOD_IMAGE, shows_device: false, complaint: { ...GOOD_IMAGE.complaint!, shows_reported_problem: false } } },
       [r("PHOTO_UNUSABLE_NO_INFO_REQUEST")],
       [],
     ],
@@ -226,12 +220,19 @@ describe("route: details", () => {
     expect(route(input({ jev: jev(noul("user_caused_damage", 0.9)) })).reasons).toEqual([]);
   });
 
+  it("complaint photo shows the device but not the reported problem (e.g. battery) is not routed (PRD 11.4)", () => {
+    const out = route(input({ image: { ...GOOD_IMAGE, complaint: { ...GOOD_IMAGE.complaint!, shows_reported_problem: false } } }));
+    expect(out.status).toBe("ready_to_confirm");
+    expect(out.reasons).toEqual([]);
+  });
+
   it("photo checks: no image, return photo, return unusable", () => {
     expect(route(input({ image: null })).reasons).toEqual([]);
     const retImg: ImageDescription = { ...GOOD_IMAGE, complaint: null, return: { signs_of_use_or_damage: false, complete: "yes", original_box: "yes", resellable_as_new: true } };
     const base = { caseType: "return" as const, reasonCategory: "changed mind" as const, rules: returnRules() };
     expect(route(input({ ...base, image: retImg })).reasons).toEqual([]);
     expect(route(input({ ...base, image: { ...retImg, photo_usable: false } })).reasons).toEqual([r("PHOTO_UNUSABLE_NO_INFO_REQUEST")]);
+    expect(route(input({ ...base, image: { ...retImg, shows_device: false } })).reasons).toEqual([r("PHOTO_UNUSABLE_NO_INFO_REQUEST")]);
     // complaint photo with null complaint section does not trigger by itself
     expect(route(input({ image: { ...GOOD_IMAGE, complaint: null } })).reasons).toEqual([]);
   });

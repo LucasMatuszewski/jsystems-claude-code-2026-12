@@ -198,8 +198,11 @@ export type RoutingResult = {
 
 function photoUnusable(image: ImageDescription | null, caseType: CaseType): boolean {
   if (!image) return false;
-  if (!image.photo_usable || !image.shows_device) return true;
-  return caseType === "complaint" && image.complaint?.shows_reported_problem === false;
+  if (!image.photo_usable) return true;
+  // PRD 11.4: the photo shows neither the device nor the reported problem. Many reported problems
+  // (battery, performance, connectivity) cannot be seen in a photo, so a visible device is enough.
+  if (caseType === "complaint" && image.complaint) return !image.shows_device && !image.complaint.shows_reported_problem;
+  return !image.shows_device;
 }
 
 export function route(input: RoutingInput): RoutingResult {
