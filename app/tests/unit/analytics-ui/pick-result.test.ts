@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCell, pickResult } from "@/components/analytics/pick-result";
+import { formatCell, NOT_ALLOWED_MESSAGE as NOT_ALLOWED, pickResult } from "@/components/analytics/pick-result";
 
 const ok = (sql: string, rows: Record<string, unknown>[], truncated = false) => ({
   type: "tool-runSql",
@@ -25,10 +25,20 @@ describe("pickResult", () => {
     expect(r.failures).toEqual(["Poprawiono zapytanie"]);
     expect(r.failed).toBe(false);
   });
-  it("reports failure with error text when no ok result", () => {
-    const r = pickResult([bad("rejected", "tylko SELECT")]);
+  it("shows a fixed 'not allowed' message for a rejected query", () => {
+    const r = pickResult([bad("rejected", "Dozwolone są tylko zapytania SELECT")]);
     expect(r.table).toBeNull();
-    expect(r.failures).toEqual(["tylko SELECT"]);
+    expect(r.failures).toEqual([NOT_ALLOWED]);
+    expect(r.failed).toBe(true);
+  });
+  it("keeps the 'not allowed' message even when a later query succeeds", () => {
+    const r = pickResult([bad("rejected", "x"), bad("error", "no such column"), ok("SELECT 1", [{ a: 1 }])]);
+    expect(r.failures).toEqual([NOT_ALLOWED, "Poprawiono zapytanie"]);
+  });
+  it("reports failure with error text when no ok result", () => {
+    const r = pickResult([bad("error", "no such column")]);
+    expect(r.table).toBeNull();
+    expect(r.failures).toEqual(["no such column"]);
     expect(r.failed).toBe(true);
   });
   it("flags limit status", () => {
