@@ -699,7 +699,14 @@ Example MCP Config (it's standard, similar for all MCPs):
 
 ### Sub-Agents
 
-Main agent can delegate tasks to sub-agents (often specialized), to focus on orchestration, minimize context window bloat and work in parallel (often faster).
+**Mental model - explain it on day 1, before CLAUDE.md and skills:**
+
+- **Agent** = a model with agency: it plans, uses tools and works towards a goal over many steps. Every Claude Code session is an agent. You talk to this main agent (the orchestrator) all the time.
+- **Subagents** are ad hoc workers. The orchestrator writes a brief, gives the role for that task (backend, frontend, QA, research) and gets only the result back. You rarely talk to them. Their own context keeps the main context small and lets independent work run in parallel.
+- **Custom subagent definitions** (`.claude/agents/*.md`) are only for work you delegate repeatedly with the same instructions, model or tool limits. A fixed catalogue of role agents (frontend-dev, backend-dev, QA), as in custom GPTs, Gems or Microsoft 365 Copilot agents, is the old pattern.
+- **Skills** hold reusable knowledge and procedures. They load on demand in the main agent, and a subagent definition can preload them (`skills` field).
+- **Agent Teams** (experimental) are a different pattern: teammates take tasks from a shared list and message each other, like a scrum team, at a much higher token cost: [Agent Teams vs Subagents](https://code.claude.com/docs/en/agent-teams)
+
 
 - In most popular tools:
   - Claude Code: [Create custom subagents - Claude Code Docs](https://code.claude.com/docs/en/sub-agents)

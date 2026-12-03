@@ -4,7 +4,7 @@
 
 This is a **course project** for the "Claude Code - od zera do zespołu agentów AI" training organized by JSystems, 3 days (2-4 December 2026), remote on cloud VMs. The primary taught tool is Claude Code CLI on prepared Windows Server 2025 VMs (8 vCPU, 16 GB RAM, PowerShell 7, no WSL). Claude Desktop and Claude Code on the web are covered modes; Codex and GitHub Copilot are comparisons. The course project is AI Chat: TypeScript, Vercel AI SDK, streamed replies and React useChat; participants may build the backend in their own stack (for example Java with Spring Boot) when their ADR says so. Participants agree detailed requirements live in docs/PRD.md and technical choices in docs/ADR/. Greenfield work starts from the empty scaffold and defines the product live; legacy work uses a separate clone of the original application. Its domain, stack and architecture come from the real task and inspected sources, not historical course examples: research → application or feature PRD → ADR → implementation with agents.
 
-This is the **unsolved starting repository** for the course; implementation and detailed decisions are made live with the group. The course hub is https://devpowers.com/szkolenia/jsystems/claude-code-2026-12/. The be-developer, fe-developer and qa-engineer examples under course-materials/agent-configs/claude/ are inert; participants define their own agents during the sub-agents exercise.
+This is the **unsolved starting repository** for the course; implementation and detailed decisions are made live with the group. The course hub is https://devpowers.com/szkolenia/jsystems/claude-code-2026-12/. The be-developer, fe-developer and qa-engineer files under course-materials/agent-configs/claude/ are inert examples of custom definitions. By default the main agent delegates to ad hoc subagents and sets each role in the brief; a custom definition is only for a recurring role.
 
 Chat in Polish unless the user asks for another language. Repository documentation uses English unless another project language is agreed. The trainer chooses the teaching language separately. This is a greenfield scaffold, not an agreed product specification. For a legacy-led course, keep materials separate and work in the original application clone; adapt these instructions to its actual stack and verification commands.
 
@@ -86,9 +86,9 @@ Verify only the scope relevant to your change. If the change affects runtime beh
 **Test Strategy:**
 | Type | Mocks | Who |
 |---|---|---|
-| Unit | All deps | be/fe-dev |
-| Integration | Only external LLM API | be-dev |
-| E2E | NOTHING (real stack) | qa-engineer |
+| Unit | All deps | backend/frontend task |
+| Integration | Only external LLM API | backend task |
+| E2E | NOTHING (real stack) | QA task |
 
 **Verification:** For runtime changes, start the real application and finish with Manual QA. Record compilation/build, test execution and startup as separate checks, including discovery counts and skips. A successful build or E2E run alone does not establish that the app works. Documentation-only changes use diff, link and consistency checks and do not require application startup. Fix errors and warnings introduced by the change; report pre-existing failures without hiding them.
 
