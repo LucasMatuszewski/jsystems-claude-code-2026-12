@@ -10,13 +10,13 @@ Paths relative to the repo root.
 `docs/qa/phase-1-manual-qa.md`, `docs/qa/screenshots/phase-1/**` (PNG, 1440×900 unless a full-page shot is needed; name them `NN-screen-state.png`).
 
 ## Setup
-From `app/`: use a dedicated database and uploads dir so the course DB stays clean — `$env:DATABASE_PATH="data/qa.db"; $env:UPLOADS_DIR="data/qa-uploads"; node scripts/db-setup.mjs` is not parameterised by env? check `scripts/db-setup.mjs` / `npm run db:setup` for how `DATABASE_PATH` is honoured; then `npm run dev -- -p 3600` with the same env. Do not run `npm run test:preflight`. Real-model budget for this session: at most 8 pipeline runs and 10 chat turns (≈ $0.15). Stop the server at the end.
+From `app/` in PowerShell, use a dedicated database and uploads dir so the course DB stays clean: `$env:DATABASE_PATH="data/qa.db"; $env:UPLOADS_DIR="data/qa-uploads"; npm run db:setup` (the setup script honours `DATABASE_PATH`), then `npm run dev -- -p 3600` in the same shell. Do not run `npm run test:preflight`. Real-model budget for this session: at most 8 pipeline runs and 10 chat turns (about $0.15). Stop the server at the end.
 
 ## Checklist (cover every line; screenshot each state)
 1. `/cases` empty state; after cases exist: table, both filters (use the dropdowns by clicking), filter with no match.
 2. `/cases/new`: empty-submit errors; complaint without description; purchase date after the business date; unknown order number; multi-item order with the item picker; single-item order autofill; mismatch warnings (date, model, category, non-completed order); oversize/unsupported photo message if you can produce one with an example file (do not create new image files; skip if not possible and say so).
 3. Pipeline progress mid-run and the landing on the case view.
-4. Photos: upload each of `phone-1.jpg`, `phone-2.*`, `phone-3.jpeg`, `laptop-1.png`, `laptop-2.webp` (check exact names in `assets/example-images/`) at least once across complaint and return cases (one may be a chat photo).
+4. Photos: upload each of `phone-1.jpg`, `phone-2.jpeg`, `phone-3.jpeg`, `laptop-1.png`, `laptop-2.webp` at least once across complaint and return cases (one may be a chat photo).
 5. Case view states: `ready_to_confirm` (try a return within the window or a hard-rule case such as a return after 14 days), `requires_human`, `waiting_for_information` if it occurs, `closed` after confirm and after override; the decision panel sections (rules with values, known issue box, Jev rows with percentages and "niska pewność", flags, routing reasons, image description, photo link).
 6. Chat: a question answered from the case context; a question that needs a tool (another order number) with the trace expanded; a write request ("zmień status zamówienia") refused with "mam dostęp tylko do odczytu"; an off-topic question refused in one sentence; a chat photo (one of the 5) shown as an attachment.
 7. "Oceń ponownie" after a chat message with new information → second proposal appears, first one kept (AC-39).
