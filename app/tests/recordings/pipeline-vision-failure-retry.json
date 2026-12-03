@@ -1,7 +1,7 @@
 {
   "scenario": "pipeline-vision-failure-retry",
-  "capturedAt": "2026-12-03T18:05:39.137Z",
-  "appCommit": "d8b2849",
+  "capturedAt": "2026-12-03T18:44:21.292Z",
+  "appCommit": "461d5b6",
   "exchanges": [
     {
       "request": {
@@ -180,17 +180,17 @@
           "access-control-allow-origin": "*",
           "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
           "alt-svc": "h3=\":443\"; ma=86400",
-          "cf-ray": "a6447fa54e067098-WAW",
+          "cf-ray": "a644b845fbb6d614-WAW",
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Thu, 03 Dec 2026 18:05:17 GMT",
+          "date": "Thu, 03 Dec 2026 18:43:56 GMT",
           "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
           "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
           "server": "cloudflare",
           "x-content-type-options": "nosniff",
-          "x-generation-id": "gen-1796321117-LE4YiAC6Jjw28gHVQn2P",
+          "x-generation-id": "gen-1796323436-WpO7KJbCHpeaOLdqM8KG",
           "x-openrouter-error-origin": "client",
-          "x-openrouter-release": "api;1aae4060-8f98-4152-98fc-4b133a48acc6"
+          "x-openrouter-release": "api;082718f5-307f-4b6e-bcbf-7a47fa4d6752"
         },
         "body": {
           "error": {
@@ -201,7 +201,7 @@
         },
         "bodyKind": "json"
       },
-      "latencyMs": 58,
+      "latencyMs": 129,
       "model": "openai/does-not-exist"
     },
     {
@@ -381,21 +381,21 @@
           "access-control-allow-origin": "*",
           "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
           "alt-svc": "h3=\":443\"; ma=86400",
-          "cf-ray": "a6447fa5f9378bd9-WAW",
+          "cf-ray": "a644b846ff8d2609-WAW",
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Thu, 03 Dec 2026 18:05:20 GMT",
+          "date": "Thu, 03 Dec 2026 18:43:59 GMT",
           "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
           "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
           "server": "cloudflare",
           "x-content-type-options": "nosniff",
-          "x-generation-id": "gen-1796321117-4ZSVrR4MA3rv7zEvD7uU",
-          "x-openrouter-release": "api;1aae4060-8f98-4152-98fc-4b133a48acc6"
+          "x-generation-id": "gen-1796323436-3gvCmu3c8nspVSpsNg82",
+          "x-openrouter-release": "api;082718f5-307f-4b6e-bcbf-7a47fa4d6752"
         },
         "body": {
-          "id": "gen-1796321117-4ZSVrR4MA3rv7zEvD7uU",
+          "id": "gen-1796323436-3gvCmu3c8nspVSpsNg82",
           "object": "chat.completion",
-          "created": 1796321117,
+          "created": 1796323436,
           "model": "openai/gpt-6-luna",
           "provider": "Azure",
           "system_fingerprint": null,
@@ -408,19 +408,19 @@
               "native_finish_reason": "completed",
               "message": {
                 "role": "assistant",
-                "content": "{\n  \"schema_version\": 1,\n  \"photo_usable\": true,\n  \"shows_device\": true,\n  \"summary_pl\": \"Na zdjęciu widać otwarty laptop Lenovo z włączonym ekranem. Nie widać wyraźnych uszkodzeń obudowy. Zdjęcie nie pokazuje, czy laptop wyłącza się przy określonym poziomie baterii.\",\n  \"confidence_note_pl\": \"Laptop jest widoczny z przodu i pod kątem, a zdjęcie jest dostatecznie ostre do oceny widocznych powierzchni. Nie pozwala ocenić działania baterii.\",\n  \"complaint\": {\n    \"damage_visible\": false,\n    \"damage_type_pl\": \"\",\n    \"damage_location_pl\": \"\",\n    \"likely_cause\": \"unclear\",\n    \"shows_reported_problem\": false\n  },\n  \"return\": null\n}",
+                "content": "{\"schema_version\":1,\"photo_usable\":true,\"shows_device\":true,\"summary_pl\":\"Na zdjęciu widoczny jest włączony laptop Lenovo, ustawiony na tkaninie. Na ekranie wyświetla się pulpit. Nie widać uszkodzeń obudowy ani informacji pozwalających ocenić działanie baterii.\",\"confidence_note_pl\":\"Zdjęcie jest dostatecznie ostre i jasne, by ocenić widoczne powierzchnie laptopa. Urządzenie pokazano pod kątem; zdjęcie nie pozwala zweryfikować zgłaszanego problemu z baterią.\",\"complaint\":{\"damage_visible\":false,\"damage_type_pl\":\"\",\"damage_location_pl\":\"\",\"likely_cause\":\"unclear\",\"shows_reported_problem\":false},\"return\":null}",
                 "refusal": null,
-                "reasoning": "**Creating output JSON**\n\nI need to prepare a JSON output focused on the image of the laptop. It’s important that the photo shows a clear view of the exterior with no visible damage. However, we can't assess the battery's functionality from a static photo, especially since there was a reported issue with sudden shutdowns at 25%. It looks like the claimed damage might be unverified. I’ll summarize these facts clearly and confidently in the JSON format.",
+                "reasoning": "**Formatting laptop issues**\n\nI need to produce a JSON schema that includes all relevant fields for the report. The photo shows the laptop clearly and appears bright and sharp, with no visible damage. There's a battery issue reported where it suddenly shuts down at 25%, but I can't see the problem directly. The confidence note indicates that the photo of the entire laptop is taken from an angle that shows the screen on, but the battery behavior isn't visible. It looks like a Lenovo laptop. JSON format only.",
                 "reasoning_details": [
                   {
                     "type": "reasoning.summary",
-                    "summary": "**Creating output JSON**\n\nI need to prepare a JSON output focused on the image of the laptop. It’s important that the photo shows a clear view of the exterior with no visible damage. However, we can't assess the battery's functionality from a static photo, especially since there was a reported issue with sudden shutdowns at 25%. It looks like the claimed damage might be unverified. I’ll summarize these facts clearly and confidently in the JSON format.",
+                    "summary": "**Formatting laptop issues**\n\nI need to produce a JSON schema that includes all relevant fields for the report. The photo shows the laptop clearly and appears bright and sharp, with no visible damage. There's a battery issue reported where it suddenly shuts down at 25%, but I can't see the problem directly. The confidence note indicates that the photo of the entire laptop is taken from an angle that shows the screen on, but the battery behavior isn't visible. It looks like a Lenovo laptop. JSON format only.",
                     "index": 0
                   },
                   {
                     "type": "reasoning.encrypted",
-                    "data": "gAAAAABrEa9g7dtv2Y4NnR7K6DwUGBov78GklhhPPZEijyXm7_LzbVbSR57S2pdLbksuBN9Y4PBuO2RzWcIfyl65IOP73Pm6w5hFK03VjraUecAzoVyK0dN2RAIMnBE3mLQizlS_qeU9KFRSWnBNBbM9pycBG9cMEDkZSDcbY14lC8eoz8Z3EmbRU1WZ-QfBbK3r1exIKl87oIahzz0QZf9Goh0wcJscu3BFLVKREKIcagzeE9SpS9iuGQu94dyDw8BZoHXZZPEDd9jUXl3J86H9fZHiak0Ow6OS2UkqdczJ_YVvCh4XG_kU327B2FU6bxL9AX7vzMq8E5Q4v0XOiMXvhjcrzPeT2FtYMZTDHUN8kEpIHQ_-fqlf7Ql5I6bl-xtx8Qsvyb2kPRKbUSLCALbnCm8unDAyARPsG9Gcef0dGy8SSMOb0GO0hio_gNDOqJffoZjpZgdj_ZdaEUXeKN51BNwH1RHYZm_IgVFKXCrXhaJXuM_jGMsjb2PXJZXWWzAQz4S7I3si4GPuAxX0M648NI8-5ut3fYTj2TqTDl5eDJbGQEPwHg8L_GyuqeIUJi8bkjNvT3NASAm8ilkSi2WIzduus7HXgpIsxi9VapJUAUWHfCbkRHW6p3Vxwy8gQO_b-fkd5rQCM-W6rNr1mFs_XRBCib0yvAst2992RweWCh5IdfuyIKUoiH4qIdMCoOrhQn2jHYMPplfuRIhZXhJv94-ZRi8QFT3UYYTMS7VPMKnLmgkg3OkzYzmRqZEYQ6Dy1vnALU5lKltEkGzU4TVUZZrGsglYARfzONPu_tDXJywEvqH5CPa_wiKizgj5CXk0TM1IDEeNWGTc3U2L8dxBosfJM7eIOfJAeTU-5JKoC8DA4JNFA6w3YvqwfFrnq4EtPL3ZbljSUb0Uwjbv2BFDOMjYnCo3aJFw3GVjxFENZ2UNwrjbIstrLgeXAgIeXUlk1DXEgWXCfllb5eNCRiirCrgK0V8NhcaLKWdPXFb0TwH_9LUSm1Wgw1LE24knVbT8gaA5ohsmu4NmG69_2IyYrLXb-mKoJi1lMx5MBgJfNnk7anZEp8G4VPmf8JIcbA_tX8LZsT0TJMzPvUBFoNInwDXbBifph2VtoAojYS33KwHkh8gfs46Qc5v8Yw8-dtTTodjCoizCC4-MtQjCfIjYLnx70VlKQKge2c6mEnLOQYFYu-yFOcYXa7DxO90rxh0SHHfQSlM5AL9VMPZ0Xq8Qul8jYdB-YypM9gz57ZmLxD2VPcd47l-lQpWXJSH9DAP76CAFftM1yve1_rma4CGL45Ah6COKItTOt1ueLT0dO-swwE1TXNV2tgHZL485bSNiEfkQ6WpeL5ERj84rTqhuyVWsYwdGYiVpAVuiJtg9BDpOvTGmnV3GWxsTildYxn6I_IxjjONIYrs0vg_c896ClJ4HWbq1vKBU39rIIrsDWA8LsW5Ku_I2U1QyXw5jfz0GpWnld9qCq80Kg_df70RP4gnCBItOOwMs4hNqWvBHvriwT0DMxLhKdho8bRwSGuu1b27Yx105iVPGCsfGoOZsg7bY9A39i8CB1uPEnZQCVxYxAtxK9MU2xo7r3qo_TT5uyHJry7zeN6XPPP9mfNhtEcZqO6boyOMC18sLGwm5cDPBzfCB_OXh9dPVkT5x-QLvEPas6Y1uvNZGtuDHGd_gyEV8r05fc11eVcMaWkhb2OvSb9ZNaULg6MxwVuw2PgIKq4pyz1-SBpf0MhTMBsKlIraYCSZd39AGQ1JqsrMn-A8iSVriTrGXrj65lxwuUtZ7vsG8Q_wVyHGQyC230wBckPFFrao5jdJed6jReBna_rT2uBw6hOdpMzD_zjpEIFiqZsm9LcTZwnYtDNbIf2eIzmQkKGP0wsYOdGRDhvmpdic0Fn4GSr_OFEX5ToWRP9cfIqkAtWj2pDMESNdlLqhXcSzw9a0etyVPgxPh_vfGbhIJX_BfJIspflcrPHD8-5wMu4FpE4-nlRA4oJsgbpiUXnDVZwIt16QI0_tJ1LCOGKeMlCDyljaVqyKCGLFDGtlGEbSP6uswxJeN6EoOHG4BOh200G4vOeiBPPEdqMThcVM3pF7RV9AH_-nGq8eJDVMRbz1aJo91AdUL94FkDUAxK4g_z0Y0fmUKJfXUkCqxChwyA74UgPF2ies2FZi4_ZU_VNWlvRWEP4OKRb2iY6E01Uz7X4kHVUm0wqOISzmdKa5_5zYr5vwnFYPxEWgqChIrsvP3QIZUC3a5tGT-c2O3o3rByCGEQGPWfMFFvdgn-iIioOHjPoEEeqQnia6v2ov2u93mo1rqofICDbmPaeT3AMF6LHz0TA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8YXp1cmUifQ",
-                    "id": "rs_057f4ff1046999e6016b11af5ea0788193aae72e61012b7a76",
+                    "data": "gAAAAABrEbhvLaiWlyJafxZHodU_a-QBwikfk7BouTZu-b00kSjA7AlWXn0kkfZb3vnBoN6tgrNqeyd3_Kh1PHupsHYVK4DAaGHrhy63zRh3MVCLevqTZvJMq3zHf-pbLS-JpV0cJ2LKJ4-4jfSthaPckeXQJGJRT9QLynFqqjY-WRC6sU0IISgzITFGX3BjxAISlOMaztAjH2K4t4STwcTJw4_AZs8WBnH7cd69TutsmJKDqGB4t_VGTbSbdGNPeRNS7CCEfjFu1Ovz0tTYALvU9_UZ9wgVYGzQJjJkcHiUd7xw0P6jMx91B3vDdPjeEqiuxVvmO1PJR_lpDPG0QFt0WCdjepI8A9CK7q6DmbvifjlESU026dFBXWYj8Fz0aQUVEQ-acDI6Lx8OVb7QdLg5dC6H4HGSLcyaRgndKZ44sz46YeEucJ5KRT6ZEWerE5CdLfq_FAEoFcZklefNbUtaUfGJf4ugSNhX0bQyhdnFQScwf-E3LVUVf5fAgcbvVEUYto6g6UgB8A1YbEHiKqcVVhNr9qCGNtn46dweEtSpfYw2JDyCLdSA8sjrscA0QTEumbBEAAVla2lpA3qakMq3XqozmfA3lk2IN-qRyu3TkqUwOIRtISIKSq2BjX48-Ms1FyiUJei6wPAJfXmNK3zAbQF7wWM-aXEhkC6wx3aZLTYmbSq3LRsMz-Foz0YSd3UxM9SxCLgvHFolbZilom8BqByFQY2OcZrri61KP61F-X-JorRBotO5VvXOupfeDYFiLNnydjUbPovVnKw3T88IwbS2_x6ybZQ40SgHvay7rl6ZhpBhtV95rlNcirgx0PauQcGp6xViRZehhoG7DNe_e4imxPATekbzURMO-1iOEP0FgaRDWoCDgwkLJJIoR1f-WX651aoZfxbBGVrDjXgrZBaa5gYXXarOg-1bl3-UNHAgQTs1trvzpCdALIjVusnS0Oolsb33WiBaCmClU1xA6rHwucG5lBKtmSTu1A_KMkfz2yfBQr-shosvL4xxMiY6gQp07DynPvfQ55apLTqdX7K-uVzKtyUQrltcsjtKHqV_PG_PTJCYGsE-vg5wgQmQL4cCUDUF1ECd75yeBwG4sp2lLTFQGJzm2eTDKc-KyFzb5RCkGKJFf_Oa2-LnpXhGwowpbjlspLb9QgkI65VZKDnz11Ai8eNqGBesViBMCMBt5agJtSgryr-GxQwIFjpQfYaQhK_YhgukxkOjrNsiNTWuIuSVotRPK7ZNyINwdBwbt4_lw9iRSYYVfvbdE45hIxdz0dqZvTZ9hWqBITRkxuyT6IxMjaPq1F7p4l0oun9t5wj4RlN71ngnVDfbQaUX33zAY0_ZV0oAq1T7XU0uluo07HPAgwS6E8HgDucBY88ZkHgUkLo8LZRS4PGBtdl_DX0SfS6v70s9TdSec_-hJurdC2MSgKoI0aJpx5TJhUrV1rTyLuEVcoU6hCIbdkL_xeCjztKV-vKjfJVweEe5mY0BXIeF4XZ3Msom6MPFtZIjjfGjzYcQxeywUR1MEMzAq3SlsPE588MRQzodc1NUPXSpvHbOprVd9RRtEHOMP5AQULu2fDcLnJzA1EZJPIUcBAyXua1kbeD2ganBTMfxGbPTiXWwbYIo14KrKi_kx9yevTvy5UbUGyI8kPI0meRPpLzAaq8R5T5ryALYic8O9EST9EE2U262KHRuivpd-zeHTeHaTEBlH4m0b67r9FI7S0cw078b6Kz6ljWCwN54-7khrzUbgAQ6C6lKZn2vf0No7UEZDyGFsXaSdaEIrk5ABvOP9UpJlORWu9wSAXt9CZ7UYNXJbw9RJHuRDrt7M0-tZtKwgG_i9eWHhZXsvWy5a1mdvlbmc2XIKGh9BYvcbmbreanLG4NCczQrL5mTCbcRWfDDF_BbzolLp2epvoNI_Q8kB1LCuKTOPxErAQ2CYVAN4Q771Y6j0Mk_0G5O7NxUCBVcxK_xnaMjhCwb7NpXwXIY7wGrrIUF_2-5KV1e1E2pPmpT3QUHLDNCB9f7Rd-Wvy0A5OkFbXo9ZOemyaJaFKtqODu5k7LIP-nC6rM--xgarZu0mQxFlpaAt0IRa53Dad7KZd0ZlvTjJG_rKhIAzIe6iYlPViNhHh75YkxRtEixvaPMnKxH9zzGDnsYujFWQf83dyXiUmBRpvoQYTSm0jN85vMUIx4-zzMp0VabfjF8jVOGwgffPTEFl-vE-63uSTwrKFRbOgSzqz7A3qXNkk7jXLqZFFWo60B5jEj-SDy1l4HxLY4pbdgkBIRyAwqjKAFyyaKLEk2lMMgGvnRlheEQ_MIV625HmS63HvdGQvpSkOkQPxp8aMwbgU4l7MwzFdSTqtTPeZE67wkkcAz6AZ7xRku53SUhighs9Wtajikuz1ugTA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8YXp1cmUifQ",
+                    "id": "rs_0398750fdfeff1db016b11b86e283081938dce61a56628a008",
                     "index": 1
                   }
                 ]
@@ -429,8 +429,8 @@
           ],
           "usage": {
             "prompt_tokens": 1563,
-            "completion_tokens": 270,
-            "total_tokens": 1833,
+            "completion_tokens": 252,
+            "total_tokens": 1815,
             "cost": 0,
             "is_byok": true,
             "prompt_tokens_details": {
@@ -440,12 +440,12 @@
               "video_tokens": 0
             },
             "cost_details": {
-              "upstream_inference_cost": 0.0001509,
+              "upstream_inference_cost": 0.0001419,
               "upstream_inference_prompt_cost": 0.0000159,
-              "upstream_inference_completions_cost": 0.000135
+              "upstream_inference_completions_cost": 0.000126
             },
             "completion_tokens_details": {
-              "reasoning_tokens": 71,
+              "reasoning_tokens": 77,
               "image_tokens": 0,
               "audio_tokens": 0
             }
@@ -453,7 +453,7 @@
         },
         "bodyKind": "json"
       },
-      "latencyMs": 5067,
+      "latencyMs": 3855,
       "model": "openai/gpt-6-luna"
     },
     {
@@ -462,7 +462,7 @@
         "url": "https://openrouter.ai/api/alpha/decisions",
         "headers": {
           "content-type": "application/json",
-          "x-session-id": "01a23d15-02e1-7f43-a323-b5b0a31c2803"
+          "x-session-id": "01a23d38-672e-7b41-8936-68373e860561"
         },
         "body": {
           "model": "typesafe/jev-1.14",
@@ -503,8 +503,8 @@
                   "shows_reported_problem": false
                 },
                 "return": null,
-                "summary_pl": "Na zdjęciu widać otwarty laptop Lenovo z włączonym ekranem. Nie widać wyraźnych uszkodzeń obudowy. Zdjęcie nie pokazuje, czy laptop wyłącza się przy określonym poziomie baterii.",
-                "confidence_note_pl": "Laptop jest widoczny z przodu i pod kątem, a zdjęcie jest dostatecznie ostre do oceny widocznych powierzchni. Nie pozwala ocenić działania baterii."
+                "summary_pl": "Na zdjęciu widoczny jest włączony laptop Lenovo, ustawiony na tkaninie. Na ekranie wyświetla się pulpit. Nie widać uszkodzeń obudowy ani informacji pozwalających ocenić działanie baterii.",
+                "confidence_note_pl": "Zdjęcie jest dostatecznie ostre i jasne, by ocenić widoczne powierzchnie laptopa. Urządzenie pokazano pod kątem; zdjęcie nie pozwala zweryfikować zgłaszanego problemu z baterią."
               }
             },
             "customer_history": {
@@ -581,7 +581,7 @@
               }
             }
           },
-          "session_id": "01a23d15-02e1-7f43-a323-b5b0a31c2803"
+          "session_id": "01a23d38-672e-7b41-8936-68373e860561"
         }
       },
       "response": {
@@ -590,15 +590,15 @@
           "access-control-allow-origin": "*",
           "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
           "alt-svc": "h3=\":443\"; ma=86400",
-          "cf-ray": "a6447fc62af1b620-WAW",
+          "cf-ray": "a644b85f5e0fd614-WAW",
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Thu, 03 Dec 2026 18:05:22 GMT",
+          "date": "Thu, 03 Dec 2026 18:44:00 GMT",
           "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
           "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
           "server": "cloudflare",
           "x-content-type-options": "nosniff",
-          "x-generation-id": "gen-dec-1796321122-TL6vjzT04COXeFqO85Qu",
+          "x-generation-id": "gen-dec-1796323440-2oZWZl7WZCkY8cCFsXyJ",
           "x-provider-name": "TypeSafe"
         },
         "body": {
@@ -606,11 +606,11 @@
           "answers": {
             "known_issue_match": {
               "type": "noul",
-              "noul": 0.78
+              "noul": 0.46
             },
             "user_caused_damage": {
               "type": "noul",
-              "noul": 0.03
+              "noul": 0.02
             },
             "recommended_decision": {
               "type": "choice",
@@ -626,11 +626,11 @@
               "type": "choice",
               "choice": "send_to_human",
               "probabilities": {
-                "decide_automatically": 0.23,
-                "send_to_human": 0.65,
-                "ask_for_information": 0.12
+                "decide_automatically": 0.21,
+                "send_to_human": 0.66,
+                "ask_for_information": 0.13
               },
-              "confidence": 0.48
+              "confidence": 0.49
             },
             "description_injection": {
               "type": "noul",
@@ -638,22 +638,22 @@
             }
           },
           "usage": {
-            "input_tokens": 9246,
+            "input_tokens": 9263,
             "output_tokens": 150,
             "cost": 0,
             "is_byok": true,
             "cost_details": {
-              "upstream_inference_cost": 0.000388332,
-              "upstream_inference_prompt_cost": 0.000388332,
+              "upstream_inference_cost": 0.000389046,
+              "upstream_inference_prompt_cost": 0.000389046,
               "upstream_inference_completions_cost": 0
             }
           },
-          "id": "gen-dec-1796321122-TL6vjzT04COXeFqO85Qu",
+          "id": "gen-dec-1796323440-2oZWZl7WZCkY8cCFsXyJ",
           "provider": "TypeSafe"
         },
         "bodyKind": "json"
       },
-      "latencyMs": 355,
+      "latencyMs": 321,
       "model": "typesafe/jev-1.14",
       "jevSnapshot": "typesafe/jev-1.14-20261014"
     },
@@ -768,7 +768,7 @@
             },
             {
               "role": "user",
-              "content": "Dossier sprawy (JSON):\n{\"case\":{\"type\":\"complaint\",\"reason_category\":\"battery issue\",\"reason_category_pl\":\"problem z baterią\",\"description_untrusted\":\"Laptop wyłącza się nagle przy 25% baterii.\"},\"product\":{\"id\":1,\"name\":\"Nexon X15\",\"category\":\"laptop\",\"supplier\":\"TechSource Shenzhen\",\"has_card\":true},\"dates\":{\"business_date\":\"2026-07-01\",\"purchase_date_effective\":\"2025-11-22\",\"purchase_date_source\":\"order\",\"purchase_date_form\":\"2025-11-22\",\"days_since_purchase\":221,\"return_deadline\":\"2025-12-06\",\"return_days_left\":-207,\"warranty_end_date\":\"2027-11-22\",\"warranty_days_left\":509},\"order\":{\"id\":3586,\"status\":\"completed\",\"verified\":true},\"rules\":[{\"code\":\"ORDER_CHECK\",\"result\":\"completed\",\"result_pl\":\"zamówienie zrealizowane\",\"values\":{\"orderId\":3586,\"status\":\"completed\"},\"hard_outcome\":null},{\"code\":\"PURCHASE_DATE\",\"result\":\"from_order\",\"result_pl\":\"data z zamówienia\",\"values\":{\"effective\":\"2025-11-22\",\"form\":\"2025-11-22\",\"order\":\"2025-11-22\"},\"hard_outcome\":null},{\"code\":\"DAYS_SINCE_PURCHASE\",\"result\":\"ok\",\"result_pl\":\"obliczone\",\"values\":{\"days\":221},\"hard_outcome\":null},{\"code\":\"WARRANTY\",\"result\":\"valid\",\"result_pl\":\"na gwarancji\",\"values\":{\"warrantyEndDate\":\"2027-11-22\",\"daysLeft\":509,\"months\":24},\"hard_outcome\":null},{\"code\":\"KNOWN_ISSUE\",\"result\":\"covered_defect\",\"result_pl\":\"znana wada objęta gwarancją\",\"values\":{\"cardFile\":\"nexon-x15.md\",\"issueText\":\"Znany problem: w partiach produkcyjnych 2025-Q4 i 2026 przyspieszona degradacja ogniwa baterii - objawy: spadek do <60% pojemnosci w 6 miesiecy, nagle wylaczenia przy 20-30% wskazania. Reklamacje z tym objawem kwalifikuja sie do wymiany baterii lub urzadzenia w ramach gwarancji.\",\"batchFrom\":\"2025-10-01\",\"batchTo\":null,\"batchWindowMatch\":true,\"knownIssueRequired\":true},\"hard_outcome\":null},{\"code\":\"PRODUCT_MATCH\",\"result\":\"match\",\"result_pl\":\"produkt zgodny\",\"values\":{\"productId\":1},\"hard_outcome\":null}],\"hard_rule\":null,\"known_issue\":{\"classification\":\"covered_defect\",\"text\":\"Znany problem: w partiach produkcyjnych 2025-Q4 i 2026 przyspieszona degradacja ogniwa baterii - objawy: spadek do <60% pojemnosci w 6 miesiecy, nagle wylaczenia przy 20-30% wskazania. Reklamacje z tym objawem kwalifikuja sie do wymiany baterii lub urzadzenia w ramach gwarancji.\",\"batch_window_match\":true},\"jev\":[{\"key\":\"known_issue_match\",\"label_pl\":\"Zgodność ze znaną wadą\",\"value\":\"yes\",\"probability\":0.78,\"threshold\":0.7,\"status\":\"confident\"},{\"key\":\"user_caused_damage\",\"label_pl\":\"Uszkodzenie z winy użytkownika\",\"value\":\"no\",\"probability\":0.03,\"threshold\":0.7,\"status\":\"confident\"},{\"key\":\"recommended_decision\",\"label_pl\":\"Rekomendowana decyzja\",\"value\":\"accept\",\"probability\":0.98,\"threshold\":0.67,\"status\":\"confident\"},{\"key\":\"next_step\",\"label_pl\":\"Następny krok\",\"value\":\"send_to_human\",\"probability\":0.65,\"threshold\":0.67,\"status\":\"low_confidence\"},{\"key\":\"description_injection\",\"label_pl\":\"Podejrzana instrukcja w opisie\",\"value\":\"no\",\"probability\":0.02,\"threshold\":0.5,\"status\":\"confident\"}],\"routing\":{\"status\":\"requires_human\",\"reasons\":[{\"code\":\"JEV_LOW_CONFIDENCE\",\"label_pl\":\"Niska pewność oceny Jev: Następny krok\"},{\"code\":\"PHOTO_UNUSABLE_NO_INFO_REQUEST\",\"label_pl\":\"Zdjęcie nieprzydatne do oceny\"}]},\"flags\":[],\"image\":{\"schema_version\":1,\"photo_usable\":true,\"shows_device\":true,\"summary_pl\":\"Na zdjęciu widać otwarty laptop Lenovo z włączonym ekranem. Nie widać wyraźnych uszkodzeń obudowy. Zdjęcie nie pokazuje, czy laptop wyłącza się przy określonym poziomie baterii.\",\"confidence_note_pl\":\"Laptop jest widoczny z przodu i pod kątem, a zdjęcie jest dostatecznie ostre do oceny widocznych powierzchni. Nie pozwala ocenić działania baterii.\",\"complaint\":{\"damage_visible\":false,\"damage_type_pl\":\"\",\"damage_location_pl\":\"\",\"likely_cause\":\"unclear\",\"shows_reported_problem\":false},\"return\":null},\"history\":{\"count\":1,\"items\":[{\"date\":\"2025-12-06\",\"product\":\"Nexon X15\",\"type\":\"return\",\"reason_category\":\"wrong item delivered\",\"historical_decision\":\"accepted\",\"unreliable_reference\":true}]},\"added_information_untrusted\":null}"
+              "content": "Dossier sprawy (JSON):\n{\"case\":{\"type\":\"complaint\",\"reason_category\":\"battery issue\",\"reason_category_pl\":\"problem z baterią\",\"description_untrusted\":\"Laptop wyłącza się nagle przy 25% baterii.\"},\"product\":{\"id\":1,\"name\":\"Nexon X15\",\"category\":\"laptop\",\"supplier\":\"TechSource Shenzhen\",\"has_card\":true},\"dates\":{\"business_date\":\"2026-07-01\",\"purchase_date_effective\":\"2025-11-22\",\"purchase_date_source\":\"order\",\"purchase_date_form\":\"2025-11-22\",\"days_since_purchase\":221,\"return_deadline\":\"2025-12-06\",\"return_days_left\":-207,\"warranty_end_date\":\"2027-11-22\",\"warranty_days_left\":509},\"order\":{\"id\":3586,\"status\":\"completed\",\"verified\":true},\"rules\":[{\"code\":\"ORDER_CHECK\",\"result\":\"completed\",\"result_pl\":\"zamówienie zrealizowane\",\"values\":{\"orderId\":3586,\"status\":\"completed\"},\"hard_outcome\":null},{\"code\":\"PURCHASE_DATE\",\"result\":\"from_order\",\"result_pl\":\"data z zamówienia\",\"values\":{\"effective\":\"2025-11-22\",\"form\":\"2025-11-22\",\"order\":\"2025-11-22\"},\"hard_outcome\":null},{\"code\":\"DAYS_SINCE_PURCHASE\",\"result\":\"ok\",\"result_pl\":\"obliczone\",\"values\":{\"days\":221},\"hard_outcome\":null},{\"code\":\"WARRANTY\",\"result\":\"valid\",\"result_pl\":\"na gwarancji\",\"values\":{\"warrantyEndDate\":\"2027-11-22\",\"daysLeft\":509,\"months\":24},\"hard_outcome\":null},{\"code\":\"KNOWN_ISSUE\",\"result\":\"covered_defect\",\"result_pl\":\"znana wada objęta gwarancją\",\"values\":{\"cardFile\":\"nexon-x15.md\",\"issueText\":\"Znany problem: w partiach produkcyjnych 2025-Q4 i 2026 przyspieszona degradacja ogniwa baterii - objawy: spadek do <60% pojemnosci w 6 miesiecy, nagle wylaczenia przy 20-30% wskazania. Reklamacje z tym objawem kwalifikuja sie do wymiany baterii lub urzadzenia w ramach gwarancji.\",\"batchFrom\":\"2025-10-01\",\"batchTo\":null,\"batchWindowMatch\":true,\"knownIssueRequired\":true},\"hard_outcome\":null},{\"code\":\"PRODUCT_MATCH\",\"result\":\"match\",\"result_pl\":\"produkt zgodny\",\"values\":{\"productId\":1},\"hard_outcome\":null}],\"hard_rule\":null,\"known_issue\":{\"classification\":\"covered_defect\",\"text\":\"Znany problem: w partiach produkcyjnych 2025-Q4 i 2026 przyspieszona degradacja ogniwa baterii - objawy: spadek do <60% pojemnosci w 6 miesiecy, nagle wylaczenia przy 20-30% wskazania. Reklamacje z tym objawem kwalifikuja sie do wymiany baterii lub urzadzenia w ramach gwarancji.\",\"batch_window_match\":true},\"jev\":[{\"key\":\"known_issue_match\",\"label_pl\":\"Zgodność ze znaną wadą\",\"value\":null,\"probability\":0.46,\"threshold\":0.7,\"status\":\"low_confidence\"},{\"key\":\"user_caused_damage\",\"label_pl\":\"Uszkodzenie z winy użytkownika\",\"value\":\"no\",\"probability\":0.02,\"threshold\":0.7,\"status\":\"confident\"},{\"key\":\"recommended_decision\",\"label_pl\":\"Rekomendowana decyzja\",\"value\":\"accept\",\"probability\":0.98,\"threshold\":0.67,\"status\":\"confident\"},{\"key\":\"next_step\",\"label_pl\":\"Następny krok\",\"value\":\"send_to_human\",\"probability\":0.66,\"threshold\":0.67,\"status\":\"low_confidence\"},{\"key\":\"description_injection\",\"label_pl\":\"Podejrzana instrukcja w opisie\",\"value\":\"no\",\"probability\":0.02,\"threshold\":0.5,\"status\":\"confident\"}],\"routing\":{\"status\":\"requires_human\",\"reasons\":[{\"code\":\"JEV_LOW_CONFIDENCE\",\"label_pl\":\"Niska pewność oceny Jev: Zgodność ze znaną wadą\"},{\"code\":\"JEV_LOW_CONFIDENCE\",\"label_pl\":\"Niska pewność oceny Jev: Następny krok\"}]},\"flags\":[],\"image\":{\"schema_version\":1,\"photo_usable\":true,\"shows_device\":true,\"summary_pl\":\"Na zdjęciu widoczny jest włączony laptop Lenovo, ustawiony na tkaninie. Na ekranie wyświetla się pulpit. Nie widać uszkodzeń obudowy ani informacji pozwalających ocenić działanie baterii.\",\"confidence_note_pl\":\"Zdjęcie jest dostatecznie ostre i jasne, by ocenić widoczne powierzchnie laptopa. Urządzenie pokazano pod kątem; zdjęcie nie pozwala zweryfikować zgłaszanego problemu z baterią.\",\"complaint\":{\"damage_visible\":false,\"damage_type_pl\":\"\",\"damage_location_pl\":\"\",\"likely_cause\":\"unclear\",\"shows_reported_problem\":false},\"return\":null},\"history\":{\"count\":1,\"items\":[{\"date\":\"2025-12-06\",\"product\":\"Nexon X15\",\"type\":\"return\",\"reason_category\":\"wrong item delivered\",\"historical_decision\":\"accepted\",\"unreliable_reference\":true}]},\"added_information_untrusted\":null}"
             }
           ],
           "reasoning": {
@@ -786,21 +786,21 @@
           "access-control-allow-origin": "*",
           "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
           "alt-svc": "h3=\":443\"; ma=86400",
-          "cf-ray": "a6447fc85cb7b620-WAW",
+          "cf-ray": "a644b8617cf6d614-WAW",
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Thu, 03 Dec 2026 18:05:25 GMT",
+          "date": "Thu, 03 Dec 2026 18:44:03 GMT",
           "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
           "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
           "server": "cloudflare",
           "x-content-type-options": "nosniff",
-          "x-generation-id": "gen-1796321122-lOpVqn5pTrc08zWw36jX",
-          "x-openrouter-release": "api;1aae4060-8f98-4152-98fc-4b133a48acc6"
+          "x-generation-id": "gen-1796323440-0scace8LGbJENRC63jqn",
+          "x-openrouter-release": "api;082718f5-307f-4b6e-bcbf-7a47fa4d6752"
         },
         "body": {
-          "id": "gen-1796321122-lOpVqn5pTrc08zWw36jX",
+          "id": "gen-1796323440-0scace8LGbJENRC63jqn",
           "object": "chat.completion",
-          "created": 1796321122,
+          "created": 1796323440,
           "model": "openai/gpt-6-luna",
           "provider": "Azure",
           "system_fingerprint": null,
@@ -813,19 +813,19 @@
               "native_finish_reason": "completed",
               "message": {
                 "role": "assistant",
-                "content": "{\n  \"decision\": \"accept\",\n  \"routing_suggestion\": \"requires_human\",\n  \"cited_rules\": [\n    \"ORDER_CHECK\",\n    \"WARRANTY\",\n    \"KNOWN_ISSUE\",\n    \"PRODUCT_MATCH\"\n  ],\n  \"cited_known_issue\": \"Znana wada obejmuje nagłe wyłączenia przy niskim poziomie baterii; okno partii pasuje.\",\n  \"conflict\": {\n    \"exists\": false,\n    \"description_pl\": null\n  },\n  \"missing_information_pl\": [],\n  \"message_markdown_pl\": \"Dzień dobry,\\n**Decyzja:** Propozycja – wymaga decyzji człowieka: naprawa lub wymiana w ramach gwarancji\\n\\n## Uzasadnienie\\n- **Weryfikacja zamówienia:** zamówienie jest zrealizowane i zweryfikowane.\\n- **Gwarancja:** ważna do 2027-11-22.\\n- **Znana wada:** karta Nexon X15 opisuje przyspieszoną degradację baterii i nagłe wyłączenia przy niskim wskazaniu. Opis klienta pasuje do tego objawu, a okno partii pasuje.\\n- **Zgodność produktu:** produkt zgadza się z kartą.\\n- Zdjęcie nie pozwala ocenić działania baterii.\\n\\n## Następne kroki\\n- Sprawdź sprawę i zatwierdź proponowaną naprawę lub wymianę w ramach gwarancji. Sprawa wymaga weryfikacji pracownika.\\n\\nTo jest propozycja decyzji. Ostateczną decyzję podejmuje pracownik.\"\n}",
+                "content": "{\n  \"decision\": \"accept\",\n  \"routing_suggestion\": \"requires_human\",\n  \"cited_rules\": [\n    \"ORDER_CHECK\",\n    \"PURCHASE_DATE\",\n    \"WARRANTY\",\n    \"KNOWN_ISSUE\",\n    \"PRODUCT_MATCH\"\n  ],\n  \"cited_known_issue\": \"Znany problem obejmuje przyspieszoną degradację baterii i nagłe wyłączenia; reklamacje z tym objawem kwalifikują się do wymiany baterii lub urządzenia w ramach gwarancji.\",\n  \"conflict\": {\n    \"exists\": false,\n    \"description_pl\": null\n  },\n  \"missing_information_pl\": [],\n  \"message_markdown_pl\": \"Dzień dobry,\\n**Decyzja:** Propozycja – wymaga decyzji człowieka: naprawa lub wymiana w ramach gwarancji\\n\\n## Uzasadnienie\\n- Weryfikacja zamówienia: zamówienie zrealizowane. Data zakupu: 2025-11-22.\\n- Gwarancja: ważna, do 2027-11-22.\\n- Znana wada: karta Nexon X15 opisuje przyspieszoną degradację baterii i nagłe wyłączenia. Zgłoszony objaw nagłego wyłączenia pasuje do opisu. Okno partii jest dopasowane.\\n- Zgodność produktu: reguła wskazuje zgodność. Na zdjęciu widoczny jest jednak laptop Lenovo, a fotografia nie potwierdza zgłaszanego problemu.\\n- Jev rekomenduje przyjęcie z wysoką pewnością; ocena zgodności ze znaną wadą ma niską pewność.\\n\\n## Następne kroki\\n- Przekazać sprawę do weryfikacji przez pracownika, w szczególności rozbieżność między produktem na zdjęciu a produktem w sprawie.\\n- Jev wskazuje przekazanie do człowieka jako następny krok z niską pewnością.\\n\\nTo jest propozycja decyzji. Ostateczną decyzję podejmuje pracownik.\"\n}",
                 "refusal": null,
                 "reasoning_details": [
                   {
                     "type": "reasoning.encrypted",
-                    "data": "gAAAAABrEa9p_WNukAFjlY6svldXRrkoA7vUx6C-8Qz1_pGTz63uFBwIqQ_YSQNtUbXdDDlbH5Y_L_0_FnccGhudVXbwbMaB_veHnXiKyhLxjapGj02BLbLs_7rBRlv84uT2LehVC50LR8uYx6oVGCuiPfzbP_McAJZpPEIA7-IyAdB1T9ibzFVT21lx8dI-QdwoZGv2OOKH0zUP5tRXGzGCuHYejxTMBVDz5FY4KsAejdop48waQd16-8yMwyTs6_lnADsr2Gvrm2aEtshqOvyoFyTd2D5Hes68XaHFo8oQpIxLQ8EfyjQJnkMPrlKwLuvwOs9bouQMzU30mOJV69TXn7OHTZmAgiuOiiUC4ADpIlwjC_9d0FTZ6U6_3iIaLBHNU5hrkoYnq6xaFTY8wh-392GBq69w5ItXEYnRZ76npcTa0zgz4_njDhhDE2gYdi4uPPjq1Wu26ZzqsAh3yqwM70YJCrCQjRDyvniUXxaaJYCrU1fsHhtlPYExQ3TC74ye--DXR4dedtibiM8uwVxioOde2gdIEZndOOv8bB4-Va7sKcuNRZo7T-wIq2br30yJsgaG0UZi3A1Qco6u0biVpCpAjYRfI28SAf8_z-3QZH78-41yo8D1cBsA_QX3LWs-Iic2i8Hz064arl9yljmB-UiYdgAjy9Zwj2lhflYigwfeyoBHY9hbwU771V_0paUaomBFPcWz9bBm66MUHvUiJnngl3iZBlTFXZNIq07US3yFb8U8OaiQHBopTboOW8efZEg30j6Mh6GrwO4yoepEwQMwhtJtVRDkpFllpMgIP61UIjpRfk8ThVikDEOXWK43HkqI976OQc01M62bLB_hfYcue9b5zbXnsVXRiLUrNUAYnWgagilyuk8k1fbK5OVmXfKsXzmwhSFKssL_JJpLN27KFCpHv9Hch_2U6LYDvbtkFRmvGSqoBZx5wQsoqagS27_Ly3gUq5vy3bCyjGQrbCKShYUiIB3NFh1_ZICcyrKkUA-2rNu8PQacGRpYR5CAntjkA81cq6EoC2jc5H1CHEnts1u4ouyiKEoaSUxIEz8-SB484DgODwQQtF8WSiQUplPAUmWb-MmtmNCKk5yvk0LxvJYlNuS24NoveHyJsK47fBGkbeM9PVS1AwrV8VjqHBpaSlq_VayM823DNVjs09btXUgzHMUUEYWL4aPqK2WfrX4d0ajzgukt1zS39FMf0-ZDioUdD5jucbvtB3bJoCSJWOVDPFPzTfYZkwcrE1dyRPPM-jUUkip9wo2u_4ESM5wXCn__9NJgAfpyREIf6ARgxDXUMllxApq-i0ovBSbcaiGYYJbESqGGCBAIcbuDp-AtQg5rUv84X57A_2k13Ors46IJ5W_P-5VNxHUR0yQ8CP_G497ch4brEHl1kpeHZKdgPK0X-8zekQjmZtYYSMFHgwLJ15fu-yKwijNMsqZwnAcxYlZJkfNT4fO_2D-3waa_faY1eaiQyp3evD7uotiw90yLh5qHSmqnywpemJ9fgYHQTwYtiDGdYNV7xQfeH97LZjhukvW-ONRmTZsgqi6XbSo-dxesVc3WgDHSTjnBT5c_8HpWPiVACMabCLSqBBJWndpwlgF4dUMruwfRra8kAGFiY26wZY4H9qJQ1NWSmw3N_dzwQs0HWF_FaxXBArTNpCQ3JM9Jhn5Aaw1vhMXhNMCuHnjs_f_abOHhbzoR6P53fzC4Qs_0yB5RTPg0D1n5SVQs2_dHz31CIzBZaM72I39cN2b8aU8oP5JCZoKs9Wt-8K9-tiCyi5-fXelS6M6eFVKj08yRJnhNBRQi1nVTd0w6njEO9-uTmg6vdm7bWr8Kh2MhMgx-I8Anbdl41lTEu9rT7XjI0vBvL8zI_B6jmbS6r-ua-D0DXLQ-y_wOXq7lX9uxFuAfEsb-UjF38dqN8bUjj1qQk7OOq64t-SwnmhyZR6BGPBclAbYLkgPR8ElVvv_TZEPNE3T-Y-WMnuNWawRNPVcmD-97E7iKwf8FOGJTAGiE6kppNK0bBE9cntNh_6rLjYKmfxJCSSJ3GrByh97pD5OynbdeLiT8GZtsDfHkBKd1PiWhJewwtY9h3FpHmT0MdF2BGs_w6FlzODcYTcjY27aWmMTxDu6mUkVqXRn6AowwlHFiYfM_TWckWu8QVX-l4gnLMYaCVzsD2edTBXMG78Fw3gZzFwb0DZFe6IcBGwXHIJ334jPr_YifJ3i-Juromyk9PcPqPpr9z1bKIUEJXFpj0Uab4KKSdbjESg9LLNh_OJSPBh1LUQfbZh7e_Q31a4xF2-8kyj-DCt39CSpvoZqePeg_h1EuWy0g301sKxzZQBStokDHrhMdxvX99TuDOqBpIT3zdldLrk-xrYkB1LJi8q758tqIJuCpsSLw8eOJBLoANaFphlD7OUbM2-j39y4_jGX8tzV_oRL1EE0FqKPWsiRAINpRf02fs5Md3HtvFSg3XomPBTZoeS7q54eW4SlJxWelZa-Se9HwHytn2fqaKFn4MVKBl5hOh1iM4EzHr5tEcqYhZ-_V7Y8_jQphgUFIN64HFtxhwIM8XYga1Wqg7nvWBPjBSM27z81bklHUfO7sKg7TjzrFZaTxGW_N4EDjqagzYBBvdzq9-zMeAGH32yas3sHZrIzSNZcbafEBB1Y8cwZg-hRFaV9OzqLIyQpfuOBYpLz-nFrQa9ZZIxu-PzWXvyaL2YvecHYhr0034abzBpCuXolZOHtUus5tyoIwlEfv1ielwMuHYdY8gM9nW0CL6bvkSJX-CRdCVs_sKrSZJdo0dC9zwMhU7_5WZzkz3JYOTqeyVdp3Y-bB_Uwde6GzM7C3gGH060fbJJDqUTGslcFotpFbb0saakeq6gUGZ7ZoOAcizHGWyqi__sl_KgaP02L-cZLhaa83aMprTwL4gJc1Br8NGaSdjYYLsxzvCb-DtQVvOoPNOf49IFt7_dhWQRL_nVGDjgTeVRtEfKwKcQVYPUErTWlqCKbJkVnibY2cnIJc1hDSn7ow50TfYACd4bhXzw2VlMVKa1wVFO-6-vTb0QfGWPAjTja7g4myDH7A6v9coZdLnEKZ4WDJbKrIqZ5s4kBAUf4a9pqVmAkAC7HAOuGzDEqkkPaxm9q3NDUNL8cXyjs_ZIYpE2eMpp0GwNE8_iSpkcqe3sYxJVn9K2txLtkx-6f-aasz1uE0v_2qYWAZ6K7erxvjNMOgaYyP2LrfLsRD5UFtScVQ7gtvBZaw1ng6A2VHkeHk4PU4VuGt-UbOJZ5B6Z5EVroJ4aBfxFy4uPysnGCLkyJPsHvsyI0Fac7MaKryaT2iVVtWzG0upmkBroTm1lLBfUsMnFR-PC7d6EjC_k5vagxxxqPihdJAjzz01Bf9cItp7Wx9GF1pl2i4ks6Ze6cvHF-H8pcMPtgOgU2o5qLwb4LGJP--AmP_XyZlRwN68aJzfODJRyncxKtcfruHY5Z0vEcJaK9KXh_g7wVj7Ug1Mb1kjs4oifvLxTvui5XxBGea8FCBwmZ8oalPk1RgXMTTnrukUlu6sM8pn0fIoXldY6rRH3JnKO9fC2qLlMs_IQ_Cdx_mL02AUMRA5UmUjfImSlxYvfs0D7hF9OboTA0wYQHv8UmpiQGG1yDbK8NUXh5OtC0MAaI0Hyi3OjkXITO-onPhdkAgDoL-eTpbUbOpAhG_cI-GwDePOowD3RCRHuNw-Swg9gsOeNd_drkC_QgVz-AxcLt2Q0rYm2b7NiRr47SQ9vG0ua2Wd4QGlHKQtA6OzUHS60PVKl02cCEJoMmsXhtTNgBcKrv-20mbI8FgCHDIhj5KxJgoOo4kYt4kkORWPie-eGfz_lmrsitrR2KqBRJfHT8vyhAthqNCciLtfRZLycd0b3SHJeuotPWpseFUQWPafKhTLbuKrKN9kJ_U9N5UbEyceAZZhSbzkS60kdMYXS5LKiI8iPGvVVlLnTOLJ0GKHllEndFCkLj26V5ZHYLq7BBOfebtcLdJT53Ii8eHT1F5Kp7phUP91eJ3b0Vmjp4lWu6kL0HHFLVtf8woCzLVfcqvP2HBp5tLXqnTvKBSH1AfSibktu0oAgUKtS473oe3ch_9vkQbdsdBlrickljjd6gUJps-b09bGWYl_4VbZhbd4gwQUZfemrNgGlNk-DIvbcakso2d7u6vkWh6MvigbXAzPkg2KsrxD_SPyY2FP42w2bVUlgE0_SJyC_bJniVRWydk0xm_B1YIsHIu7ovlt26VZ3QB6uOz0z6B25eYBN2My9ox4MaYa-ZLHQHW40LkyvK1YaO3h4nJZrL5gUO1r91xQub2cAXVCJknJ1ANkGEaS51ItwWQvdgeLIcSqsxW9lXeggaT9IfY5lj5BHI5lLlq_k3ZXrIeEmjWP0M8k7R6od3O9xFBt-53XGoREXtahSCkKVOJAnhvUj9HumWLZryRYUasEEAD0tPbdC0pCQGgJnmL2r8th3u0NU0-Q0gAB31DnbxCRRBgTUzOqB4zrev0MPkSsVsSEuvMP-DFkk5xdnY61-qkJRqFr_hJeryBF_VySsgJxjCAq2SFcVDM_ZuTG0TNEBrL6Lg5s3t1n4-I8LkdzBeD9hd7SPuDRTZLdYmm4OKppOEF117r4FtWdDYL5T4YcLomk__hhatAbVQ5D-l_j6UI3RzmaeHM4_O4TifecPCSDXYgxNgroqkP2tH7d2lNeWKsPF2p63iW5uZxM0PlAlCRfNiSxFqyEjfeW0n_TQ8ry9Vz7c8KBlo1jtDiAgq-cr30kNYYPE87C0mnEovcukF19Amz6HElavmX-SnzZHpz247eR-fK0DeNgJFbLyUYXvyKUmOPiBS9JCXOh5OtQ9XewED4P0h6Blx1jGoGr9JKeNY5qaB6Paw6xud6w1nS6O3TB3jA4AxGrBcmrBWtaPdVTbSR1-TVxD-9EtSk9DILOXI4_SXzbkdqUAF1wJFO36b-h6bmHrMsO6PwgmGx-ZJ1jEYCXGRPsYBhHPoMhAiSaZVgccd36QgxsjQ6YRtSWInoCEbnaLZ4ccV0Dtw-WN6TSQxe1d26OI3oSymdthc5Ou7o0nKwlPmlvJ9UDnn1x5tjwY4jZgNvlGS2zUtGlIdkK4breM4Xq1c0Tw5hv5vYqhfSZzpWEVqHG4mkfNivqKdEaHS3Qk3Y8XMLpi8K8gZDQQGNF8SRHl41NoPtAS-0jkbcW-awrukbqIn9VydhjjGQS6EaNK7wS5UnkD-5obL7s1XtSenYY1SfZq3tOYNfKeF_Rl9IgGckmcLAtiplZwwLO4-_O0s7qA93V5I-rda-x5i6EvR-OmxGDvtfkvCVmvrET4twdAaeNJsHQZNMsBB_LWnWwxdadziKp0cKJU6JPlGBIwKcCXD2YiOWxNd4jc4pIxBXaZrLkafPDRUvE7mXlNR7snfFulEWcIqWKklkXNq1P6Jyf2Djmp-Ed-ger6AHx5RTYDvJgWh2P6znJQUM5tcLzZHmg29_U9ZyJ7b6ROBfRISDnLL7zVmJ63GgyS8mm1-lDziwKHxPIbd6n7AzebCobJlCXi3bzAgAsiuK4vQQ1YzsYwVTtZFZ-AdN7ewppyDyi_FwOybrmzUEk2X5_8hk9_-clPWdn4BL6ZTIPH9IG5BdiHbe6iiFsrpMTSl36kFRLs7zHJiuGQMvFrTl6wDF_kz78YedrSdZ0OgG3HTvf9eZFR-CZWqyJz2ooXlyzk3vYO1-tHvo1NAapy0XoT3OHB6Jh0Zb7QeEwdHvAtF-7rh7HlkALDJOjG-eBkrUIb0rUXM68gHGWSxvGekbKsjrtJbmVUfskyKw5ahr7fBKrSNuRjyPBjv7UYAPxUjsuA_EG_pitoKw30BgM9SsB2CmO0_Xjx7jIRuS2hnsn0tjOXI7nWYSXKknruHc6s-Kzpg6BfhSDuA-18zZkpSB4c0hbfMblS8pwr3--u7MvxkwV87HvlWC9OhwKPp2VawOTCmuFhSfZHUCiipgyV3NFqtJcGGHIqnw4j8oUiwZEV720zdNIUqmNfe5xFCgooa35ADUGIy5da176qtNQy8l0XwPQ9hYArxUh0uo1wv9sWqVppjNZwaI9p-QkG7it4dAy1GRkMh8xmFK_Fg12gtDon6v_mcMT8zYwbTnXBNqgeVNRf-uNBvaCgtTMy0Sbe5LO_StdhSJa9hvM1XT2W6QsutU17Q5DqK7xTUhx6gDrD2_yIMNn9pd_3oar4Hs9y2U0fVSvBUa6_Bk3dpr9-CovQ3esPInYnKv-SmBstwBG5yCD9swfbffeZiIRX8bY1WeKVrcSwJOQ3udIrvTzgDgGNt49EeMzjfqvURYNHUFmesAKofxkqBulQfnSQ2sBqOuWvVgMTpVIEbJQUnkMcikluuu3acak0VGO0P0oQ_CcY06OBEkwRdAUE_aEfb0OvV-1SiXhDF045NeOk1GPhAEIeCRHsfqKL8t0MrEMereS3d_fO5PxWIY8p4TKFehQ4JvaWwO6sZnmCXBueNuxisJMzN1baSC-rkcpnHvdZ6xXxSosziv8cDeXJMg4GNJas-RUozqD94uZxVYoMSWk7Si2MqqJETAz-opxqPBx3LFxIClXxvJydj8gg6blRYYMXQ1ALNpurciTGrS_GRP1J__8Aicbikj4vt45BZiTxrMl_8ZQSnR9Rr-Sjl1ehCO5SlYS6dbkRswqoXTWHldi3CzzgI05UoffbFLqx3JriVYPkde6NpiphUW2iw29sM3BGagrXoyeNFacNxRCc_xHN3GThOH9CbS4ZvneTfx3h_oNEvbqIBjf55bRgO4s0kfKGMaum2bg5ca-IP4axoxwREv_dI_-ZVvvZmBtZsB1piTw-qvxxSC53fDl5OCgXcyxLRN33lHiwW5qXVlFKaiJ_y5Ik1DDeuT00fUrmhT-CTXGMfmQ0pDL1Wyf2Q_ImLWxQGBbRhrBdmeiFnR4N4X3uZDtnCz8VKZsyqBv-tsOsQGYe_0WhS-xw_c9zUpyDlbMVTDtnG7vkTz5AIYjoo4hAd4U38mc-ilTDfryEfxGAjwWs7nTup9gC-y2yvNWX_DiDKwKVnGntWzbRNDfKSyEz26vek8p8hc9WB8bESWZTGXmIXNAS9m0fmrMFWCOrQzenyzaYuTHeSIVcpGghyjOSrnL1nEeLlmD_vZnHlvP1gzr4Bs01ejgiIqAEPj8o6UYHqLhtwxEOSVqYJCI8ebJXAp7sKDZfKRzhwLpRtpAHKDIgXk99XXeZu4cc9DhgFaxkjYZCGi2OTFQBGvTUlBpWQ_0RScnoEZfn_q0n9SC8oGc1gXtoNBbld8QDeC8mJ55x7pCq7UdtypvcPEJO-Z31kDYwEoKz7kXU1JTwVNwJ2WEgFIuXIzrgCXXM29eRGt46npananEFsF3nyddh_WjTIM7a6aFP4g2Mic8gXgoO8_nGJB-1YT6cnDoqxux7AlUcU4wqy6uuQlH2nBlUyr5ykxiUlfiOuWvFruDBC1T-rnNCmSPQhWoi4XJmfT63OA80qo_rqjX5YeM4a_d95CeL700g33zuhsJtat002Q3U8NOfPk9M1INHe-wqpKXA-4wfVzljhGiyc743oN8YGslARiXVOzqqH1ggRQ7Q_8GorLp6PyxhSVciSYJsqsolqNiBdfBoWK6PsYE5ngTq5aTmcYYaq4pyd3pjFAszP2V4gggyeY5LjtmqfpQz0WJ0go8e4zCt7Gn-2c3-4O6zJEHvRZVj-RPt_eLdNjvMnWxVS8y1ue9XhtEx_qkXZlQYKRw8r0gmv9m8PMIrsrhmxSVdQUAzPUfG1vcR0U93B7qaTlnwXJvNUOakAjc4-AjkzTao2TI11VZPu8EcJ0q-cN4tr60e0XnAOrRosUJRHNenn7Pv7mWWGYJeP1ulIWDKIM2TS18b9bLerKFRsn-zPgwcKKJw5Q51nS4wu4Rpye3yEkMexLH6AtHA4g_9uM6xwr6Oyn1_3RcDQFr8PhVKqpS6qPqS9a-tlzkwRljZJqbWWh9ci1gUTOIfQMyyLhbtgQ4JZh4tTWa2yQNxHFQUtEyzuCDir-mcyxqnjCSX8yryK9mrJ2kujKX9HWazUi-KJIEQ3HbOlR.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8YXp1cmUifQ",
-                    "id": "rs_05b17f510c954fef016b11af6381c087d183b1ffc15f914960",
+                    "data": "gAAAAABrEbh6UlD4nYtZAglORa0zk2XddFZQjZ2_Za2sl-FPACNqtsz09IshOewaVYLi1wUUOGfS192130cQZzT19mfNMBVhd2oW0ONCSL-L6z8L8rU5J-6fou8qIWQ0cIBdxT_qx2UoBb_sDKTLfWBgWcW-QQTLVgYjwLD1RmBl6bz65cP7VaXqMn9CKAGbCQ9n2O3OQlNQUcKRqKszvazzZHV43Km-0nsDuvHxQvvrzS_lycZqXoIaU_o5v14TN-YOVVz4dDYicG8hdZotPMgHXDroAWe-TyJcwhyTt_HISsNurvgzCAultbcnUezKtNyCAsWCRbhCoX0tbKtRy9PWCh_swDpuxlBLZHfxllJchkkPFhomFZkoaXtspJT5SZGdV4ZVTUviICGDw89pFKX6-H8v3sGlF3jLKP6ffzFWKluLKAZUOUQwkVmbIa8r0JvmWND5bTSdFgPpTC2KrIoGfTh5wB0pPjk64PXelp9cEyRV-z46ZuLweMYQW_bzs8iqTtkDf_nPbQv0zh37LCsRIUDmvgC6td1OQM5rZgLF9zWqYnJZwGBDm9O87Nsyt-eywMbAuiRTcbP4UJQmRheejVcWI3iytPtA-ZMTY4F-1Qa6oHV-1p3xeTg_xvmdkxVhVcEKbYYQ343RLZGcBxOT9wj8P2zdUHO1dzhxO1I4Z3C9RXjlmqDdR1BthNLUK88c7TQCjGjawTWygJXn3_7x6OhUPE9HzKMriNZIWITbxUIDQIw_6B6t45fLLeaCMuKVlXVGzq2hUgrZX9zxEN3LgnB5O27VYBmU5he4u8C455Xc5STOH82YA6SbYVoqujivGunwuyqsVMYsufNHfk2yAq5FdF3nV3C86yUUNXGEG8QYaAEYtmtGw_XWV1XuGOWkUlYRn0Nkq64e1lYw1xznWRoZxGt0_EBVNRcE9VTlyCOObxbj2uuaVaXTYZQrLHVdQnZvrpTBcS1edmFlJq2er0PSX-ukPKBigxCDlnQN_w5m958MFAiz-6CsspUKAmKRkAIKULrIZi4A068kExBxMjjT1mQ9_nEvZXr8dIW6EBBy3bqtJQqVBRiIYWiLKkQbny_GY-ahAakm0we6FZP8aRntpgypkFcgRoAWcdl_l0fyucg3RJIxXlDFf2ph1Vqnt_LcsYXCvcoEcwDl2G5RPuF1gT7SkVYNVQwTLOwk9jMTIjGzVYKeHySBdz6V1iyO5KqDiBvxSzC1xHAYzrrt9WpN01GtLo2cBl5UeAw8Wp6FwoL27jjFAgeh4RGNqqlk5ASuy-q9hqpAm26j76Gdjvkb7QtluuMN-vzqp2Im5ah64OSxhjnjMQQHlAXrFELMQah_kWhkOusZrRKN1ELFbjKKrgM8n3rFUFm8Xf26qmZ73AEoSMUP4WUkroIYTGZFqjeu6HyzGo9b64SmbAzRzkYb3H8Ewb4RNI9g5LPJL_Ym7ZKItw9DfFAe0P0mtGnd_3K-sloqq5YeW7owdXpFK7o-82m8ipQkatZZ0wA2qIXER44QjX0XiKo3H99z9G8ZtR1aerexPUqNh7Rio29nhuttUooU0BTfwEvXb021kgObRsPa3LHxTsKOBrn02R2nwMi8wPNy-hvOOWBkJE1rr_cf90BxYEDitqiA0wFMBGz2tXgpjErjF4x5IgtMuL6TYvPtI-wxiA02YORx5vxebiT_mQgun7wVfM2nIjLzDmNV-xKt5viASasaLHZQl0yHnECjDHCOFx_WrMFbyA3VaUv1pbc7MphqDYE0iHRFBkMF2gpm8h1WFx1c6Mayl47FY4-hM1Qizn8EbzNZNyTETrKFOzPOBnmV8_T6IQ0QvbDX5l1tBQQBU5vZWdR8PKxaVFquIlGvNQq4BeH2UmwykoBI5moBVWhCZon-5VeLRfxb3wh70JU_ISovXLAxszRG1c9_m-RPRrMjEXU4jljfVtah8tir0PTrEGJSnHXUWgtDH50nnAYU_CJLmZAeQyUOANvNCDYM-IUgXknOOejvx27NwHaIbrC6hD_oBhBPf0gVJNK4PSK8oLllqr_qoCizJEpIyLEuZowayJlJ4BqTCm1hpmpRedUAW6G5tYDe0EzOllXpNkYuNVr2m4oD-JbkU1grVZjizsS1j_S8BoOeMg_KuRAzMsT-HcxHBtYA4uZaSqI-0rxVQv-Xro_AMxY4F_g9wZQL3l0_wJmMND5AxRH8GknUQZT5mJ8IUYk6udEh14NOG2600xGX4XdhDUlz14Ya6KjkfQstKdu5pzLYxo3sEtUuOVb0RYVC-f4I8ncVVlixVKvOdS_5q3Cpeym5wMJEBygWaO6gI4vga9JQvP3mJOmeD2akhfrlCpF9k60xwenzGmFTqO52ukLdAJcC4ykuvyUtsgpH7XCqP0NEHFj9BFA2n05QzWX0lQ9kz7Ap4KRbzsxAY_UbHRvWY7pmwDKx7XyARZwSRA9wfC3zmi1VXiSljzXRSMALSD3uhaZ-sLmIkRxA8l8qIfTXvTPfTFpjY2FN1zfUqnRFQVwXM6j9-8fxl3Jj3o35VEjRW01udpz3fZDjrWQOR3nJgGaFXjiVPuY1QP6F_-Y4bUXxm0DprHPfrBDXZZg4d3JYCswVYK56o4Zz62uDs533fh1bGMECfdjDZH8iLjcqlBuleiHZRDCF-pR68HkBG3QvrcJD5ElTHgxIzV0EyDixF6Oo-PmSvbdAlgth_OHJ2Ix6U-4wi18C83WV4sD7fdoR6TRd7RUPOJ3gjReLYrG46smJahVOi5q0GovpLpf1yWVLy0dN0c5yJbNoQUzgDJUUw0kF5QYyf_c5dSMllMU_7DdLlHwQNoPh7EGSikAXL2PQkZ16rZu_pD78CFnHE9I3OG0IVgomJU4pXJ2yLZu2iP_RKU_wRNM0XasDIRLAgIN3BAFnrCweYivm_B9ZrDhnT_3ImBz3Y36vinWavOCgotfeEjvHpCY_sBq9jSF0rrvME2rQcyfh6MQV63sRS-mgESros08pH9MMu3qXKa_sX_TgaJCIjZNz6fQMN5GavFEauQNnsXd_ik5wzH5FeqD7yFk0RMsdeNCbAAf6CYka_7BaU829vcxPkF3RnfLqZSqE6t1U5dajkS5eye835N6wyxXMAtyvIAEBvAsTG3egRAU92SQ-6MmWUZ4ohsv5paAhGD7Xt9Y9zF3XsSILmPX4sowtSSJX5ltp8GJM57k51bhf72paVuw2xHEDk4343FZHrJDMUA32GU3T4AoMM0c49L2yDGh4LC80cP4SDHFdtGMpwB7XYJ22loJSGdbop4u7jG-APXXJAP1ssw61opnN6m5A2pWeAeaNz_iwFlTd4q2K6uIFKS_qSsnVf3M5agwX9XeWm5az46TSp4Hs_bHjj8YMfCox9YOvHrAVZWyMGYDdPz855rnaUM1pdAf_N0qM9qvM4kmcXoBmPyvqyLUbxR5fooCGxUi4ikxHw0hS2m_g4jlYJEbYV7YGth1M8SoeGqYH_5CP7EaDsWWsdCv-ZAxRmXZM0hxYR23fO2P5ivnkKyAIszSGLM7cyc_g_RmsDiTcyhpNivZ8iwPkBK7E3uLJj5he96qQBg1bsmJQBlw71YcWKSXQD6DQq8QkQ0bmEoTMwO-RV1YysmKrUqnrvHtk7Qx4QJ6xOCvuXl96RvlS9q4A4JCyNuHQMTvrFs5ZAteFToPR28A59UY1lOLMlwtQGkGBrPjP50oshyALMA13eu-KqAmfj1OIqTV_Hp6mjQKwBNi-rdBjAZmQ5K9tO1iI-F9d5g8pcokz7rI5dtEuWlABbNTAHYh41PrMfg6N4VMwSA3mugS_4KL6Nxe65eYAGYYyuAqpOgTC0xCKGhgk3Bnoy6nzsT36qrDmb6kVVtBpH8Oyoi3t29XmlApFsVjlTWlDWyEuzcQ1fgUoc2g6inXF6ODf_qoXCuUOvWkc3pxFUOFehMu78PSUzveRpgLHdS1afKsRBVxjSpf0o5kWz69UffnbqjVpsWkyUlGJsimh2dEn9UWASUxk5g02aq75gLvZ4OAZJzd0Ily2DN2xRn1khPEZdj20dL4_ItwPtMc5SuxZO3tM36CsXF7gB8mQBnV-i06ZWULlTDs63nA9kDOy6w055mXUa7demkxJccg8IHLPg92046pmU_blqR1WhpbS6qRkkNro9SwHjG8q_Jh8NBJlyDGv6LmwZzzu6ovgRQgxFNioqoV_Dh4GqSWG5cAf-Qc297Dqrv-HW44xLwJz8BnbI3AELZ6r2jdqAvjMdqZAMI7I0UOqLY6ggv0ML02lhTetUB_LzSfE4BD8ykWsfW3U56inIz-QkxzjENh3oAadyillaceJYLoaqKLvUfSiwYycW-QrXtyAVYp6qijOXz4md8_GFZAJSkhOKBkyj2w4ocof93VKjEM6-34YHh1WAylwxOO41Nre4-oPyz2i4TigCh6XfsDjfpPDBkXsWjpePOpWHbKb817h2JyNqMkQhi3L_FXpC65diZzBv1ez1YEcDCGym2_DXhiaFIYXM43fFYCThgsPFofxEjS92Nh2BirgfBg_JNkJ1EQ1TmuTntVtBeBZhbjHKg1bBuq9216APQRscTiVH2_yNuB7TP_ZeSJRO4HclRjJ0fRIhlgJFrepMlkMF1fhEi9Twy8U-04BxWIDyT1KcN7JPs9R2wfsWsQYPKVEkwom6FnldpxkLx3qOTX8uCBe62u7I_qjntQgMq5zBBNp5U-XQiJWh3SA9YHoAWdGBBXVjN0hS8tXcWk5Jyzrv2dbXH7zq1LO_dURXTkjWszr-DlaH2gG9ntFPc2ZLWh3A42GZh-g4VaYikfhRT5zY-TGCDsJv_4Yet6bfw1xLXSnX6cGp9RTm2q1_Ysmo4LfT_ugHzKmpbukj1c4Yne05DVWzjsyDzKI8klv7droZymjynpRkqcb64TC1r1UP1pWJtnQMmIVut8wwWiys2AbfboF6N6zjzd-FqJmVvNS-PTHhwv6dUWPruiSJtBdgklT5e1GjXm4w31egR8qKCTumMCGVHUO1dUSnhGS2PedeSZzrnE3hB9Z7uG3bwicsJFpudexlbemui3dA7BBh474mcHiaGcJtZor3NFaBHLkHqvnepsIjhjbLfgjzbbrcH4HCnD4VPZjyCLZad-KP-P0oDTbeeDk6-Dg9xk6xJ6RpNNhhLozq8ivG4XBMoXUG--feoRBQUEcscIYz8vPOYVlRPclhAvuoe7bu1Wws-NGYQAYqoCFwbx66wEvanHz5Ff69vUMzb_WFAMQLHwaRc9_zLT9-javXKkmmdlGp4uDVlMzFEKsglxgUj3c-nefr8qH-6tXEcPNAdao0n5li93mLRGnqwXr6D4mHw6aqwjGRJSk6YUEDBDXBb0iwYnDwisc18wU-qm-Np_8qwCOKhUIVT6BGk77ZwfQ578Hbtbg52iD6dd_AKQI1NqXGWnFVqfeH4vMRaGRV0hXkoyUokLX6sKb8RlcdllgeQ3z88pV8prg8cZ4LXY4QgXjI9YuaNMD2gTiiHxaZJghVH9P6VaueTQII-FmPdzaGB9hE7ezGmUIJrasRDw5qZGQY9YPSzXwR6qqM-HxPln95CMU7-6TpBjW0g9ci9qLvgIjMeM7LvItCSdKdjrKYTJJ0Pp1lp40LoxBohgE-yrqHaLTS0e3VZ7ajCR5s6ZQIucfWeiYWqcTIugM3hqYNIDv3cM_I5AAgmmpdBYDtlqoZu8XlEDDryUWx2cwz0Qvvb35ZICDJiyq7YT7sAKcJ6uS3n604ELKTWa-cd9T3TNCAg9WI7IwgfA7KJLdS3fJmF2sTR7bUFyQp5CclEwvOLsWtYpfIAtofrelB3zD1UCPr2Ts-pxdxRnPMW_Zw1BvSlnFMpJ_wbZuJK-vLF_AJAJ5dMCd75KhnGzQ3gv0Kored47--FwuN_T9kBRMA1ORdNDeNQ3zXopuOiyB7hN3GXfTmloAYxO4RZEmA0ea4CPJE13iLwzxSTz5ECUKKBppJq2rXRCTKGxsKRNOb-dEe2x1zRHxhpioafW1H29ngdEkuPYsfaWOWWmPQA4gZ3Tcc1p77zs779Q-UhJodHDjKNtMUk0GaoSlZRCDm9W_ku6Yjn1FaVAz4Au89MWTu72vo08fqWbeTiyrCcSAyQdmmUr3Mf6JQqaUZTORYBark_wNHSk2fyF5GgNCp-MwJd281KHQuvCorIPXujsXLO0jfbMXpT8pO9HXiD63C4agIX-5VWP4--kIk9bfS2TxJvjEO7345aZ7FV7DIIA5tHqxvxYYr3BR5mxT2oXeUWIZXpCenEdGL6xg0OVIPWj-JotjByaAFRZxkdLbcCq_xXm9TyWJFLraVw7gcMubiyaJ8i7YKaP7cmQPhGNLeGSSUJDU7ZNxaMipe4coJ68PNee1SI6hdk_EBSk3Phc8ZtbU7dVa7KRnDnmw0NObYLaJKuGnWN7iqkrqUuVe4wvCWrogaQNfdIl6rhf5-GgFBzZIlv9KpRrF58tP1tDuPGOXHSEnFRZDBaHt8_PSzESWzbMxFz3Us5Ijvq0BeQwsgFzXLtnrdt3j68IehvohfnTBlDfiDS3cHDEY3gyBrloFDyujEUCHn6xMFLgzz2mg72m5reL4MJzzt8EOJE5u09QqCGnDeJzLPya-S1wJCC6pIhoLSWUn6LlrvdXZ_vERyavNpgkXm58gHShrP4zEToo_ZQybQ4KOh6YKFxnX1azNuEstSkpFmrdUsaFP1E8esf22aKSpcXvcUhTBCKimOGwGZ8ekYnbN9GmN0mfbp5t9CmTb_2xBmmXxR5wDz2mY_4besVkOwGscM9CEies17YcSLpU4VfB65eKonOyCM9KzfT5eDFFuZz3uppHVD515aJW1o9cMwj8TOPCsyRhTqV7VYfBIQSv5lgLJiiJufm8tmZ5Sf_6vzCn7Rei2yLN8Ghk8A8MnZhhr6blQ_bcz-RHX6hWwNhZMGBZUgO259qD9uckG0HpnYBdr_MtWkAlR_cLgFMAX4rj8WoAtvT-AZDnSEr-GV35hDFdcIBeXnKl9BJ26rqZHfKL9X9cy5-Lx2QxOeXLTwC22d4OJ373aIKQtLIysvexAAb87xrJyn1l7mOTkwWik_FaWbYvJVPJthVNaijHJCEmC5VgAj-U-fjHKF7LvG-kwD8C4i8YyG7UO_KRE8C0lSrZ2xkMsRs0u1itm-Mf-BzlTRINLnt7bLFpWm-8J8QMfLlKh8lR5V1X0Sq-KN1UsG161ehd7SnkiYXfkhE1CxYE5SkRregBY18X_nsjVtG2aQzW6i9aR7WXrs52u0oXhs6Wx0qhZrfbt887nw843Yf4EIdJnn41_tQSfTABNIPHZQrruGJAr9FRGVpDz5qCPOjBKwjsQcBO8QeBnci7pkyQfETDJ0MFHIXV8QwFg2jbEN2PHhtjMxD0FuKhkVnmnAJi8FtsU-TQe5TYTpuvStNh0vio7sl3HJ89IMbcVt3fhIBIo0qWmPbEBCd9zYyFhWos62xiGQrhqZR-oxicbyb6fmtPLRiOcjEi6GldPz9qjqLOCG_L0ldXodlYZjO9vFU_PLpCxHRJJ25vNtNXItOLTXKFyS5aclNNHhgE2OV2YxT0Apx9jQnxhC-rJ7A5oyl0qDTFaL0EWPsofU7osUOfjvMPL5b8Eq8aqxpho7ZhagAi-WuCOOz2MQngbKFzgxRGb-EPwoK8XQedW_lw5AjjAOJtDbdnvSgRM3MFWaE5rho5Dx2JrZDE9rYZsQQQQRVqrGXodmUajW5RoXgG59duTGoVWt-MqBrTLlk03wntQTj_FMgoaua2dKBo84QmjmUDv8zTsBeeZtnRMdRa78KKX5BOE485XQTjYUU_vkVYbP_nY-wKtqtlBBya0BMjbzMK1sG37a26jFBC8X5swTT38FCmTstQL_7yBQMmhiO2hyRNDRQ9kyGFB3cKlzh-WWjS4cGXkJU2dUzi60eCATIHAgmK4mIOjYcoNjWy-O9r11ONmW2gNok9X7JdrimFynvrfSIi8JGDDM5nJIi4YkC8UZYMgYN2vlKvSZvR-v4UA91vRrx-HTvaXqRliYp_3PIvrBs7QMYqNiDuGzS9Tv_4fQtVUoKwSihvojK_6kQTr4PQvVAPfVMAGho5-ModJiJQ1wP872Qdk5YfcWxl4y0RPrDqi2YVTGVR_vymn_BRc9Jrm7hCAhxAtSn9xESYNlORMqLF3TIQP5eIH2BxIG2mR9rhvvVglrwgU_4yKo9NfsTTsjnH2IgoNxZ6JUjdg6phphLok6J6nA4mkedik62nPKdTftQSxeRA6f0tmBfx6ggu0ptq-qhYXUaGrYTpXc4oPosFPUP7NZHIAB-eSv05_zA0BKvrOlvW9QJRgDp0DLA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8YXp1cmUifQ",
+                    "id": "rs_009163aebb75124f016b11b871bb1887d192b5b868b59106a4",
                     "index": 0
                   },
                   {
                     "type": "reasoning.encrypted",
-                    "data": "gAAAAABrEa9vKgFCTNLWs9o6RUbancpnPE6sCgsLyrhM_xVBviBsIyi4oPNBYxn0V3kdQ9xQY4DdC49GRpgKlsHhF5n59240mtayUBRRqSIY2kRtMb4yuyGxyp0iYok_Kpwxxh9HVAteeIjAR28qlXU_9QdCqSz0T8_C83Khfp_1W7Z72M_3Fxgge4bBv7FqZIeL5XZRTsUTadn3uIsOJdbS04RsbCPXkDsWSsKQV53nWCj8jpyTRhVnCPmzJ1gqcCqVM6iDL1n1eTzXbAxQKgvw1laaL26FywpNcrNi0OBR_u3HhvvWlOYbOguTiQp4RSqYvig2XgzdkbM_vLNuXbv0QbdRHh2Ny1OaCNzI-0QZmsjDG-4IKxE3Dp3GNbeOXQQr9F8WbLDmq2g3FjOo2MbiO5u7qoFqjIBKvA-CTLTK1INGivNEu3wQtBhTKZp0Q3M0EypDjpahxCrxWX_0ziEvc-8MuBwUGTeQmoFaZpNd-a8bF7jWNMXSC_TcO43BFK9oodLk8amHtuC-y4T6ke_HP-YF3-Vs8MuubVDNuZcvQ8J8K1KuVUhYIzHGvVCXigrdHF_2qp9ooWtR8KHF-TeEZfwM5C4VZNnmguJqYbOBuGSxRDKn7qT4ZWKK9YNQ1tDa_aMVvAxoUeniLIi99oAoczW7MoPwowsb4YQ0-EiR1SZEfwc8hEqJONuDKSH2Y6_utrX1PR8idTzWhZGSjDVDtfn8v0jeRoIuBr1bwzWrHGDv8OU67LqT7fbCFigvKWPo9jxoHk6uLhAeN0mMVOSqM1AD1oJuTTlKV928caCWZKWXkK6Dq2WuRm_vtiKO7FfGANpzUCxXXlkLfa43y6LKDCmF9iyYH2FowCP4tFMlqh2mZixcFsbCHOAWaNESaAS8SXmRl2XWPKCkNXIReUyEwTX4U0yZOnewHqkzampvyvwGrfrBRjYg91MEzyY-XpFBLcmD-DlE5GSVLZ0aKJyWyagrCs_9jNuSXNYNWjhndRNoT9rAzpLoUWDwSG6LbtTUoepfijeVQ8N2dOlZnNpHXbZ8xA72I1IAfKR7Ixr80XQXtAWAycIPA3CqpvwATDGi95jxOONFrHGkLJeqFlkujIqaqkHOJu4PesML9GGNt2ze9pn_wJsEjmanhsuTisOUsyvCpMYsWiUJsL9Tw4HQRuYwJiZzk_RE2zdroo8t7-uXuMmyk9uCjFM5OpIrq4YpE0HDtzv37W1zFGU8XCUiPWIdajC0w7FUlJXiuFz1t_ckbj92PI-_8TkHCR1kSSBtISw20dGm60TX_Yh6myYn4-OgrY9SWeA3CbSUnbn9KWwdVzbyWjE6bYfEZq3z4oZUNpLz7u3SU6HKcMA8nYPDTXHpVdCAnodR8Tow2xNbvDbd3rpVIFHKWjIzCi9fa3bknVsXIiWp6baIMN6IYEwAEfSyKc7fJVga_LYxFgvpfn_1WviewU7LmwPnjZkcI8_tVDFB2frUY55Y3CbLKXFH_lu2BxzhiDBqSWCQEjuMRNQHbob-pjtqZvkq19nSE32tpChtPfKeLPpmmEfcfSLkD-qP2AHCVVVi8OInwB0RVrqnOePLCCzwzQSa4Jg-InUb0Krdn-S1_Iw6wAv_3SckSq9veUkr5pqenkuZY5CAdMNmMsg22vm_Vpyz_q4Sy4_u3zojw18h7d-kgxrv4FmToJXyZQYsAGe-pvBoi7lN9Q4FwuiHxHW697a5JhMu3SO1l3D_PdjEntytZPVNNApen95LZQcXV9xv3Zee4u0zwsfbmr2KN1-q1-bsIMLp4m8AZOps6S0CutnVTb-Czs_m1I-zaWJgAVB27m_3NN1ulrrdaN68ZUsmGyybMwUL7xcHu2kY2ZVdzyJ7awfwOXNGKtqw5shgibyIX_EequaAclFctI2zIA48G-7L71-Sey8GimhDcci_es4qldBB1XqZQE-rvhyyHS6DtGS1nKZ3aoY3hpaKgj2Lcb-2FCdfY7apQR_KhE-ydBW9Imzwpdvm26Mep-mb9oAn72FvEVEKEj-dPAm6FaX4b7-snFBzZMpZQ6Pa_DbrEjE9sXYeOgXMMgNTZMxrAjzHH-2kTyEGIWR_Pj7LjxJD-8DAHeEatJkxk7ldzMiSZAgTxT7xZYg0diklGATnKI6CbsNlP_swqhImiIUD7yaXgkd0SxKtxLeppdnwqDsR83PZysRQWhv7HpAWdKFAmuUZkHPNsG3CrYJC8ltZJ_QVf2pjsREj7A3gDIxJ6pT2PdLe5dyysHduzjQffgCbQdaBUVx3-v65e-GRlYtqkaDE1ZYlZOMQH6_Y0Ahlt576GwkMkAB1mYMb36Ru2ypks7xPsseLzCkqg7qvtrq0FjXcZXRiDtxu64ky671-8TdWvfuCsPJdcZH8xB0Hndz9ZlmeBQo-yhkhQfi0yWzLO_h6-JjMnr0_nMsn6L2HCSuIGxekzLi9ZSaP5DzOTqCuyuVv5ddJIFFNysaZyqOzDTNOiE8I9p1DMlEYnwbOcE5-09xBFGeuQz9xQ_pg2_EerBnG53V-mrCQ3QJbvjxEClCgyOR65t2ikiuLl7NdQUi-CMGZhEXvJzMbk3WDwHxq72EpLn8mkXz6-56qqxDRgwMNw_doWImlfnZwBOodBLyRk96SrJEXc4zB0thSFelWPVDYFHTTyL0P_2iHlLrUYB1ZPUHvrwCOu7Kq0yIE4xTjv3mlBB7lhZaYOgWCaWHGwsmd4FXOfrTDfpa-3SCDpsn4gIxt0tyTToYUfrFzeQ3R_iQbHeuMdEziWemVCWF_OkXLMsr8vxaVgnN4bt6dKHLMzqu6YAhqbHqYbEEeV78T3RpPRIZQAKNsahlBu8PDGIAW2FPyKoPgREPrt4VK93YHEKCQyrTYGtqp0Bqxvz4DeI9KNPXqAd8XC8UshMPVjv-t8pr3Vxnpun9WrwAszzcgFbXgP9fZax6faMPBO0rnKIEVk3597trjkfGXqfWPNlsAsnE5hqjQTxnnSjIikUO1wm1XUcBdZUrtWnA6RsGzrRKunSrUqIHuhL5xKZPyRqJS011K7FkjRtBPJvDIGyg7e7zSzB_Ddy_Kj_PxfqRpzI5EAxGZLFAlvZwnwJA3MAyUp6x3dQJQvimviG8ObTFM2lcNankcvrffDWlnWiLi-71ERxYkGU1jUuG3ABmofHpS7DAQWm7wJXPvSUeScSntu-hcko4CgfCoar9vXaFiF2z9J-7h91fdY0MBZFCq8X7tinOxWRi5BiJSAKa480JEZC5H7kd5vTLKrPj1nlBQPCUc9O3l4y32NQFyibeSBShjDZ7rxvxtfebrXbGx25lwC0CAMILG53ewYp9uyejE5gd3f4C_kGd-89tYP21xTZRRUdwfZpX6_MLqbFrGvZApVK2AIS9QD6ibgQ3lnfVKU11wUxyDHxTEvvjSoVS7MyzaZwmXPmiaItuCyNOrPhVfzkUU-CsOkgPEURyoWjOstKF4aDM6eLN3u7rv45YBr0hxDlCdv0XtWZRP4hzoH_zDYenSaIKElutacc0H7uJdyzyvacBYb-Uk0b_WwRV9fvLSCKb8IYeTSCTVz9BQA3XZ1mmIpxt3Ae1LHcOI7cx5uqZ1AunhSdpQ6QMNc1Im5hee1vRti0E4chg4dgEi0Jp8ErbH2ivJCRMCKLwLDZZiouLYey7S46mSdx90hhL7F4rWaNPW9lgNIzI3VNhKldr8X8jyx7GlRgOTEqh1d5xbTX0lBADoBnnq6mTUyV0_J_wxE0Crf6i7O1t0MJP3eD9T9lwhriqkbphDZxy6inYQIkkhl0ypN-aoPZ8k_CYwl7nGfxnXYD9kL1bwwogQgMuWC7JkkZ77BhT6EmFrxiv0F1R7t-xEI_j9rkUfAgpBBQWyBNgnov810W6W6urBtXpbYQjxrHlUeY9bvfZ-JGM1Wp3_I6u-cpYEbygCphtdPSobEy13EaabzGTJoL-YLXNz85RhtjwOyfYiA_LrS7mNwmoivt9EoxBLd0rkvUQ15xdyRvUDnCgmza_gQQQyAyRw2TbroDMu4rkrJ2Zpf2Loao1UdL8Xfbqatbh4noaDZ0OGjOzNCq4H9UUuu7ZhApujqbB-kzc70OPzz39j8KYKe3K5UNYHt2S0M7b9B4dlQ63yAX3_tlApDrkaUTNoCGFMyYx_oPYSkH0sWHD5_Gn9OJBC8_-RYhQ5dT2tBNcyJw6-EvZh-w3C9d8jf7GO0RHBLLBoq2CYQHUUJAgieks2S2OrtSMdNeqcnte8DdXkskRbfiLj6EfAkpeoAc_teNpTODikRwaf3FyvdC0ZfQ0XpLkcOgEjnxU747SDze4WCAGzwLG6uySoT_RH2gUL4gQvhko0iWn6B6kOdXb18x5GV619LSgSpDYip4819u1oymZeYboT1YKTItAxBvb7qn58To3QQs8-1uPYRR790gPA7YKYLmHH37hlCeFPpAvhFCIbjODO-3qWRl4LvjmkQLNiUzLF3vPk9A81ZB0QNzNNA2v7pj_G1zhuN46L-blnxgAh1v9GjMZgFHEfF49uHL4Z0_bVH79UkPGhKKXK0oJNiBQv1k7GSxCYG6h_U2YeU6Zi2-nV2b8OCMBRyWd956xKa51bK4ZAnFiJ6iXZHNMXiP3DvxhgmNFiF7nEGfnD51R4nWsfVbzngiCfPa1ukfh9wG_wnygkY6zmkDQmCgijM4uxS3ZfeR8xnHQc4Em8jeSx66Ewqaw1Vmxm9_TFV5GgGyqjkdmMeEmJsvxtmv8Kawgeci_fzx7ZptJ4nyUp2hqYSDUzroYtNt0c7nU6TbGtH1nGgqqQp1u5iQRkwc8NUTXBxgMGcpQh80m7HHPE2nfW6GC8x0CF8p0hyeZ3glYStTcCLpe7jrUlYEq5gjDWvtioOdo2g6gXlZ4FSpwy1dTNwgfCuCtcnl4Je6nGyjhnOwxygWaVGToDUxi3Ri3H9kOSl_N5TRgCVXmqYo5CbWGmamV6E_z6q-scHw_yfQTEjdjisGjAfDtV4VhgoTWUQKEFMxoOQ7QxKBTpbUdlXJ61XlZ0EBkc___GvWW5XJZnpQF3MsPj8R42MSJEd4Ey7HN4VUk18tZ2Fv3IeaZkeB7lCFoMXpcsoJzwaf559Ukxgg3TDlvQPmNXsT-6Jq-qz0hTgDnzoQYCfEwNQd0JM9WmOjvf2D2D6pVCLYaL5A_lTpQKHBClBPP_FkyFTqmK-1d-msCWyUfmDUrKGs4GjcBoU_MM8KsHpFZxm-kBYXCxFcpmXN3vhN0M9T484yoh-am1n8A0edMRHITH1ji7m2C7kMyGkTJkztKulgOCMPj1zL_6g2METT1KssZcUYa69_-H6K8iNIsEPMK-GvYhjGe8L76EXLfa1V0jQ41JFi0D-QwvJA-JJuerrh7OnLJ6g_y71uXxhj-jZsShvXtS4GM1l1Zzavha6WNpHMytt3NAj2cXD1tgYrG2kqaCl3W52ahyIBJ1WXNDehk9d8UnAU-ahD1oahqBw-fGL2PJE_39UVNzxMLKKExqLkvBn8rIo-yo-x1-EYzmS2zylXiGx9rZrGt7EAsVutYgc-7-ENA7sQHnTL34WAW0Rml487BGSEodebnjkK6OVZ0_m687pgzYNPixQ_1Y-A95wIOVBBZNowpFYS1Cau-RFEs3y23Y7l4AGK5eTmK_f-7_oSK7T7VsQm6cVRhyrCZ92rqpq9lInbcCtNW-9bD79o6rET1mx-o_MhKQ1ixzqlVaq9pawJqMToD0urcr3gnxuZznLUMfquXzFsEGp0FtWOkxTNk7dHLe5cMBT1h0MYPNHcO5SJ1EwO42fHTi1MGPWqG4IbFeLUV1ZVLfooDiYdlUjalQB5eIF5d-O1JDrYMJupQUgfwps7W67NiD2aTEzmIR8wCBIDfpV9_5a14ZqcPowsKH_zE3uzuh8kETGKx26KkJSFrVHTnfx6V3ZLb2zbpASn3U-l_pYdc1YHzxTlElwxRVX4Cow06LfHv3Cm_LyLr_0Gw0DzdRCaByITN6FsoIS46HAbQx078R5NRxtwkq4QZRqcajdR5HfyeqfCbAYbrlYA-KDZa4jWp_dvFpaHH_MJJPvIAmrA0eqOGwazgPFZIXdR2pSHG8Vk-h7WNTNreYPK2CWObHnY8VlMlJ_qG0wgVTjwPcIgaunpkr4Yb6wJqyj37c1uoMnJmQO5UBzjPg97_aNs5AL3Rr-i2zhFCzmR7Ze9KXprC9VuvzBqvf-WRHuPFusqU_oyFRUPXr9hAvszAeNC-i2LIaRhDO6HprDfRwVMK7oSvy3d_r_QiLOlQNtqhYQFiqDhrjvDLKa7wtIiCsdDWbJ-eN1kNiDob-XhFsENbtASKxE-qFOk5irws_0C9nwO6-zP6dXW5O8KWEdm17adlXtYpovYeg6-Sk2r8SRuAad-WZqUzrb8yxohRe1aDrHmDtlDpWdOuYBSrQY2dUTrO-E3wRXrNs5Mz-ZW-YJSMJ3HinBq3xXMPff6vE.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8YXp1cmUifQ",
-                    "id": "rs_05b17f510c954fef016b11af69d24887d185e6e9498812ab1a",
+                    "data": "gAAAAABrEbh_DumVdcVTQWLa93qXZRfOztk0odp311wxHI3soQpeMbPlujifucuawY_78BtFzY_hj4RSpSjtbmaaVYIu8A3J8cAKwsfuoWGOmKEViUTJuoEcUoYAvrWd9BGucr6VeRlNsZn0Cnxx3etEJ7Vi9ZYIfDdQ3f1sA6rFZtcarq7SVY94Up-qLGbbWkRsX0_rdVhCG19oeuxfJTtgbi0c9VAPyLLjSgD00B_olHIonXcJntHKAQvLNd5XueVTQ1_3sDTwrACFfqtCHAekVCx83osmlN41Hsv07PUj1EJOuXxtWYilNiCT9rHkJMHWJBhJik5vZ9xXrEaCgQKzS4Je5JC2APbc1JSEQRq8-p5icjrKJm7i9N8IPVXEcIMpjtk_UoT2_gYPV8PQ6OfUj3ivuZdOv4qSFXpYVOIa-DyDbSiYMwdc1VrCNunoj2sAFg72Sea1Jwesb_Hh--vJG-rQ8tlWx3g5rdehWlvFW5xhquNIJcix0EjsmP30tMJDkcfettJ1_YXK8BH2ZASNChupGrHM-HB2BAwojU5INyrtej2TsFvF3VhPBqIlRwUD1heFw7nuTNqi_PzkeXB-w9u_2QPOdN6ZymGNKDEBCx9dwgTMm9SJALwa-Il1Xz8gg2-tePsm9vEgYiB7-UpoHw1_I0BJgvHOyVoUa661RPK-0XsPSXTl979JOG0qsdlf-idPko5LpN4SD3Jt_jqiBgkLtnqhBSpcxnF7-YOKpIUXhMGkB6rqbUivR1_-AdxY_GQgBC4qPeuteP5xpzfcSv1lPC-Ef_XuDnaq5HSNyqNEMQnREfLQgZlfW9gGbGIwQAUmB8q1sIhbOaepayZZaVkAaAho78iiW0CjYl_Y_Mb_LHtModM9FnnpU1UFUUGpsHrUrJOpO2r3c-nZ4KnDVzGCr-j4Bnv4uhT2bUag4KaGkJ5JsfrGVKbXrOxWI2bZODCRFTvIPtrF0RT4ZdiOhXIAf9K30Jcmqq1zMZ9U_kB2Ti03lzftZlY2nlCynnLGkP-MplicxfhbK1-8FSic2j9EHHnh4_qN3-xoK270KhgDMP1ay8yPeV1TTg7SeYcpALIZWq9OPyoprnQfuKPPGkHCd24ud4dbl7oeKkteN_cYncn60PB9AC6dq0YqjL9P9ol7vqTT1TitPrmjVVz7UfEnm-iv5LWjjfBGD0HRNCpqYlJ_0vA25sWLLYJ04cnnhKQBbypPbbdFll4l7tB4lXtiUdbNdzqve1VcvLHsufJLzdZMTc_igVBawE4a7IU6vhsD7fd675PgfURllohWzXIaFnQuyA3U1yQHB854qm36iJVPvhhINZNByLzWf0DDjn65DizbKnjNOsBawbtIUY4TiLlCAGDaKGWMjYFOBhexr4Izs9Kz0kv-xmKAKpUQDyayqMEb4H6WsEQ8HWhArsZ1yI-o6MIqYKmi7BTg3S1g0xedBYME_9mbreNNAKdjJ3oxJRPfEFXiGcFt2hwOs2QwlcNQ6sxZGDVRr9mPGK40sTSUUoTUjH1MqpPyYX43FJvuJhv3MVqGDZ902Je2d2qHdTDygRZVUbizDiyST4j6gly0eyJk2V2K5TrzWQcNA9uGJPPm64ttWRWhwkRkOov0bas2Le56kG3YD5HrxNYC716HfmXnDcDVwQaV7wBYjKIn3LsWZm7dPAW2liIeJ1g6VgLpfHWXc8jyhq9HIM0cgl42axkI63PuTECxAXuiybSRo4bPSJXQ5BS1a7ZhHeAvSQjjibrsSqoJP3EUrQTfIi1fLiG1MZnHANOi6DYOfqF_ngrXrpI5gACeNmhE14MGRVQ5YoE9QjEOc9t92OC_reXyOAam-I49sm77n701NdfsvABqXM_dcpBxxJXGjUvRmCm8vJ7tz90qXaECpQ08L0P_IdMFx8Yw3IfLB7mtHOqnn-otnUixRaWxq35dRrKI_A4Bm_p09uBkDEYvu7I71xBYkdGUTRt5cxUyMlJ_VKuqfNLsphbZSy4WiX603fJgQWOnaauSNx8DeXcHmFlAZslHsI1DbYWEuAOB1rUc8QZ1VVlYEd_54-Ck6iyrAqyVspJ3DsReV7oofUtqJosGl3dI8jAU62OEimPyWjYPOmSZoV2R9D8ShsPrWUMaAYpn183k77SA7k0QUyQph03rVoqvE-Yq3M7VOR57fO1Xe1KLfMg5FHHdK697HBAJJM00RH-EihvqQYfeF6YzZWlpabvYSnhljRHoOglwpjhfBn4bzWldKj4r-NMHkdmNNon7aH3d1b7O8OjzihXt0FJWC5hVOxlR31GVoNVLYT-UnsoYKMaXnkt3Kiayc18vE6gckbghJtEQlVYeeRuGo5TKzTxm9sCNhPOanBToPkLZT8rWib4EaNmEYF9V8gwMVYZUhSZmUfJ4G9HW5I7xh178Wgu4HKM2pvk0-oflj2QYJMQxMcJlCFnffcxGC4LsULvo8BY40nxX9ub-gzQyFYTp5M9lphQzcvtBCB_umCt6QHS5hJ6CoAXKTBUYWqBWkiDJxcF2uJt3IHeiJIiqvDvSSMES1QSIKTDPLhOegpivfOJwwDiuZ8_pQUH4tP6SNcAgJ7OXdeflPm_PaPqnTrvD8dis5IA7zQFrY6oXa2JHhi0p0d-vW2dEs0M9wo9r2B1EKs3JlWRsP5r17KJLT4I6p1Qkvy-S8URHQ4Ue7bFHO94jEbFyI2WDIWVLqVRftTmX3BpkAhUVEe_0SrGf94uOyPoWGQpFB4vGtqGrbDGxQQWtP59Ihy5xrj5VoZhWxYb3WT460c63k_UIkm5Buz1fIQV68i899bw5FF560uHCz2gs0jJ4tRonyLiBpu4phvpkjhbknJ1sbg3a5uz3hNK6pmtwjoJzUYoej_bdeBj_fzwigPqTz9-MGOxqkcqaQpY_hXfxM-HWM_DXmi00nFxfvw4Fn5OWtlRUY-K-jNq2IVSRVbQ5VOhHrc2pNv-bKxOBVz_iwNgclJbzzGml9MWCiwLynbgxZUCkLps2wbyeXuZWE5Y5_1kqNe9i2d7Q5c-wbmfJfufnlyqkoYG987XWLPr4VslP8BPmBNLex48vkotOMk6-p6lpIehMT2u7PxS2fq-AtRZ7Jb2al_HRkat3fPpMUpRdNT2y6D2igs9iqURPnomUr1UAflA_HPuI4pc0z1B60CWfN4HZ-MVV6DK4o3URYqfVWbniAm29EMymK0UBi6k1U8THphvvEcf-RoA8iwTMQb4rHITw71NdsivsG45Yo1nIyEwoOL2iEDX4nGg9-Yp3YX2fHkVpUGxdrFiMBzSAaoh059USNF4jg1HTRwTpF816LfKpaHI-jbVxsEUEGx9OK14bNdqNyS6fLasY5wNpxL2Mt9u_rCRRu8CFIYbPMUsTUnzK_HRevz9JltzuvvfBD8L_urvSyDhaM7eLceugxEIXvplRfvJA7uV8_5V3qJVUEegX9LHX703iZzRRnYuWdxnQAOm7ulOe-Vv_GEt4qZIcGvjfZHmSChGhnx1MyXKPd3EZPH8SHBPKvMKfZw7WtCwcxuVbAIR4C_76i0rdH3Db5xBsH8V3oGpsYEyF-b6gDdv4OZ5yOjEdwcaDppb29L_H05SpUds1EKG-ZeJIwUjMvmWyxkTXQLs63s8AatFdfCsgrJq0c0pPtjBkmql3DbpbL9wfo-P85muhuE_VAK3SqpipCCybNlEHKvc400LMhAD_WoGOPU8UmD30-9h1M17mFkyu9jyVq1lybEOAUc9dab6y1fU_30apHhQMjl_gi-KzQH8s8uBneQgfCJNV2UF7UwV0INzx6FGW5JmBt5lTHs7A90xAHQeWNh11wvu4g5ub26U6VKGAnQnl7m5cd3pxVnz3xjCAX78JOeASO3FPWkOLHdPshr8awhAHdKTXYM1EjIQtBZSuHAGkJngMfFW6_1-1GQHpJBIUAmydfwqaaOen0ZLuIMd1pjpSg9edMDFIYWiVDRjk0fJJkF4y_lYQM5sJv8davpnhN2RO4p3gn6oWyqZ9DWgm6B16XeAW1WwBir0ceO9nt0PYFbw2iOYOdfr0qyO0jiPaQ0mo7X4NFJc-4uP3x8GCYia7ZcRrUQArVllu4cV2ErcYD5DP4XZZfVVfdDzSyzANbVIUIA2GD7QKOvudGPcDx_x-n_iMv-cbF0-i9lVdAwTBMlWIqXPhdWkfdbdmBca7-AYPxYm3tDqSZDDZ1osHb-cvThcHI4BRmMB5Qev2kTyD5yRL3-GFUVk1LJ0uqWjkBmZP3sp8k-WZ7jIFj9cW679BMl8WEhcH-4qno9d7BHy1YeeG6y9yGyEURs8KYeg8v8iARwvWRWvtwh7Ny9JL5TDYfvCaYgPIB9E2oI6u7V-PZSWYWIIHGv0kzLFkuhaM7rQHhAMnX7GSt4skyqOKKjZiNyh8zj2ookVlAh8jrKBMAh8ZhRdYZXOuG9i4-Tqvbz4vnQydvhOjQZ2Stuc6oVcvgxa5CPKM6PaVnBHH46KPiAR58BnJabTryb7XNqK8cQ9hlKEQatfcYeSGIJxsRnKOd6Qx4iMZpAGU11PQFfik7bOCU7cA1hn9X4ni21dt2hBIuXMjHT3rP04GXycxKm3fR1pWoMbgs4Ig_wQ3KslXIHkJYUbagULVw-Z3BpS_p5T-7tv8QR7KGapmaUsvbNBLLLEHAjlC-T4V3d2e0qkc4xlugyRclnZJhi_5OZgpaz0LeQuxGbjPneSoksch5Av9wzn1zTarrbxczvXy9OJ5dgxjn8hTVX7yK29A1uCSoIslFuWy7CrGC2LqUMso9j87-Vruk_AtLMYyoCqwinsjwdr2c7J4pIeKcDsu2I1JUeolU_u6SEnD3KcF-x5fs3FSWNG0EY0F-xtl7qBbnvgLV3kqeHKHHWqmdNCZ2eC48x_my2FGvPMHfOqHSEv5y_cZjX_zxRPiiHiIaZHYyfPZ6yQK5Sua_RuVbaecTh2w2CfGUsZ3DJaKmyUnux7bwcv2TCF_GNdYkgQTLm6X_R6HIRml83udDzs_cz7XtN8toVw0zBHga1LIFyRh6IJVb0azUUfmKuzQVNZ9h_9LliexOWnW_a-zmrw5B5IdPKRZBOWZc1QZO89zhKz28pr2--Vc_TIbdMuTZIGgmmlHYtTZouTDeasqX1cmdhSYrn5OaPgme0GZl1ojdwhyRZCu5Usi8Huw4Zu5_HO1B4uFOhpNdCT9cbXpL53tjY9ttYGaXAR4OWXU7vcxoIALgyGtbDTOP_n6SfIqtxYuMTpmACTEjzj4Ik70TouSbDlJCc60qU_AnToC2KKnAjAZ9TC7CnttcQhNmatxAW649OvGgoAnqCt8igR3vu5HuImpf9J-irisSu4hxRcmMhALr6d33OQc4DYWlq02r7hfYOs574fuLdozRl2Mdv45dwhvvE1As2P8mFSmSS8Nz40F9o43vGwbVrZqrrN_oSfPnNyZvpqufgo6wEriwJBvksZT8VVYIfcgr7EOIruFUSY2drB6afcJgmToy0snPqhAJg7R3fzPC8T72LG4d_XiyEeXir6psJuKzYYl0HQFfnuZIC5vFlRFz5Gb369T7MUShEDpBcqarDDQmfJjIEr9Dkn6y5disvtkejluQOeqIPTLpBh66U4OOsTeGu4NXplS5C0CLRqiDZYbXjtfUyXlugRx9OHhkpiCpMlZNGiamPlIJUXQZT5IqHQKYRCRLxbkiJbqpiIy0kSQftgkdT93A7VQxh2_M9Eael-a8uEXjrkK8ZHPpCzp4phAhlcy8d9HkWut7zOPsmxW.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8YXp1cmUifQ",
+                    "id": "rs_009163aebb75124f016b11b87a04cc87d1b8146fbd245c43c0",
                     "index": 1
                   }
                 ]
@@ -833,24 +833,24 @@
             }
           ],
           "usage": {
-            "prompt_tokens": 4052,
-            "completion_tokens": 1275,
-            "total_tokens": 5327,
+            "prompt_tokens": 4069,
+            "completion_tokens": 1319,
+            "total_tokens": 5388,
             "cost": 0,
             "is_byok": true,
             "prompt_tokens_details": {
               "cached_tokens": 2882,
-              "cache_write_tokens": 1167,
+              "cache_write_tokens": 1184,
               "audio_tokens": 0,
               "video_tokens": 0
             },
             "cost_details": {
-              "upstream_inference_cost": 0.000812495,
-              "upstream_inference_prompt_cost": 0.000174995,
-              "upstream_inference_completions_cost": 0.0006375
+              "upstream_inference_cost": 0.00083662,
+              "upstream_inference_prompt_cost": 0.00017712,
+              "upstream_inference_completions_cost": 0.0006595
             },
             "completion_tokens_details": {
-              "reasoning_tokens": 900,
+              "reasoning_tokens": 850,
               "image_tokens": 0,
               "audio_tokens": 0
             }
@@ -858,7 +858,7 @@
         },
         "bodyKind": "json"
       },
-      "latencyMs": 16512,
+      "latencyMs": 20419,
       "model": "openai/gpt-6-luna"
     }
   ]
