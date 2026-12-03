@@ -64,7 +64,7 @@ Order of checks for each generated statement:
 4. `prepare` on the worker's read-only connection; reject if `statement.sourceSQL` (normalised) is shorter than the input (catches any tail the tokenizer missed).
 5. Authorizer denies any non-read action at prepare time (defence in depth; also blocks `WITH ... DELETE`).
 6. Execute wrapped as `SELECT * FROM (<sql>) LIMIT <rowLimit + 1>`; if rowLimit + 1 rows come back, return rowLimit rows and `truncated: true`.
-7. Run in a worker thread; the main thread `terminate()`s the worker after `ANALYTICS_QUERY_TIMEOUT_MS` and returns `timeout`.
+7. Run in a child process (not a worker thread: `node:sqlite` cannot interrupt a running step); the main thread kills the process after `ANALYTICS_QUERY_TIMEOUT_MS` and returns `timeout`.
 8. Write an audit row (writer connection) for every attempt: accepted, rejected (with reason code), error (SQLite message), timeout.
 
 Rejection reason codes: `EMPTY`, `TOO_LONG`, `MULTIPLE_STATEMENTS`, `NOT_SELECT`, `AUTHORIZER_DENIED`, `SQL_ERROR`, `TIMEOUT`.

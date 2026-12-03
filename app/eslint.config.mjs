@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "node_modules/**",
     "data/**",
     "eval/reports/**",
+    "coverage/**",
     "playwright-report/**",
     "test-results/**",
   ]),

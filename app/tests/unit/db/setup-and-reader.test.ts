@@ -44,13 +44,13 @@ describe("db:setup", () => {
     for (const t of ["cases", "case_photos", "assessments", "rule_results", "jev_judgments", "decisions", "chat_messages", "schema_migrations"]) {
       expect(names).toContain(t);
     }
-    expect(names).not.toContain("analytics_audit_log");
+    expect(names).toContain("analytics_audit_log");
     const idx = (db.prepare("SELECT name FROM sqlite_master WHERE type = 'index'").all() as { name: string }[]).map((r) => r.name);
     for (const i of ["ix_order_items_order", "ix_orders_customer", "ix_complaints_order", "ix_complaints_product_type_created", "ix_complaints_created", "ix_products_name"]) {
       expect(idx).toContain(i);
     }
     const max = db.prepare("SELECT MAX(version) AS v FROM schema_migrations").get() as { v: number };
-    expect(max.v).toBe(2);
+    expect(max.v).toBe(3);
     db.close();
   });
 
@@ -59,7 +59,7 @@ describe("db:setup", () => {
     const file = path.join(dir, "lab.db");
     const first = setup(file, { quiet: true });
     const second = setup(file, { quiet: true });
-    expect(first.applied).toEqual([1, 2]);
+    expect(first.applied).toEqual([1, 2, 3]);
     expect(second.applied).toEqual([]);
     expect(second.counts).toEqual(first.counts);
     expect(fs.existsSync(path.join(dir, "uploads"))).toBe(true);
@@ -81,7 +81,7 @@ describe("assertMigrationsCurrent", () => {
     // sample tables only (copy template, drop to version 1 state)
     fs.copyFileSync(tmp.path, file);
     const w = new DatabaseSync(file);
-    w.exec("DELETE FROM schema_migrations WHERE version = 2");
+    w.exec("DELETE FROM schema_migrations WHERE version >= 2");
     w.close();
     const r = openReader(file);
     expect(() => assertMigrationsCurrent(r, migrationsDir)).toThrow("Uruchom npm run db:migrate");

@@ -86,6 +86,20 @@ export type FinishInput = {
 
 export type UIMessageLike = { id: string; role: string; parts: unknown[]; metadata?: unknown };
 
+export type AnalyticsAuditInput = {
+  sessionId: string;
+  attempt: number;
+  sqlText: string;
+  status: "ok" | "rejected" | "error" | "timeout";
+  reasonCode: string | null;
+  errorMessage: string | null;
+  rowCount: number | null;
+  truncated: boolean;
+  durationMs: number;
+};
+
+export type AnalyticsAuditRow = AnalyticsAuditInput & { id: number; createdAt: string };
+
 export type DecideAction = { action: "confirm" } | { action: "override"; decision: Decision; note: string };
 
 export type CaseRepository = ReturnType<typeof createCaseRepository>;
@@ -327,6 +341,51 @@ export function createCaseRepository(dbPath: string) {
           "UPDATE cases SET final_decision = ?, decision_source = ?, override_note = ?, decided_at = ?, status = 'closed', updated_at = ? WHERE id = ?",
         ).run(finalDecision, source, note, ts, ts, caseId);
         return getCaseRow(caseId)!;
+      });
+    },
+
+    appendAnalyticsAudit(row: AnalyticsAuditInput): void {
+      db.prepare(
+        `INSERT INTO analytics_audit_log (session_id, created_at, attempt, sql_text, status, reason_code, error_message, row_count, truncated, duration_ms)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(
+        row.sessionId, now(), row.attempt, row.sqlText, row.status, row.reasonCode, row.errorMessage, row.rowCount,
+        row.truncated ? 1 : 0, row.durationMs,
+      );
+    },
+
+    getAnalyticsAudit(sessionId: string): AnalyticsAuditRow[] {
+      const rows = db.prepare("SELECT * FROM analytics_audit_log WHERE session_id = ? ORDER BY id").all(sessionId) as Record<string, unknown>[];
+      return rows.map((r) => ({
+        id: r.id as number,
+        sessionId: r.session_id as string,
+        createdAt: r.created_at as string,
+        attempt: r.attempt as number,
+        sqlText: r.sql_text as string,
+        status: r.status as AnalyticsAuditInput["status"],
+        reasonCode: r.reason_code as string | null,
+        errorMessage: r.error_message as string | null,
+        rowCount: r.row_count as number | null,
+        truncated: r.truncated === 1,
+        durationMs: r.duration_ms as number,
+      }));
+    },
+
+    /** Upserts analytics chat messages by id; new ones get the next seq of the session. */
+    appendAnalyticsMessages(sessionId: string, messages: UIMessageLike[]): void {
+      tx(() => {
+        const existing = db.prepare("SELECT seq FROM analytics_messages WHERE id = ? AND session_id = ?");
+        const nextSeq = db.prepare("SELECT COALESCE(MAX(seq), 0) + 1 AS n FROM analytics_messages WHERE session_id = ?");
+        const insert = db.prepare("INSERT INTO analytics_messages (id, session_id, seq, role, parts_json, created_at) VALUES (?, ?, ?, ?, ?, ?)");
+        const update = db.prepare("UPDATE analytics_messages SET role = ?, parts_json = ? WHERE id = ? AND session_id = ?");
+        for (const m of messages) {
+          if (existing.get(m.id, sessionId)) {
+            update.run(m.role, JSON.stringify(m.parts), m.id, sessionId);
+          } else {
+            const { n } = nextSeq.get(sessionId) as { n: number };
+            insert.run(m.id, sessionId, n, m.role, JSON.stringify(m.parts), now());
+          }
+        }
       });
     },
 
