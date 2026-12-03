@@ -17,8 +17,6 @@ const requireLedger = path.resolve(__dirname, "tests/support/cost-ledger/require
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   test: {
-    // Root-only option in Vitest 5. Needed while the eval project has no files (T21).
-    passWithNoTests: true,
     projects: [
       {
         extends: true,
