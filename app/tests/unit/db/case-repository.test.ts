@@ -165,6 +165,26 @@ describe("case lifecycle", () => {
     expect(d.assessments.map((a) => a.seq)).toEqual([1, 2]);
   });
 
+  it("resumeAssessment reopens the failed assessment in place for a retry (D-02)", () => {
+    const caseId = repo.createCase(input);
+    repo.addPhoto(caseId, photo);
+    const { assessmentId } = repo.startAssessment(caseId, { trigger: "initial", photoId: photo.id });
+    repo.saveStage(assessmentId, "rules", { results: [{ ruleCode: "RETURN_WINDOW", resultCode: "within" }] });
+    repo.failAssessment(assessmentId, "jev", { code: "JEV_TIMEOUT", message: "timeout" });
+    repo.resumeAssessment(assessmentId);
+    const d = getCaseDetail(reader, caseId)!;
+    expect(d.case).toMatchObject({ status: "analysing", currentAssessmentId: assessmentId });
+    expect(d.assessments).toHaveLength(1);
+    expect(d.assessments[0]).toMatchObject({ id: assessmentId, status: "running", failedStage: null });
+    expect(d.assessments[0]!.stageOutputs).not.toHaveProperty("error");
+    expect(d.assessments[0]!.stageOutputs).toHaveProperty("rules");
+  });
+
+  it("resumeAssessment refuses an assessment that is not failed", () => {
+    const { assessmentId } = newReadyCase();
+    expect(() => repo.resumeAssessment(assessmentId)).toThrow();
+  });
+
   it("saveStage replaces rule_results and jev_judgments on re-save and adds llm cost", () => {
     const { assessmentId, caseId } = newReadyCase();
     repo.saveStage(assessmentId, "rules", { results: [{ ruleCode: "RETURN_WINDOW", resultCode: "within" }] });

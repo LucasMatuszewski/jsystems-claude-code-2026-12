@@ -94,6 +94,7 @@ export function prepareAssessment(deps: PipelineDeps, caseId: string, mode: "ret
       return failure(409, "RETRY_NOT_ALLOWED", "Ponowienie jest możliwe tylko po błędzie analizy");
     }
     if (running.has(current.id)) return failure(409, "ASSESSMENT_IN_PROGRESS", "Analiza jest w toku");
+    deps.repo.resumeAssessment(current.id);
     return { ok: true, caseId, assessmentId: current.id, mode };
   }
 

@@ -262,6 +262,24 @@ export function createCaseRepository(dbPath: string) {
       });
     },
 
+    /** Reopens a failed assessment in place for a retry (ADR-000 D-02): earlier stage outputs stay, the error is dropped. */
+    resumeAssessment(assessmentId: string): void {
+      tx(() => {
+        const cur = db.prepare("SELECT case_id, status, stage_outputs_json FROM assessments WHERE id = ?").get(assessmentId) as
+          | { case_id: string; status: string; stage_outputs_json: string | null }
+          | undefined;
+        if (!cur) throw new Error(`Nie znaleziono oceny ${assessmentId}`);
+        if (cur.status !== "failed" && cur.status !== "running") throw new Error(`Ocena ${assessmentId} nie jest przerwana`);
+        const outputs = cur.stage_outputs_json ? (JSON.parse(cur.stage_outputs_json) as Json) : {};
+        delete outputs.error;
+        const ts = now();
+        db.prepare(
+          "UPDATE assessments SET status = 'running', failed_stage = NULL, completed_at = NULL, stage_outputs_json = ? WHERE id = ?",
+        ).run(JSON.stringify(outputs), assessmentId);
+        db.prepare("UPDATE cases SET status = 'analysing', current_assessment_id = ?, updated_at = ? WHERE id = ?").run(assessmentId, ts, cur.case_id);
+      });
+    },
+
     appendMessages(caseId: string, messages: UIMessageLike[]): void {
       upsertMessages(caseId, messages);
     },

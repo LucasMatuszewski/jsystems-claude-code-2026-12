@@ -129,6 +129,9 @@ describe("pipeline (recorded)", () => {
     const good = createPipelineDeps(env.cfg(), { fetch: mf.fetch, repo: bad.repo, reader: bad.reader });
     const prepared = prepareAssessment(good, caseId, "retry");
     expect(prepared).toMatchObject({ ok: true, assessmentId });
+    d = getCaseDetail(bad.reader, caseId)!;
+    expect(d.case.status).toBe("analysing");
+    expect(d.assessments[0]).toMatchObject({ id: assessmentId, status: "running", failedStage: null });
     const events2: PipelineEvent[] = [];
     const status = await runPipeline(good, { caseId, assessmentId, mode: "retry" }, (e) => events2.push(e));
     await mf.done();
