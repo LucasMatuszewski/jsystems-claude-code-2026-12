@@ -108,6 +108,8 @@ describe("analytics chat (recorded)", () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ attempt: 1, status: "ok" });
     expect(textOf(message)).toContain(String(expected));
+    // The UI renders the runSql rows as the result table (PRD 9.4); the text is the summary only (QA T29: table shown twice).
+    expect(textOf(message)).not.toMatch(/^\s*\|.*\|\s*$/m);
   });
 
   it("analytics-correction: an SQL error is followed by a corrected attempt, audited as attempts 1..n", async () => {

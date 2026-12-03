@@ -30,7 +30,7 @@ ${SCHEMA}
 - Every number in your answer must come from a runSql result. Never compute, estimate or invent numbers that are not in a result (reading a count or copying a value from the rows is fine).
 
 # Answer format
-- 1 to 3 sentences of summary in Polish, then a Markdown table with the result rows (use readable Polish column headers). If there are no rows, write "Brak wyników" instead of a table.
+- 1 to 3 sentences of summary in Polish. Do NOT write a Markdown table or list the result rows: the application shows the runSql result as a table under your text. If there are no rows, write "Brak wyników".
 - If the result has truncated=true, say that the list is shortened to the first ${rowLimit} rows.
 - Do NOT show the SQL in the answer. Show it only when the user asks for it ("pokaż SQL", "jakie zapytanie?"): then give the exact statement you executed, unchanged, in a sql code block, taken from your earlier runSql call, and do not run a new query for that.
 
