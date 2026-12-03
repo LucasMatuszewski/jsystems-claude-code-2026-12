@@ -2,23 +2,13 @@ import Link from "next/link";
 import { StatusBadge } from "@/components/cases/status-badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { CASE_TYPE_LABELS, DECISION_LABELS, DECISION_SOURCE_LABELS, REASON_CATEGORY_LABELS } from "@/lib/labels";
+import { CASE_TYPE_LABELS, DECISION_SOURCE_LABELS, decisionLabelFor, formatDateTime, REASON_CATEGORY_LABELS } from "@/lib/labels";
 import type { ReasonCategory } from "@/lib/schemas/enums";
 import type { CaseListRow } from "@/server/db/read-queries";
 
-const dateFmt = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: "Europe/Warsaw",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-
 /** ISO timestamp -> "YYYY-MM-DD HH:mm" in Europe/Warsaw. */
 export function formatCaseDate(iso: string): string {
-  return dateFmt.format(new Date(iso));
+  return formatDateTime(iso);
 }
 
 export function CaseTable({ rows, filtered }: { rows: CaseListRow[]; filtered: boolean }) {
@@ -67,10 +57,10 @@ export function CaseTable({ rows, filtered }: { rows: CaseListRow[]; filtered: b
             <TableCell>{CASE_TYPE_LABELS[r.type]}</TableCell>
             <TableCell>{r.productName}</TableCell>
             <TableCell>{REASON_CATEGORY_LABELS[r.reasonCategory as ReasonCategory] ?? r.reasonCategory}</TableCell>
-            <TableCell>{r.proposedDecision ? DECISION_LABELS[r.proposedDecision] : "—"}</TableCell>
+            <TableCell>{decisionLabelFor(r.type, r.proposedDecision)}</TableCell>
             <TableCell>
               {r.finalDecision
-                ? `${DECISION_LABELS[r.finalDecision]}${r.decisionSource ? ` (${DECISION_SOURCE_LABELS[r.decisionSource]})` : ""}`
+                ? `${decisionLabelFor(r.type, r.finalDecision)}${r.decisionSource ? ` (${DECISION_SOURCE_LABELS[r.decisionSource]})` : ""}`
                 : "—"}
             </TableCell>
             <TableCell>

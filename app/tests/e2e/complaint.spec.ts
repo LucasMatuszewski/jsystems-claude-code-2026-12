@@ -74,5 +74,5 @@ test("E2E-1 reklamacja: formularz, pipeline, panel, czat, decyzja, zamknięcie",
   await page.goto("/cases");
   await page.waitForLoadState("networkidle");
   const row = page.getByRole("row").filter({ has: page.locator(`a[href="/cases/${caseId}"]`) });
-  await expect(row).toContainText(/(Uznanie \/ przyjęcie|Odrzucenie|Częściowy zwrot) \((AI|człowiek)\)/);
+  await expect(row).toContainText(/(Uznanie reklamacji|Odrzucenie|Częściowy zwrot) \((AI|człowiek)\)/);
 });

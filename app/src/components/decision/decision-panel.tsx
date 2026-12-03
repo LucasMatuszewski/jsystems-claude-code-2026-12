@@ -13,6 +13,7 @@ import {
   formatRoutingReason,
 } from "@/lib/labels";
 import type {
+  CaseType,
   EquipmentCategory,
   FlagCode,
   JevQuestionKey,
@@ -126,7 +127,7 @@ function ImageDescriptionBox({ value }: { value: unknown }) {
   );
 }
 
-function RuleResults({ current }: { current: Assessment }) {
+function RuleResults({ current, caseType }: { current: Assessment; caseType: CaseType }) {
   const rules = current.ruleResults.filter((r) => r.ruleCode !== "KNOWN_ISSUE");
   if (!rules.length) return null;
   return (
@@ -142,7 +143,7 @@ function RuleResults({ current }: { current: Assessment }) {
               </div>
               {values ? <p className="text-xs text-muted-foreground">{values}</p> : null}
               {r.hardOutcome ? (
-                <p className="text-xs font-semibold text-brand-primary">Reguła nadrzędna: {decisionLabel(r.hardOutcome)}</p>
+                <p className="text-xs font-semibold text-brand-primary">Reguła nadrzędna: {decisionLabel(caseType, r.hardOutcome)}</p>
               ) : null}
             </li>
           );
@@ -166,7 +167,7 @@ function KnownIssueBox({ current }: { current: Assessment }) {
   );
 }
 
-function JevJudgments({ current }: { current: Assessment }) {
+function JevJudgments({ current, caseType }: { current: Assessment; caseType: CaseType }) {
   if (!current.jevJudgments.length) return null;
   return (
     <Section title="Oceny Jev">
@@ -175,7 +176,7 @@ function JevJudgments({ current }: { current: Assessment }) {
           <li key={j.id} className="rounded-lg border px-3 py-2 text-sm">
             <div className="flex items-center justify-between gap-2">
               <span className="font-medium">{JEV_QUESTION_LABELS[j.questionKey as JevQuestionKey] ?? "—"}</span>
-              <span>{jevValueLabel(j.questionKey, j.value)}</span>
+              <span>{jevValueLabel(caseType, j.questionKey, j.value)}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               {j.status === "refusal" ? (
@@ -226,7 +227,7 @@ function FlagsAndReasons({ current }: { current: Assessment }) {
   );
 }
 
-function PreviousAssessments({ list }: { list: Assessment[] }) {
+function PreviousAssessments({ list, caseType }: { list: Assessment[]; caseType: CaseType }) {
   if (!list.length) return null;
   return (
     <details className="rounded-lg border p-3 text-sm">
@@ -238,7 +239,7 @@ function PreviousAssessments({ list }: { list: Assessment[] }) {
               Ocena #{a.seq} · {TRIGGER_LABELS[a.trigger]}
             </p>
             <p className="text-xs text-muted-foreground">
-              Propozycja: {decisionLabel(proposalDecision(a))} · {formatTimestamp(a.startedAt)}
+              Propozycja: {decisionLabel(caseType, proposalDecision(a))} · {formatTimestamp(a.startedAt)}
             </p>
             {asArray<RoutingReason>(a.routingReasons).map((r, i) => (
               <p key={`${r.code}-${i}`} className="text-xs text-muted-foreground">
@@ -257,7 +258,7 @@ function ClosedDecision({ detail }: { detail: CaseDetail }) {
   return (
     <section aria-label="Decyzja końcowa" className="flex flex-col gap-2 rounded-xl border border-success/40 bg-success-tint p-4">
       <h2 className="text-sm font-semibold text-success">Sprawa zamknięta</h2>
-      <p className="text-lg font-bold">Decyzja końcowa: {decisionLabel(c.finalDecision)}</p>
+      <p className="text-lg font-bold">Decyzja końcowa: {decisionLabel(c.type, c.finalDecision)}</p>
       <dl className="flex flex-col gap-1">
         <Row label="Źródło decyzji">{c.decisionSource ? DECISION_SOURCE_LABELS[c.decisionSource] : "—"}</Row>
         {c.decidedAt ? <Row label="Czas decyzji">{formatTimestamp(c.decidedAt)}</Row> : null}
@@ -290,7 +291,7 @@ export function DecisionPanel({ detail }: { detail: CaseDetail }) {
       {closed ? (
         <ClosedDecision detail={detail} />
       ) : c.status !== "analysing" ? (
-        <DecisionBar caseId={c.id} status={c.status} proposedDecision={proposalDecision(current)} />
+        <DecisionBar caseId={c.id} caseType={c.type} status={c.status} proposedDecision={proposalDecision(current)} />
       ) : (
         <p role="status" className="text-sm text-muted-foreground">
           Analiza w toku…
@@ -303,10 +304,10 @@ export function DecisionPanel({ detail }: { detail: CaseDetail }) {
       <CaseSummary detail={detail} />
       <PhotoPreview caseId={c.id} detail={detail} current={current} />
       {current ? <ImageDescriptionBox value={current.imageDescription} /> : null}
-      {current ? <RuleResults current={current} /> : null}
+      {current ? <RuleResults current={current} caseType={c.type} /> : null}
       {current ? <KnownIssueBox current={current} /> : null}
-      {current ? <JevJudgments current={current} /> : null}
-      <PreviousAssessments list={previous} />
+      {current ? <JevJudgments current={current} caseType={c.type} /> : null}
+      <PreviousAssessments list={previous} caseType={c.type} />
     </aside>
   );
 }

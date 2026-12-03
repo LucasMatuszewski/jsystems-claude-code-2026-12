@@ -46,3 +46,21 @@ describe("labels", () => {
     );
   });
 });
+
+describe("decisionLabelFor (QA T24: accept wording depends on the case type)", () => {
+  it("names accept per case type and keeps reject / partial refund", () => {
+    expect(L.decisionLabelFor("complaint", "accept")).toBe("Uznanie reklamacji");
+    expect(L.decisionLabelFor("return", "accept")).toBe("Przyjęcie zwrotu");
+    expect(L.decisionLabelFor("complaint", "reject")).toBe("Odrzucenie");
+    expect(L.decisionLabelFor("return", "partial_refund")).toBe("Częściowy zwrot");
+    expect(L.decisionLabelFor("return", null)).toBe("—");
+  });
+});
+
+describe("formatDateTime (QA T24: one time zone in the list and the case view)", () => {
+  it("formats ISO timestamps as YYYY-MM-DD HH:mm in Europe/Warsaw", () => {
+    expect(L.formatDateTime("2026-12-03T21:59:30.000Z")).toBe("2026-12-03 22:59"); // CET, UTC+1
+    expect(L.formatDateTime("2026-07-01T10:05:00.000Z")).toBe("2026-07-01 12:05"); // CEST, UTC+2
+    expect(L.formatDateTime("2026-12-31T23:30:00.000Z")).toBe("2027-01-01 00:30");
+  });
+});

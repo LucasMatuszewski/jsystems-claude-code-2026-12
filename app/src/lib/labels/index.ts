@@ -162,3 +162,25 @@ export function formatRoutingReason(r: RoutingReason): string {
 export function formatProbability(p: number): string {
   return `${(p * 100).toFixed(1).replace(".", ",")}%`;
 }
+
+/** Decision wording per case type (PRD 11.5): accept is "Uznanie reklamacji" or "Przyjęcie zwrotu". */
+export function decisionLabelFor(caseType: CaseType, decision: Decision | string | null | undefined): string {
+  if (!decision) return "—";
+  if (decision === "accept") return caseType === "complaint" ? "Uznanie reklamacji" : "Przyjęcie zwrotu";
+  return DECISION_LABELS[decision as Decision] ?? "—";
+}
+
+const DATE_TIME_FMT = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** ISO timestamp -> "YYYY-MM-DD HH:mm" in Europe/Warsaw; fixed zone, so server and client render the same text. */
+export function formatDateTime(iso: string): string {
+  return DATE_TIME_FMT.format(new Date(iso));
+}

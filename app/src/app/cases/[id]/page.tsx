@@ -23,7 +23,7 @@ export default async function CasePage({ params }: PageProps<"/cases/[id]">) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <Link href={"/cases" as Route} className="text-sm text-accent-blue underline">
+        <Link href={"/cases" as Route} className="text-sm font-medium text-brand-primary hover:underline">
           Sprawy
         </Link>
         <span className="text-muted-foreground">/</span>

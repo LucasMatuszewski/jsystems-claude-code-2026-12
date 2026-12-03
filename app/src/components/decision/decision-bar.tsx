@@ -6,9 +6,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { DECISION_LABELS } from "@/lib/labels";
+import { decisionLabelFor } from "@/lib/labels";
 import type { ApiError } from "@/lib/schemas/api-error";
-import { DECISIONS, type CaseStatus, type Decision } from "@/lib/schemas/enums";
+import { DECISIONS, type CaseStatus, type CaseType, type Decision } from "@/lib/schemas/enums";
 import { decisionLabel } from "./format";
 
 const MIN_NOTE = 10;
@@ -30,10 +30,12 @@ async function postDecision(caseId: string, body: object): Promise<string | null
 
 export function DecisionBar({
   caseId,
+  caseType,
   status,
   proposedDecision,
 }: {
   caseId: string;
+  caseType: CaseType;
   status: CaseStatus;
   proposedDecision: Decision | null;
 }) {
@@ -64,7 +66,7 @@ export function DecisionBar({
     <section aria-label="Decyzja" className="flex flex-col gap-3 rounded-xl border bg-white p-4">
       <div>
         <h2 className="text-sm font-semibold text-muted-foreground">Proponowana decyzja</h2>
-        <p className="text-lg font-bold text-brand-primary">{proposedDecision ? decisionLabel(proposedDecision) : "Brak propozycji"}</p>
+        <p className="text-lg font-bold text-brand-primary">{proposedDecision ? decisionLabel(caseType, proposedDecision) : "Brak propozycji"}</p>
       </div>
 
       {!overriding ? (
@@ -111,7 +113,7 @@ export function DecisionBar({
                   onChange={() => setDecision(d)}
                   className="size-4 accent-[#800000]"
                 />
-                {DECISION_LABELS[d]}
+                {decisionLabelFor(caseType, d)}
               </label>
             ))}
           </fieldset>

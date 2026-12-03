@@ -1,17 +1,17 @@
-import { DECISION_LABELS, JEV_NEXT_STEP_LABELS, RULE_RESULT_LABELS, type RuleResultKey } from "@/lib/labels";
-import type { Decision, JevNextStep } from "@/lib/schemas/enums";
+import { decisionLabelFor, formatDateTime, JEV_NEXT_STEP_LABELS, RULE_RESULT_LABELS, type RuleResultKey } from "@/lib/labels";
+import type { CaseType, JevNextStep } from "@/lib/schemas/enums";
 
-/** ISO timestamp -> "YYYY-MM-DD HH:mm" (UTC, deterministic between server and client). */
+/** ISO timestamp -> "YYYY-MM-DD HH:mm" in Europe/Warsaw, the same as the case list. */
 export function formatTimestamp(iso: string): string {
-  return iso.slice(0, 16).replace("T", " ");
+  return formatDateTime(iso);
 }
 
 export function ruleResultLabel(ruleCode: string, resultCode: string): string {
   return RULE_RESULT_LABELS[`${ruleCode}.${resultCode}` as RuleResultKey] ?? "—";
 }
 
-export function decisionLabel(d: string | null | undefined): string {
-  return d ? (DECISION_LABELS[d as Decision] ?? "—") : "—";
+export function decisionLabel(caseType: CaseType, d: string | null | undefined): string {
+  return decisionLabelFor(caseType, d);
 }
 
 type Values = Record<string, unknown>;
@@ -38,11 +38,11 @@ export function formatRuleValues(ruleCode: string, raw: unknown): string | null 
   }
 }
 
-export function jevValueLabel(questionKey: string, value: string | null): string {
+export function jevValueLabel(caseType: CaseType, questionKey: string, value: string | null): string {
   if (value === null) return "—";
   if (value === "yes") return "tak";
   if (value === "no") return "nie";
-  if (questionKey === "recommended_decision") return decisionLabel(value);
+  if (questionKey === "recommended_decision") return decisionLabel(caseType, value);
   if (questionKey === "next_step") return JEV_NEXT_STEP_LABELS[value as JevNextStep] ?? "—";
   if (questionKey === "known_issue_match") return ruleResultLabel("KNOWN_ISSUE", value);
   return "—";
