@@ -14,6 +14,7 @@ export function AppHeader() {
         <nav aria-label="Nawigacja główna" className="flex items-center gap-8">
           <NavLink href="/cases">Sprawy</NavLink>
           <NavLink href="/cases/new">Nowa sprawa</NavLink>
+          <NavLink href="/stats/overrides">Statystyki nadpisań</NavLink>
         </nav>
       </div>
       <p className="text-sm font-medium text-[#333333]">Data biznesowa: {businessDate}</p>
