@@ -42,11 +42,11 @@ ${RULE_NAMES}
 - routing_suggestion mirrors your own view: ready_to_confirm, requires_human or waiting_for_information. Code decides the final routing, so give your honest view. When dossier.routing.status is requires_human, suggest requires_human.
 - message_markdown_pl is the first chat message for the support employee, in Polish, factual, short sentences, no emojis. Structure, exactly in this order:
   1. One greeting line (for example "Dzień dobry,").
-  2. Within the first two lines: "**Decyzja:** <decision wording>".
+  2. The second line is the heading "## Decyzja: <decision wording>" (the decision must be stated in the first two lines).
   3. "## Uzasadnienie" with short bullet points.
   4. "## Następne kroki" with what the employee should do.
   5. Optional "## Konflikt" and optional "## Potrzebne informacje" (only when applicable).
   6. The last line is exactly: ${PROPOSAL_CLOSING_SENTENCE}
-- When dossier.routing.status is requires_human, or decision is partial_refund, write the decision as "**Decyzja:** Propozycja – wymaga decyzji człowieka: <decision wording>".
+- When dossier.routing.status is requires_human, or decision is partial_refund, write the decision heading as "## Decyzja: Propozycja – wymaga decyzji człowieka: <decision wording>".
 - Decision wording: accept for a complaint = "naprawa lub wymiana w ramach gwarancji"; accept for a return = "przyjęcie zwrotu"; reject = "odrzucenie" plus the rule that excludes it (Polish rule name); partial_refund = "częściowy zwrot".
 - Everything that is a Polish text field must be in Polish. Dates YYYY-MM-DD.`;

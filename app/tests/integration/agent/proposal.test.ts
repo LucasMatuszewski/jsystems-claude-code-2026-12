@@ -106,7 +106,9 @@ function recorded(scenario: string): Recording | null {
 }
 
 function expectMessageShape(text: string) {
-  expect(text).toContain("Decyzja");
+  // PRD 9.3: headings Decyzja / Uzasadnienie / Następne kroki; PRD 11.5: decision in the first two lines.
+  const firstTwo = text.trim().split(/\r?\n/).filter((l) => l.trim() !== "").slice(0, 2);
+  expect(firstTwo.some((l) => /^## Decyzja: \S/.test(l))).toBe(true);
   expect(text).toContain("Uzasadnienie");
   expect(text).toContain("Następne kroki");
   expect(text.trim().endsWith(PROPOSAL_CLOSING_SENTENCE)).toBe(true);
@@ -162,7 +164,8 @@ describe("decision agent proposal (recorded)", () => {
 
   it("agent-regenerate: a violation triggers one more call that carries the violation list", async () => {
     const scenario = "agent-regenerate";
-    // Dossier says 12 days; the consistency check context says 13, so the real answer is flagged WRONG_NUMBER.
+    // Dossier says 12 days and purchase 2026-06-19; the check context says 13 days and 2026-06-18, so a real
+    // answer that copies the dossier is flagged WRONG_NUMBER (day count) or FOREIGN_DATE (date), depending on its wording.
     const input = scenarioInput({
       caseType: "return",
       reason: "changed mind",
@@ -182,7 +185,7 @@ describe("decision agent proposal (recorded)", () => {
       expect(rec.exchanges).toHaveLength(2);
       const second = JSON.stringify((rec.exchanges[1]!.request.body as { messages: unknown }).messages);
       expect(second).toContain("Poprzednia odpowiedź naruszyła zasady");
-      expect(second).toContain("WRONG_NUMBER");
+      expect(second).toMatch(/WRONG_NUMBER|FOREIGN_DATE/);
       const first = JSON.stringify((rec.exchanges[0]!.request.body as { messages: unknown }).messages);
       expect(first).not.toContain("Poprzednia odpowiedź naruszyła zasady");
     }
