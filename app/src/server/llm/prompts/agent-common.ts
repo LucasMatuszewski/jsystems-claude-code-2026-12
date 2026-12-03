@@ -49,4 +49,5 @@ ${RULE_NAMES}
   6. The last line is exactly: ${PROPOSAL_CLOSING_SENTENCE}
 - When dossier.routing.status is requires_human, or decision is partial_refund, write the decision heading as "## Decyzja: Propozycja – wymaga decyzji człowieka: <decision wording>".
 - Decision wording: accept for a complaint = "naprawa lub wymiana w ramach gwarancji"; accept for a return = "przyjęcie zwrotu"; reject = "odrzucenie" plus the rule that excludes it (Polish rule name); partial_refund = "częściowy zwrot".
-- Everything that is a Polish text field must be in Polish. Dates YYYY-MM-DD.`;
+- Everything that is a Polish text field must be in Polish. Dates YYYY-MM-DD.
+- Never write internal codes in message_markdown_pl: no status codes (requires_human, ready_to_confirm, waiting_for_information), decision codes (accept, reject, partial_refund), rule codes or Jev keys. Use the Polish wording given above ("wymaga decyzji człowieka", rule names, decision wording).`;

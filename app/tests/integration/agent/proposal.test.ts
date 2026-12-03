@@ -109,6 +109,8 @@ function expectMessageShape(text: string) {
   // PRD 9.3: headings Decyzja / Uzasadnienie / Następne kroki; PRD 11.5: decision in the first two lines.
   const firstTwo = text.trim().split(/\r?\n/).filter((l) => l.trim() !== "").slice(0, 2);
   expect(firstTwo.some((l) => /^## Decyzja: \S/.test(l))).toBe(true);
+  // QA T24 D3: no internal status/decision codes in the Polish message.
+  expect(text).not.toMatch(/\b(requires_human|ready_to_confirm|waiting_for_information|partial_refund)\b/);
   expect(text).toContain("Uzasadnienie");
   expect(text).toContain("Następne kroki");
   expect(text.trim().endsWith(PROPOSAL_CLOSING_SENTENCE)).toBe(true);
