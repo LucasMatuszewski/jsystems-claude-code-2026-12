@@ -1,4 +1,3 @@
-import type { Route } from "next";
 import Link from "next/link";
 import { StatusBadge } from "@/components/cases/status-badge";
 import { Button } from "@/components/ui/button";
@@ -32,7 +31,7 @@ export function CaseTable({ rows, filtered }: { rows: CaseListRow[]; filtered: b
         {!filtered && (
           <Button
             nativeButton={false}
-            render={<Link href={"/cases/new" as Route} />}
+            render={<Link href="/cases/new" />}
             className="h-10 rounded-full px-8 font-bold shadow-[0_4px_25px_rgba(128,0,0,0.3)]"
           >
             Nowa sprawa
@@ -59,7 +58,7 @@ export function CaseTable({ rows, filtered }: { rows: CaseListRow[]; filtered: b
           <TableRow key={r.id} className="relative cursor-pointer hover:bg-muted/50">
             <TableCell className="whitespace-nowrap">
               <Link
-                href={`/cases/${r.id}` as Route}
+                href={`/cases/${r.id}`}
                 className="font-medium text-brand-primary after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {formatCaseDate(r.createdAt)}
