@@ -29,7 +29,7 @@ Facts from the data (2026-12-03): 12 cards, each with sections `Specyfikacja`, `
 ### 3.1 Policy documents (`docs/policies/`)
 Written in Polish (prompt input, business owners read them), short (≤ 1 page each), created in the first implementation task from the PRD rules and the cards:
 - `returns-policy.md`: 14-day consumer return without reason (day 0 = purchase date, last day = day 14); condition: no signs of use, complete, original box; used/incomplete within window → reject, partial refund only by a human; return after 14 days → reject, point to the complaint path if a defect is described; cancelled order → reject; card-specific notes (e.g. Nexon Tab S8: stylus sold separately, its absence is not an incomplete set).
-- `complaints-policy.md`: 24-month warranty (consumer; B2B out of scope); mechanical damage caused by the user not covered; covered known issues qualify for repair/replacement; excluded known issues listed with the card wording; transport damage and wrong item delivered are not user-caused; product without card → no known-issue basis, human review.
+- `complaints-policy.md`: 24-month warranty (consumer; B2B out of scope); mechanical damage caused by the user not covered; covered known issues qualify for repair/replacement; excluded known issues listed with the card wording; "wrong item delivered" with a verified order → accept (exchange); "damaged in transport" → accept when the photo does not suggest user-caused damage, otherwise human review; neither needs a known issue; product without card → no known-issue basis, human review (except the two transport/wrong-item cases above, which do not depend on the card); batch windows by purchase date (Nexon X15 from 2025-10-01, SonicWave ANC 700 up to 2024-10-31).
 Each policy has an "Ostatnia zmiana" date line; the eval report records the policy file hashes.
 
 ### 3.2 Known-issue table (`app/config/known-issues.json`)
@@ -48,7 +48,7 @@ Machine-readable companion used by the `KNOWN_ISSUE` rule (prompt documents are 
 | Nexon Tab S8 | `nexon-tab-s8.md` | `no_known_issues` | — | stylus sold separately |
 | Pixelon P9 Lite, PrimeLink AX6 Router, Velar Slim 17 | respective cards | `no_known_issues` | — | — |
 
-Product ids for every row are read from the card's `ID w bazie` field when the table is created and verified by a unit test against `products`. Any product id not in the table → `no_product_card`. The batch windows are PRD assumptions (purchase date as batch proxy).
+Product ids for every row are read from the card's `ID w bazie` field when the table is created and verified by a unit test against `products`. Any product id not in the table → `no_product_card`. The batch windows use the purchase date as the batch proxy (PRD §12, confirmed business rule).
 
 ### 3.3 Card loader and retrieval (`src/server/kb`)
 - At server start, parse all `kb/*.md` into `{ file, productId, productName, sections: [{ title, text }] }` (cached in memory; 12 files, ~1 KB each).
@@ -129,7 +129,7 @@ flowchart LR
 | Batch window | Unit | X15 2025-09-30 / 2025-10-01; SonicWave 2024-10-31 / 2024-11-01 | match false/true; true/false | — |
 | Diacritics search | Unit | "pamięć nexon" | hit in Nexon card Specyfikacja | empty query → [] |
 | Known-issue search | Unit | "bateria wyłącza się" | top hit Nexon X15 Znane problemy | productName filter |
-| Agent cites card | Integration (real LLM) | X15 battery complaint | proposal `cited_known_issue` non-null and message mentions battery degradation | Creator variant → states not affected |
+| Agent cites card | Eval (real LLM) | X15 battery complaint | proposal `cited_known_issue` non-null and message mentions battery degradation | Creator variant → states not affected |
 
 ### Technical acceptance criteria
 - TAC-005-01: `kb.search` returns in < 50 ms for any query on the course VM.

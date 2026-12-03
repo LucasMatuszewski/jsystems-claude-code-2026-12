@@ -18,7 +18,8 @@ How the empty `app/` folder is initialized, page structure, the chat UI componen
 |---|---|---|
 | Next.js 16 | `/vercel/next.js` | App Router, Server Components, Route Handlers, `create-next-app` |
 | AI SDK UI | `/vercel/ai` | `useChat`, `DefaultChatTransport`, UI message parts |
-| shadcn/ui + AI Elements | https://ui.shadcn.com/docs/ai-elements (old site https://elements.ai-sdk.dev, deprecated end of Nov 2026) | Chat/Conversation, Message, Prompt Input, Attachment, Tool, Reasoning patterns |
+| shadcn/ui AI Elements patterns | https://ui.shadcn.com/docs/ai-elements ; pattern sources as Markdown: `https://ui.shadcn.com/docs/ai-elements/base/<chat\|message\|prompt-input\|tool\|reasoning\|suggestion>.md`, components `https://ui.shadcn.com/docs/components/base/<attachment\|message-scroller>.md`, `https://ui.shadcn.com/docs/utils/shimmer.md` (checked 2026-12-03; the old `ai-elements` package is deprecated and not used) | Chat, Message, Prompt Input, Attachment, Tool patterns |
+| Streamdown | https://streamdown.ai | Streaming-safe Markdown rendering of assistant text |
 | shadcn CLI 4.x | https://ui.shadcn.com/docs/cli | `npx shadcn@latest init`, `add` |
 | Tailwind CSS 4 | https://tailwindcss.com/docs | `@theme` tokens |
 | assistant-ui | https://www.assistant-ui.com/docs | Evaluated, rejected |
@@ -33,12 +34,18 @@ Verified with `npx create-next-app@16.5.0 --help` on 2026-12-03. `create-next-ap
 
 Steps for the implementing agent (PowerShell, repo root):
 1. Move `app/README.md` to a temporary location outside `app/`.
-2. Run `npx create-next-app@16.5.0 app --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --disable-git --no-agent-feedback --yes` (no `--cache-components`, no `--react-compiler`; `--src-dir` gives `app/src/app/` instead of `app/app/`; `--disable-git` because the repo already exists). The default `--agents-md` creates `app/AGENTS.md` with Next.js guidance — keep it and append project rules (AI SDK 7 naming table from ADR-001, test command, folder map).
+2. Run `npx create-next-app@16.5.0 app --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --disable-git --no-agent-feedback --yes` (no `--cache-components`, no `--react-compiler`; `--src-dir` gives `app/src/app/` instead of `app/app/`; `--disable-git` because the repo already exists). The default `--agents-md` creates `app/AGENTS.md` with Next.js guidance — keep it and append project rules (AI SDK 7 naming table from ADR-001, test commands, folder map, recording rule from ADR-006 §3.1). Create `app/CLAUDE.md` containing only `@AGENTS.md` (Claude Code loads nested `CLAUDE.md`, not `AGENTS.md`; same pattern as the repository root) unless create-next-app already generated an equivalent file.
 3. Restore the course checklist: merge the moved `README.md` content into the generated `app/README.md` (checklist section first), delete the temporary copy.
 4. Verify `next.config.ts` does not enable `cacheComponents`; set `typedRoutes: true`; confirm `tsconfig.json` has `"strict": true` and add `"noUncheckedIndexedAccess": true`.
-5. `npx shadcn@latest init` (Tailwind 4, CSS variables, base color neutral), then add base components: button, input, textarea, select, label, card, badge, table, dialog, radio-group, sonner, skeleton, separator, scroll-area, tooltip; then the AI Elements patterns: chat/conversation, message (incl. markdown response renderer), prompt-input, attachment, tool, loader/shimmer. Exact `add` names are taken from the shadcn AI Elements page at implementation time (renames happened in Nov 2026; UNVERIFIED which names are current).
-6. Install runtime deps: `ai@^7`, `@ai-sdk/react@^4`, `@openrouter/ai-sdk-provider@^3`, `zod@^4`, `sharp@^0.35`, `server-only`; dev deps: `vitest`, `@vitest/coverage-v8`, `@playwright/test`, `tsx` (scripts).
-7. Add npm scripts: `dev`, `build`, `start`, `lint`, `typecheck` (`tsc --noEmit`), `db:setup`, `db:migrate`, `db:reset`, `test` (ADR-006), `test:unit` (local fast loop, no models — not a substitute for `npm test`).
+5. `npx shadcn@latest init` (Base UI "base" style as used by the AI Elements docs, Tailwind 4, CSS variables, base color neutral; `init` adds `@import "shadcn/tailwind.css"`, which provides the `shimmer` utility). Then, one command each, checking the plan first with `--dry-run`:
+   - base components: `npx shadcn@latest add button input textarea select label card badge table dialog radio-group sonner skeleton separator tooltip spinner`
+   - chat pattern: `npx shadcn@latest add message-scroller message bubble input-group`
+   - message: `npx shadcn@latest add message bubble tooltip`
+   - prompt input with attachments: `npx shadcn@latest add input-group attachment dropdown-menu`
+   - tool calls: `npx shadcn@latest add trace code-block`
+   Then copy the pattern code from the `.md` pattern pages (chat, message, prompt-input, tool, suggestion) into `src/components/chat/` and adapt it.
+6. Install runtime deps: `ai@^7`, `@ai-sdk/react@^4`, `@openrouter/ai-sdk-provider@^3`, `zod@^4`, `sharp@^0.35`, `server-only`, `streamdown` (follow streamdown.ai for its Tailwind `@source` line); dev deps: `vitest`, `@vitest/coverage-v8`, `@playwright/test`, `tsx` (scripts).
+7. Add npm scripts: `dev`, `build`, `start`, `lint`, `typecheck` (`tsc --noEmit`), `db:setup`, `db:migrate`, `db:reset`, `test` (ADR-006), `test:capture` (ADR-006), `test:preflight`, `test:unit` (local fast loop, no models — not a substitute for `npm test`).
 
 ### 3.2 Pages and components
 | Route | Rendering | Components | Data source |
@@ -60,8 +67,11 @@ Steps for the implementing agent (PowerShell, repo root):
 
 ### 3.4 Case chat (AI Elements + `useChat`)
 - `useChat({ id: caseId, messages: initialMessages, transport: new DefaultChatTransport({ api: '/api/cases/{id}/chat', prepareSendMessagesRequest: send only { id, message } }) })`.
-- Render message parts: `text` → markdown renderer (AI Elements message response); `tool-lookupOrder` / `tool-lookupComplaintHistory` / `tool-searchProductCards` → collapsible Tool component showing input and output summary in Polish; `file` → thumbnail. Proposal messages (`metadata.kind = 'proposal'`) render with a distinct header "Propozycja decyzji #n".
-- Prompt input with a single image attachment (Attachment component), disabled when the case is closed or `status` is `submitted`/`streaming`.
+- Layout: `MessageScrollerProvider` → `MessageScroller` (height-constrained parent) → `MessageScrollerViewport` → `MessageScrollerContent` (`aria-busy` while `status` is `submitted`/`streaming`) → one `MessageScrollerItem` per message (`scrollAnchor` on user turns) + `MessageScrollerButton`.
+- Message: `Message` (`align="end"` for user turns) → `MessageContent` → `Bubble`/`BubbleContent`; assistant text parts rendered with Streamdown; `MessageFooter` for the proposal number and time.
+- Part mapping (the components do not read AI SDK parts; `CaseChat` maps them): `text` → Streamdown; `file` → `Attachment` with `AttachmentMedia variant="image"` from `part.url`/`part.mediaType`/`part.filename`; `tool-lookupOrder` / `tool-lookupComplaintHistory` / `tool-searchProductCards` → `Trace` + `TraceCollapsible`: `input-streaming`/`input-available` → `TraceLine status="running"`, `output-available` → collapsible "Sprawdzono: …" with a Polish summary and the JSON output in `CodeBlock size="sm"`, `output-error` → `TraceLine status="error"` with `part.errorText`. Proposal messages (`metadata.kind = 'proposal'`) render with the header "Propozycja decyzji #n".
+- Prompt input: `InputGroup` + `InputGroupTextarea`, `InputGroupAddon align="block-start"` showing at most one `Attachment` chip, `InputGroupAddon align="block-end"` with the attach and send `InputGroupButton`s, hidden `<input type="file" accept="image/jpeg,image/png,image/webp">` (one file); `sendMessage({ text, files })`. Disabled when the case is closed or `status` is `submitted`/`streaming`. Waiting indicator: text "Agent analizuje…" with the `shimmer` class while `status === "submitted"`.
+- Analytics (Phase 2) reuses the same pieces; suggestions are a horizontal row of `Button variant="outline" size="sm"` calling `sendMessage({ text })`.
 - After the "Oceń ponownie" stream finishes, the page calls `router.refresh()` to reload the server data (new proposal message + panel); `useChat` is re-keyed by assessment count so the new stored messages appear.
 - Errors from `useChat` (`error` state) show an inline retry ("Wyślij ponownie").
 
@@ -114,7 +124,7 @@ UI ↔ backend mapping of the decision flow:
 - assistant-ui: complete runtime/thread layer over `useChat`; the AI SDK 7 adapter `@assistant-ui/ai-sdk` is 0.0.x; cloud-oriented thread persistence; custom transport with caseId and form-first seeding is harder.
 - Old `ai-elements` npm CLI package: deprecated end of November 2026 in favour of shadcn.
 - Hand-built chat: re-implements markdown, tool and attachment rendering.
-**Consequences:** (+) thin, owned code; tokens apply via shadcn variables; tool parts render natively. (-) Component names changed in Nov 2026; follow the current shadcn page.
+**Consequences:** (+) thin, owned code; tokens apply via shadcn variables. (-) The patterns are copied code, not a package; mapping of AI SDK parts to components (§3.4) is our code and is covered by E2E.
 **Review trigger:** Need for multi-thread chat management or branching conversations.
 
 ### D-402 Next.js 16 via create-next-app with `--src-dir`, npm, no Cache Components

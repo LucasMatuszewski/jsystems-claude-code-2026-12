@@ -13,7 +13,7 @@ This ADR set turns the PRD for the Hardware Service Decision Copilot (PoC) into 
 1. accepts a case form with one photo,
 2. compresses the photo, gets a description from a multimodal LLM,
 3. runs deterministic rules in code (dates, windows, order status, known-issue classification),
-4. asks the Jev decision model (`typesafe/jev-1.13`, OpenRouter Decisions API) for typed judgments with probabilities,
+4. asks the Jev decision model (`typesafe/jev-1.14`, OpenRouter Decisions API) for typed judgments with probabilities,
 5. routes the case in code using configurable thresholds,
 6. has a reasoning LLM write the decision proposal (structured output) that becomes the first chat message,
 7. continues as a streaming chat (AI SDK 7 `useChat`) with read-only tools,
@@ -33,7 +33,7 @@ ADR files:
 | [`005-knowledge-base-and-policies.md`](005-knowledge-base-and-policies.md) | Product cards, policy documents, known-issue table, KB retrieval option comparison |
 | [`006-testing.md`](006-testing.md) | Testing strategy: unit, real-endpoint integration, evaluation set, E2E, manual QA |
 
-Decisions taken with the user during this ADR (2026-12-03): separate optional `VISION_MODEL` / `AGENT_MODEL` falling back to `LLM_MODEL`; one request with streamed pipeline stages; one SQLite file; **every test that involves a model calls the real OpenRouter LLM and Jev endpoints, all run by one `npm test`, and the run fails if the key is missing**; shadcn AI Elements + plain `useChat`; Phase 2 text-to-SQL with code guardrails; Jev receives the compressed photo **and** the image description.
+Decisions taken with the user during this ADR (2026-12-03): separate optional `VISION_MODEL` / `AGENT_MODEL` falling back to `LLM_MODEL`; one request with streamed pipeline stages; one SQLite file; **integration tests replay mocks recorded from real OpenRouter LLM and Jev calls (never written from documentation); the evaluation set, E2E tests and manual QA always call the real endpoints; everything runs by one `npm test`, which fails if the key is missing** (revised 2026-12-03, see D-05); shadcn AI Elements + plain `useChat`; Phase 2 text-to-SQL with code guardrails; Jev receives the compressed photo **and** the image description.
 
 ---
 
@@ -83,6 +83,7 @@ app/                              Next.js project root (package.json here)
     server/                       Server-only domain modules (see Section 4)
   tests/
     unit/  integration/  eval/  e2e/
+    recordings/                   Sanitized real request/response captures replayed by integration tests (ADR-006)
 docs/policies/                    returns-policy.md, complaints-policy.md (ADR-005)
 docs/ADR/                         This ADR set
 course-materials/exercise-data/   Source CSVs, schema.sql, loader, kb/*.md (read-only input)
@@ -98,7 +99,7 @@ assets/example-images/            Real photos used by integration, eval and E2E 
 | Frontend UI | React 19, Tailwind CSS 4, shadcn/ui, AI Elements (shadcn) | Copy-in streaming chat components over plain `useChat`; tokens map to Tailwind theme |
 | AI orchestration | AI SDK 7 (`ai`, `@ai-sdk/react`) | Streaming chat, structured output, tools, multimodal file parts, one API for all LLM calls |
 | LLM provider | `@openrouter/ai-sdk-provider` 3.x | Same `OPENROUTER_API_KEY`; typed reasoning/usage options |
-| Decision model | Jev `typesafe/jev-1.13` via plain `fetch` to `POST https://openrouter.ai/api/alpha/decisions` | Documented OpenRouter path, no extra SDK, Zod-validated response (ADR-002) |
+| Decision model | Jev `typesafe/jev-1.14` via plain `fetch` to `POST https://openrouter.ai/api/alpha/decisions` | Documented OpenRouter path, no extra SDK, Zod-validated response (ADR-002) |
 | Database | SQLite file via built-in `node:sqlite` | No native build tools on Windows Server; read-only mode and authorizer available |
 | Images | sharp 0.35 | Prebuilt Windows binaries; resize/convert to JPEG for both models |
 | Validation | Zod 4 | One schema per contract, shared by form, route handlers and model outputs |
@@ -124,7 +125,7 @@ assets/example-images/            Real photos used by integration, eval and E2E 
 | `llm/agent` | Decision proposal (structured) and chat system context; tool definitions | AI SDK, provider, kb, read-queries | pipeline, chat route |
 | `pipeline` | Orchestrates stages, persists after every stage, emits stage events | all of the above | `POST /api/cases`, re-assess route |
 | `analytics` (Phase 2) | Text-to-SQL agent, SQL guard, worker-thread executor, audit | AI SDK, sql-guard, case-repository | analytics route |
-| `sql-guard` (Phase 2, unit-tested in Phase 1 is optional) | Single-statement + SELECT-only validation, row limit wrapper, timeout | `node:sqlite`, worker_threads | analytics |
+| `sql-guard` (Phase 2) | Single-statement + SELECT-only validation, row limit wrapper, timeout | `node:sqlite`, worker_threads | analytics |
 
 Dependency direction: `app/api` route handlers → `pipeline` / repositories → domain modules (`rules`, `routing`, `jev`, `llm/*`, `images`, `kb`) → `config`, `db/connections`. `rules` and `routing` import nothing from AI SDK, Next.js or the database. Client code imports only `src/lib/*` (marked with no server imports; server modules use the `server-only` package). No circular dependencies.
 
@@ -175,26 +176,26 @@ The NDJSON stream of #2/#3 is a plain `ReadableStream` response, not an AI SDK s
 
 ## 7. Environment Variables
 
-Read only on the server (`src/server/config`). `.env.example` in the repository root is the template; the app reads `app/.env.local` (git-ignored).
+Read only on the server (`src/server/config`) from `process.env`. On the course VM `OPENROUTER_API_KEY` is set as a Windows **user** environment variable; no `.env` file is needed. Optionally, `app/.env.local` (git-ignored) overrides values for local experiments. `.env.example` in the repository root documents every variable. Agents never create, read or print `.env*` files or key values. Every variable except the key has a default, so the app runs with only `OPENROUTER_API_KEY` set. Processes started before the user variable was changed do not see the new value; restart the terminal/app after changing it.
 
 | Variable | Purpose | Required | Example value |
 |---|---|---|---|
 | `OPENROUTER_API_KEY` | Key for all LLM and Jev calls | Yes | `sk-or-v1-...` |
-| `LLM_MODEL` | Default OpenRouter model id | Yes | `openai/gpt-6-luna` |
+| `LLM_MODEL` | Default OpenRouter model id | No (default `openai/gpt-6-luna`) | `openai/gpt-6-luna` |
 | `VISION_MODEL` | Model for image description; falls back to `LLM_MODEL` | No | `openai/gpt-6-luna` |
 | `AGENT_MODEL` | Model for decision proposal and chat; falls back to `LLM_MODEL` | No | `openai/gpt-6-luna` |
 | `AGENT_REASONING_EFFORT` | OpenRouter reasoning effort for the agent | No (default `medium`) | `medium` |
-| `JEV_MODEL` | Pinned decision model | No (default `typesafe/jev-1.13`) | `typesafe/jev-1.13` |
+| `JEV_MODEL` | Pinned decision model | No (default `typesafe/jev-1.14`) | `typesafe/jev-1.14` |
 | `JEV_DECISIONS_URL` | Decisions endpoint | No (default) | `https://openrouter.ai/api/alpha/decisions` |
 | `JEV_TIMEOUT_MS` | Per-attempt Jev timeout | No (default 20000) | `20000` |
-| `JEV_SEND_IMAGE` | Send the photo asset to Jev (only for the with/without-image eval comparison in ADR-002 D-203) | No (default `true`) | `true` |
+| `TEST_COST_CAP_USD` | Hard cap on summed provider cost of one `npm test` run (ADR-006 §3.2) | No (default `1.00`) | `1.00` |
 | `BUSINESS_DATE` | Date used for every calculation | No (default `2026-07-01`) | `2026-07-01` |
 | `DATABASE_PATH` | SQLite file, relative to `app/` | No (default `data/lab.db`) | `data/lab.db` |
 | `UPLOADS_DIR` | Photo storage, relative to `app/` | No (default `data/uploads`) | `data/uploads` |
 | `ANALYTICS_ROW_LIMIT` (Phase 2) | Max returned rows | No (default 200) | `200` |
 | `ANALYTICS_QUERY_TIMEOUT_MS` (Phase 2) | SQL timeout | No (default 5000) | `5000` |
 
-Thresholds are **not** env vars: they live in `app/config/decision-thresholds.json` so tuning on the evaluation set is a reviewed, committed change (ADR-002). `.env.example` must be extended with the optional variables above (commented with defaults).
+Thresholds are **not** env vars: they live in `app/config/decision-thresholds.json` so tuning on the evaluation set is a reviewed, committed change (ADR-002). `.env.example` lists the optional variables above with their defaults.
 
 ---
 
@@ -212,7 +213,7 @@ Thresholds are **not** env vars: they live in `app/config/decision-thresholds.js
 
 ### D-02 Pipeline as one streamed request with per-stage persistence
 **Status:** Accepted · **Date:** 2026-12-03
-**Context:** PRD AC-33 allows up to 60 s; the user must see stages and be able to retry a failed stage.
+**Context:** PRD AC-33 targets up to 60 s (reported, not enforced); the user must see stages and be able to retry a failed stage.
 **Decision:** `POST /api/cases` creates the case, then runs stages sequentially, writing the assessment after each stage and emitting NDJSON stage events. Retry/re-assess reuse the same orchestrator.
 **Rejected alternatives:**
 - Background job + polling: needs a job runner or in-process scheduler that survives hot reload; more moving parts.
@@ -223,7 +224,7 @@ Thresholds are **not** env vars: they live in `app/config/decision-thresholds.js
 ### D-03 Models: one provider, three roles, explicit model ids
 **Status:** Accepted · **Date:** 2026-12-03
 **Context:** `.env.example` defines `OPENROUTER_API_KEY` and `LLM_MODEL`; Jev must use the same key.
-**Decision:** All LLM calls through `@openrouter/ai-sdk-provider`; `VISION_MODEL` and `AGENT_MODEL` optional, fallback `LLM_MODEL`; Jev pinned `typesafe/jev-1.13` via plain fetch. Each assessment stores the exact model ids and the Jev snapshot id returned in the response.
+**Decision:** All LLM calls through `@openrouter/ai-sdk-provider`; `VISION_MODEL` and `AGENT_MODEL` optional, fallback `LLM_MODEL`; Jev pinned `typesafe/jev-1.14` (latest release) via plain fetch. Each assessment stores the exact model ids and the Jev snapshot id returned in the response.
 **Rejected alternatives:** a single hard-coded model (no room to tune cost/quality); OpenRouter Responses API (ADR-001).
 **Consequences:** (+) reproducible assessments, cheap model swap. (-) Two client paths (AI SDK and fetch) to maintain.
 **Review trigger:** AI SDK provider gains a stable typed Decisions API (it exposes an alpha `decisionModel()` today).
@@ -235,12 +236,12 @@ Thresholds are **not** env vars: they live in `app/config/decision-thresholds.js
 **Consequences:** (+) unit-testable boundaries (day 14/15, month 24/25), injection cannot change hard outcomes. (-) Policy changes require code/config changes, not prompt edits.
 **Review trigger:** Policies that need natural-language interpretation beyond the four Jev judgments.
 
-### D-05 Real endpoints in every model-related test
-**Status:** Accepted (user decision) · **Date:** 2026-12-03
-**Context:** The user requires that integration, evaluation, E2E and manual QA always use the real LLM and Jev endpoints, run by one command, to avoid false passes from recorded responses.
-**Decision:** `npm test` = preflight (key present + live auth check) → Vitest (unit, integration, eval) → Playwright E2E, all model calls real; missing key = failure, never skip. No recorded or mocked model responses in the repository. Details in ADR-006.
-**Rejected alternatives:** recorded responses for integration tests (originally in the brief; rejected by the user); separate `npm run eval` (risk that the cheaper command becomes the habit).
-**Consequences:** (+) tests reflect real model behaviour. (-) `npm test` costs tokens and takes minutes; non-deterministic outputs require assertions on invariants and labelled outcomes, not exact text. The root `AGENTS.md` test table ("Integration: only external LLM API mocked") conflicts and should be updated to this decision.
+### D-05 Recorded-real mocks for integration, real endpoints for eval, E2E and manual QA
+**Status:** Accepted (user decision, revised 2026-12-03) · **Date:** 2026-12-03
+**Context:** The user first required real endpoints in every model-related test, then revised it: integration tests use mocks, but only mocks recorded from real requests and responses (never written from documentation); E2E and manual QA never mock. The evaluation set tunes Jev thresholds, which is only meaningful on real model output.
+**Decision:** `npm test` = preflight (key present + live auth check) → Vitest `unit` (no model calls) → Vitest `integration` (HTTP-level replay of recordings captured from the real OpenRouter chat and Decisions endpoints) → Vitest `eval` (real endpoints) → Playwright E2E (real stack, real endpoints). Recordings are created only by `npm run test:capture`, which calls the real endpoints and stores sanitized request/response pairs with capture metadata; a replay whose outgoing request no longer matches its recording fails with "nagranie nieaktualne – uruchom npm run test:capture". Missing key = failure, never skip. Details in ADR-006.
+**Rejected alternatives:** real endpoints in integration tests (first decision; revised by the user: slow, costly, non-deterministic for code-path tests); hand-written mocks from documentation (forbidden by `AGENTS.md`); separate `npm run eval` (risk that the cheaper command becomes the habit).
+**Consequences:** (+) integration tests are fast and deterministic yet shaped by real responses; model behaviour is still proven by eval and E2E on every `npm test`. (-) Recordings must be re-captured after prompt, schema or model changes; `npm test` still costs tokens (eval + E2E). This matches the root `AGENTS.md` test table (integration mocks only the external LLM API; E2E mocks nothing).
 **Review trigger:** Token cost per `npm test` above an agreed budget, or flaky failure rate above 10 % over 5 runs.
 
 ---
@@ -440,13 +441,13 @@ Full strategy in [ADR-006](006-testing.md). Summary:
 | Layer | Type | Scope | Tools |
 |---|---|---|---|
 | Unit | No network | rules, date math, routing, consistency check, SQL guard, image processing on real example photos, config parsing, label maps | Vitest |
-| Integration | Real OpenRouter LLM + real Jev | pipeline end-to-end in-process on a temporary DB copy; chat route with tools | Vitest |
+| Integration | Replay of recordings captured from the real OpenRouter LLM and Jev endpoints | pipeline end-to-end in-process on a temporary DB copy; chat route with tools; error paths | Vitest |
 | Evaluation | Real models | ≥30 labelled cases from `eval/cases.jsonl`, per-category report, gates | Vitest (eval project) |
 | E2E | Real stack, real models | one complaint, one return, one blocked `DROP TABLE` attempt | Playwright |
 | Manual QA | Real app | Playwright CLI screenshots vs brand reference | Playwright CLI |
 
 ### Technical acceptance criteria
-- TAC-01: `npm test` in `app/` runs unit, integration, eval and E2E in one command and exits non-zero when `OPENROUTER_API_KEY` is missing or rejected by OpenRouter.
+- TAC-01: `npm test` in `app/` runs unit, integration (recorded-real replay), eval (real) and E2E (real) in one command and exits non-zero when `OPENROUTER_API_KEY` is missing or rejected by OpenRouter.
 - TAC-02: `npm run build` completes with TypeScript `strict: true` and zero ESLint errors.
 - TAC-03: `npm run db:setup` on a clean checkout creates `data/lab.db` with 60 products, 800 customers, 5042 orders, 6880 order items, 435 complaints and all app tables.
 - TAC-04: No file under `src/server/rules` or `src/server/routing` imports `ai`, `next`, `node:sqlite` or `fetch`.

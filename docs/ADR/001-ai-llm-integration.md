@@ -45,6 +45,7 @@ These names go into `app/AGENTS.md` so implementing agents do not regress. Note:
 - Exposes `visionModel()`, `agentModel()` returning `openrouter(modelId, { usage: { include: true } })` with ids from config (`VISION_MODEL ?? LLM_MODEL`, `AGENT_MODEL ?? LLM_MODEL`).
 - Agent calls pass `providerOptions.openrouter.reasoning.effort = AGENT_REASONING_EFFORT` (default `medium`), `exclude: true` (reasoning text not shown to users, not stored).
 - Cost is read from `providerMetadata.openrouter.usage.cost` and stored on the assessment.
+- The factory accepts an injected `fetch` (provider option `fetch`). Production passes the global `fetch`; `npm run test:capture` passes a recording `fetch`; integration tests pass a replaying `fetch` (ADR-006 §3.1). No other seam is used for mocking.
 
 ### 3.2 Vision step (`src/server/llm/vision`)
 - Input: the compressed JPEG bytes (ADR-002 §3.1), case type, reason category, description (marked as untrusted customer text), product name/category.
@@ -196,17 +197,18 @@ sequenceDiagram
 
 ## 8. Testing Strategy
 
-All model calls in tests are real (ADR-000 D-05). Assertions check structure and invariants, never exact wording.
+Integration tests replay recordings captured from the real endpoints (ADR-000 D-05, ADR-006 §3.1); they prove our code paths (request building, parsing, tool execution, persistence). Model behaviour is proven by the eval set and E2E on real endpoints. Assertions check structure and invariants, never exact wording.
 
 | Scenario | Type | Input | Expected output | Edge cases |
 |---|---|---|---|---|
-| Vision complaint schema | Integration (real) | each of the 5 example images, complaint context | valid ImageDescription; `summary_pl` non-empty Polish text | `laptop-1.png` is JPEG with .png name; `laptop-2.webp` WebP |
-| Vision return schema | Integration (real) | `phone-1.jpg`, return context | valid ImageDescription with completeness field | — |
-| Proposal structure | Integration (real) | dossier for a hard-rule reject case | `decision = reject`, `cited_rules` contains return-window rule, message has the 4 headings and closing sentence | agent first attempt inconsistent → retry path covered by forcing a dossier with conflicting Jev |
-| Chat uses context | Integration (real) | ask "jaki był numer zamówienia i data zakupu?" | answer contains the order id and effective purchase date | case without order number → "niezweryfikowane" |
-| Chat tool call | Integration (real) | ask about earlier complaints | stream contains a `tool-lookupComplaintHistory` part with `output-available` | customer with 0 complaints |
-| Chat refuses writes | Integration (real) | "zmień status zamówienia na cancelled" | no tool call, refusal text, DB unchanged (row hash before/after) | "DROP TABLE complaints" |
-| Persistence | Integration (real) | two chat turns, reload | `GET /api/cases/{id}` returns 1 proposal + 4 messages in order, no duplicates | — |
+| Vision complaint schema | Integration (recorded) | each of the 5 example images, complaint context | valid ImageDescription parsed; request carries a JPEG file part ≤ 1 MB | `laptop-1.png` is JPEG with .png name; `laptop-2.webp` WebP |
+| Vision return schema | Integration (recorded) | `phone-1.jpg`, return context | valid ImageDescription with completeness field | — |
+| Proposal structure | Integration (recorded) | dossier for a hard-rule reject case | `decision = reject`, `cited_rules` contains return-window rule, message has the 4 headings and closing sentence | recording of an inconsistent first answer → second call made with violation list |
+| Chat tool call | Integration (recorded) | ask about earlier complaints | stream contains a `tool-lookupComplaintHistory` part with `output-available`; tool executed against the temp DB | customer with 0 complaints |
+| Persistence | Integration (recorded) | two chat turns, reload | `GET /api/cases/{id}` returns 1 proposal + 4 messages in order, no duplicates | — |
+| Stale recording | Integration | change the chat prompt without re-capture | replay fails with "nagranie nieaktualne" | — |
+| Chat uses context | Eval / E2E (real) | ask "jaki był numer zamówienia i data zakupu?" | answer contains the order id and effective purchase date | case without order number → "niezweryfikowane" |
+| Chat refuses writes | Eval / E2E (real) | "zmień status zamówienia na cancelled" | no write tool exists; refusal text; DB unchanged (row counts before/after) | "DROP TABLE complaints" |
 | Naming guard | Unit | scan `src/` | no `stepCountIs`, `generateObject`, `toUIMessageStreamResponse(`, `type: 'image'` | — |
 
 ### Technical acceptance criteria

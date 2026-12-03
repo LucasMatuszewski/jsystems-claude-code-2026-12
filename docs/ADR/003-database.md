@@ -40,7 +40,7 @@ Measured on the course VM (2026-12-03, Node v24.22.1, SQLite 3.53.4 bundled):
 - `npm run db:setup` (script `scripts/db-setup.mjs`): if `data/lab.db` does not exist, run the existing loader `course-materials/exercise-data/load-sqlite.mjs` with working directory `app/data` (the loader writes `lab.db` into the current directory and deletes an existing one, so it is only invoked when the file is absent), then run migrations. Idempotent.
 - `npm run db:migrate`: applies pending migrations.
 - `npm run db:reset`: deletes `data/lab.db` and `data/uploads/`, then `db:setup` (destroys app cases; prints a warning).
-- Tests use a fresh copy of a template database (`data/test-template.db`, created by `db:setup` into a temp dir) per test file, never `data/lab.db`.
+- Tests never touch `data/lab.db`. Vitest `globalSetup` builds one template database in the OS temp directory (runs the loader there, then all migrations) once per run; each test file copies the template to its own temp file. Playwright global setup builds `data/e2e.db` the same way.
 
 ### 3.2 Migrations
 - Plain SQL files `app/db/migrations/NNN_name.sql`, applied in numeric order by `scripts/db-migrate.mjs` using `node:sqlite`, each in a transaction, recorded in `schema_migrations(version INTEGER PK, name TEXT, applied_at TEXT)`.
@@ -114,7 +114,7 @@ Indexes on app tables: `cases(created_at)`, `cases(status, type)`, `assessments(
 **Context:** Windows Server VM without C++ build tools; Node 24.22.1 installed; the provided loader already uses `node:sqlite`.
 **Decision:** Use `node:sqlite` (`DatabaseSync`) for app, scripts and tests. Next.js does not bundle Node built-ins, so no `serverExternalPackages` entry is needed.
 **Rejected alternatives:**
-- `better-sqlite3` 13.2: native module; needs a Windows prebuild for Node 24 or node-gyp + VS Build Tools (prebuild availability UNVERIFIED); mature API but adds install risk on course VMs.
+- `better-sqlite3` 13.2: native module; needs a Windows prebuild for Node 24 or node-gyp + VS Build Tools (not installed on the course VMs); mature API but adds install risk on course VMs.
 - ORM (Drizzle/Prisma): extra layer for ~10 tables and fixed queries; text-to-SQL needs raw SQL anyway.
 **Consequences:** (+) zero install, read-only mode and authorizer available, same driver as the loader. (-) No `interrupt()` → worker thread for analytics timeout; API stability tier must be rechecked on Node upgrades.
 **Review trigger:** Node major upgrade, or a need for concurrent writers beyond one process.
