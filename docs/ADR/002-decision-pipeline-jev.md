@@ -70,6 +70,8 @@ Committed JSON validated by Zod at startup; changing it changes routing for new 
 | `choice.next_step.min` | choice | same | 0.67 |
 | `injection.flag_min` | noul | `description_injection` ≥ → flag | 0.50 |
 
+**Tuning result (T23, 2026-12-03): initial values kept.** Evidence from two full eval runs on 36 lines after the routing fixes (reports `eval/reports/20261203-201516` and `-202046`, thresholds sha256 `15880d06…`): fixed lines 19/19, constrained lines 0/17 wrong decisions and 0/17 wrong routings, 0 invariant violations, P95 submit → first message 41.1 s and 34.0 s, cost per full `npm test` about 0.07 USD. Most cases still route to a human, mainly through `JEV_LOW_CONFIDENCE` on photos whose content the eval set may not assume. Lowering thresholds would raise automation only by accepting less certain Jev answers, and the eval set has no lines that measure that risk; revisit when labelled photos or production overrides (Phase 2 statistics) are available.
+
 Thresholds act on the probability of the option, not on `confidence` (TypeSafe: confidence measures concentration, not P(correct)). A `refusal` answer is treated as low confidence.
 
 ### 3.5 Routing (`src/server/routing`) — pure
