@@ -1,0 +1,104 @@
+{
+  "scenario": "recorder-selftest",
+  "capturedAt": "2026-12-03T17:32:56.304Z",
+  "appCommit": "bb7e2b9",
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "openai/gpt-6-luna",
+          "max_tokens": 16,
+          "usage": {
+            "include": true
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Odpowiedz jednym słowem: tak"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cf-ray": "a64450371908980c-WAW",
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Thu, 03 Dec 2026 17:32:56 GMT",
+          "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+          "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
+          "server": "cloudflare",
+          "x-content-type-options": "nosniff",
+          "x-generation-id": "gen-1796319174-CB9pXKYjmxuyewafk8pM",
+          "x-openrouter-release": "api;3b56c6f5-e231-4d3b-ad7e-0b3a6c698f6d"
+        },
+        "body": {
+          "id": "gen-1796319174-CB9pXKYjmxuyewafk8pM",
+          "object": "chat.completion",
+          "created": 1796319174,
+          "model": "openai/gpt-6-luna",
+          "provider": "Azure",
+          "system_fingerprint": null,
+          "service_tier": "default",
+          "choices": [
+            {
+              "index": 0,
+              "logprobs": null,
+              "finish_reason": "length",
+              "native_finish_reason": "max_output_tokens",
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "refusal": null,
+                "reasoning": null,
+                "reasoning_details": [
+                  {
+                    "type": "reasoning.encrypted",
+                    "data": "gAAAAABrEafIwpP57hFyLOzwHMpOOSkjFii8mENZibGeVHeWmIJbp0RDIOuObQRsQc-NYil5S04Ux6NGMqf_yPTZx2dShCkMuPY_bFwt-LDtRZIPgf58Xxp9hXn2EC8pf0WZK3kg75S4mDoYffJS4DgGLSK5PKQy11hl73Z-Njb5lVrUbfJbumxIwSTx0UmSxGPae07oY3rHu9DjyegyBj61mkz1iUJs1pY7Ll87vxTDYiUxTEHXS6be9pswa3mz2Lkw168oCpXsyRlA554o-JGTL10_lkvDzeSJc1JHJb-JVSbpf2MnU3-NC4ffWrVBnLL7uumywvFPtIdHqphV_fuB2FmKCxv0yUbcDV_ZTOJzOR1n35HK_-8Xic1KvpWwwOfonANCzodmAjG4hj00cUKtufhmW-D-Z85nH7g3V5QsCKtfCDgQrjj8uXKez2NHCLjulfCwQWKM1BqNzk8BnYd18lnE2M23Z5E8X5PY4zRoYkBVvVH-EJNT06ak3mpYegfzmTCfrjOQr5NYRe80cUDPuSjrr3_3o1Ae5Cp8RKl2tPAk1yCx-FzC_iO2P6J99hxDgm0E0sCmk71DT3DBHjlFnSU9OxPy2D86mIvQz6OAcDVXrbHUofcnUM2pANyakbcdlJtTBSLweJBRB2fCaXOf7ln5MwGVaA3DlkVjihZSCY-9mFSHQQFXbcIy2tVwJXi7Bj8lag6mYw4QWzBzGHS2aI6yOG6SmtRYDRVpxT0FFoiCY_TwpWMypzmevR2-qGuBKcYY9N0WkEGwntazh7lP2iG0U4ypJxTOw-NfLuR8HaKzgRXVj8GBG9F4yxh6nJCL-q_QCt4avyVNIY_cngY__6CWRUBGMeulTrQgzgNIzKdSSQS_MvvkWVXjYu5ycqGgEpthYLzEM2UbRXi4Ei6CCVwnNsKpvtAS99jhZImi3LsOVK71VdJWMG5nQHXWyClWDLbzDQvb-3a4iTtWSzSj4P-KLNIeGMz4NZF-T27P-TB7sXDYTzAZSZaOggJcqc7sPvtKT4TiOYoXdEA8nqL81hPAG-fFSKuUxT4456HgIJFHNkQLvCvl7UhWiUdyqpVXirPvoTIN6--xBmlutx1MNoLKBbbTgpYEe-A94QRugq7vatFabtG76qs8ZZHZK4dsaaRESSHxbH3-WYRFL1c1x-28jIf64_rp1zcWNaWOfPVas-lA8rXyymSVV-UIM_4gQ-Npfn7PTnRmWbu5maJPZ_BWM4_MmmyS4rN70qtTe9ezyRsr70n-twhlPMh76BHwJq85K9s4x3GGiGjEXOAdN1GgBE6lkukEEUx6xNY3po4Mho-KNB8kvINgdJpKJA7ps4G0Wxc7PoSOvu98b2tjNZ3C-IRJa3ZRLxFJunQx1rhrvj8xr3DZ3Nhe6UPdNUXLHnl_gca_LXxaqhjjIvxOTJvK4tHI22mMKIZDsaESODnfUe9pLUz1f-_1SNXtAptPe4xRUlmWNYDRYs7uxMGadusDDQXOhJ4dS_Wkjs7TaXNKcwLcshI=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8YXp1cmUifQ",
+                    "id": "rs_0e63a4027da8727d016b11a7c79b7c8197a934fe9ea3754393",
+                    "index": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 16,
+            "total_tokens": 32,
+            "cost": 0,
+            "is_byok": true,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0000096,
+              "upstream_inference_prompt_cost": 0.0000016,
+              "upstream_inference_completions_cost": 0.000008
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          }
+        },
+        "bodyKind": "json"
+      },
+      "latencyMs": 2176,
+      "model": "openai/gpt-6-luna"
+    }
+  ]
+}

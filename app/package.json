@@ -13,8 +13,8 @@
     "db:reset": "node scripts/db-reset.mjs",
     "test:preflight": "node scripts/test-preflight.mjs",
     "test:unit": "vitest run --project unit",
-    "test:capture": "node -e \"console.error('test:capture arrives in T10');process.exit(1)\"",
-    "test": "npm run test:preflight && vitest run && playwright test"
+    "test:capture": "node scripts/test-capture.mjs",
+    "test": "npm run test:preflight && vitest run && playwright test && node scripts/test-cost-summary.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.193",
