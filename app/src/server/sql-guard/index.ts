@@ -6,6 +6,22 @@ import { WORKER_SOURCE } from "./worker-source";
 export { WORKER_SOURCE } from "./worker-source";
 export { MAX_SQL_LENGTH, checkStatic } from "./checks";
 
+/** Default cap on the serialized size of a result (JSON length of the rows). */
+export const MAX_RESULT_BYTES = 200_000;
+/** Text cells longer than this are cut and end with an ellipsis (must match the worker program). */
+export const MAX_CELL_CHARS = 2000;
+
+/** Why a result was cut: row limit, total size, or a single oversized text cell. */
+export type SqlGuardTruncatedReason = "rows" | "bytes" | "cell";
+
+/** Environment for the query process: no inherited Node flags and no secrets (the program needs none). */
+export function childEnv(source: Record<string, string | undefined> = process.env): Record<string, string | undefined> {
+  const env = { ...source };
+  delete env.NODE_OPTIONS;
+  delete env.OPENROUTER_API_KEY;
+  return env;
+}
+
 export type SqlGuardReasonCode = "EMPTY" | "TOO_LONG" | "MULTIPLE_STATEMENTS" | "NOT_SELECT" | "AUTHORIZER_DENIED" | "SQL_ERROR" | "TIMEOUT";
 
 /** One result row: column name to value. Column order is in `columns`. */
@@ -16,6 +32,7 @@ export type SqlGuardResult = {
   columns: string[];
   rows: SqlGuardRow[];
   truncated: boolean;
+  truncatedReason?: SqlGuardTruncatedReason;
   rowCount: number;
   reasonCode?: SqlGuardReasonCode;
   error?: string;
@@ -23,13 +40,16 @@ export type SqlGuardResult = {
 };
 
 export type SqlGuardContext = { sessionId: string; attempt: number };
-export type SqlGuardDeps = { dbPath: string; rowLimit: number; timeoutMs: number; repo: Pick<CaseRepository, "appendAnalyticsAudit">;
+export type SqlGuardDeps = { dbPath: string; rowLimit: number; timeoutMs: number;
+  /** Cap on the serialized result size; defaults to MAX_RESULT_BYTES. */
+  maxResultBytes?: number;
+  repo: Pick<CaseRepository, "appendAnalyticsAudit">;
   /** Test hook: receives the pid of the query process. */
   onSpawn?: (pid: number) => void;
 };
 
 type WorkerReply =
-  | { ok: true; columns: string[]; rows: SqlGuardRow[]; truncated: boolean }
+  | { ok: true; columns: string[]; rows: SqlGuardRow[]; truncated: boolean; truncatedReason?: SqlGuardTruncatedReason }
   | { ok: false; code: "MULTIPLE_STATEMENTS" | "AUTHORIZER_DENIED" | "SQL_ERROR"; message: string };
 
 type Outcome = Omit<SqlGuardResult, "durationMs">;
@@ -41,7 +61,7 @@ function execute(sql: string, deps: SqlGuardDeps): Promise<Outcome> {
   return new Promise((resolve) => {
     let settled = false;
     let stderr = "";
-    const child = spawn(process.execPath, ["-e", WORKER_SOURCE], { stdio: ["ignore", "ignore", "pipe", "ipc"], windowsHide: true });
+    const child = spawn(process.execPath, ["-e", WORKER_SOURCE], { stdio: ["ignore", "ignore", "pipe", "ipc"], windowsHide: true, env: childEnv() as NodeJS.ProcessEnv });
     const finish = (outcome: Outcome) => {
       if (settled) return;
       settled = true;
@@ -57,7 +77,7 @@ function execute(sql: string, deps: SqlGuardDeps): Promise<Outcome> {
     child.stderr?.on("data", (d: Buffer) => (stderr = (stderr + d.toString()).slice(-500)));
     child.on("message", (m: WorkerReply) => {
       if (m.ok) {
-        finish({ status: "ok", columns: m.columns, rows: m.rows, truncated: m.truncated, rowCount: m.rows.length });
+        finish({ status: "ok", columns: m.columns, rows: m.rows, truncated: m.truncated, ...(m.truncatedReason ? { truncatedReason: m.truncatedReason } : {}), rowCount: m.rows.length });
       } else if (m.code === "SQL_ERROR") {
         finish({ status: "error", ...empty, reasonCode: "SQL_ERROR", error: m.message });
       } else {
@@ -66,7 +86,7 @@ function execute(sql: string, deps: SqlGuardDeps): Promise<Outcome> {
     });
     child.on("error", (err) => finish({ status: "error", ...empty, reasonCode: "SQL_ERROR", error: err.message }));
     child.on("exit", () => finish({ status: "error", ...empty, reasonCode: "SQL_ERROR", error: stderr.trim() || "Proces zapytania zakończył się nieoczekiwanie" }));
-    child.send({ dbPath: deps.dbPath, sql, rowLimit: deps.rowLimit });
+    child.send({ dbPath: deps.dbPath, sql, rowLimit: deps.rowLimit, maxBytes: deps.maxResultBytes ?? MAX_RESULT_BYTES });
   });
 }
 

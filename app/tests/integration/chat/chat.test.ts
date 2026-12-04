@@ -318,6 +318,41 @@ describe("case chat (no model call)", () => {
     expect(getCaseDetail(reader, caseId)!.messages).toEqual(before);
   });
 
+  it("R2: a stored id is a duplicate (400) unless it is the last stored user message with the same text", async () => {
+    const { caseId } = createAssessedCase();
+    repo.appendMessages(caseId, [
+      { id: "u1", role: "user", parts: [{ type: "text", text: "pierwsze" }] },
+      { id: "a1", role: "assistant", parts: [{ type: "text", text: "odpowiedź" }] },
+      { id: "u2", role: "user", parts: [{ type: "text", text: "drugie" }] },
+    ]);
+    const before = getCaseDetail(reader, caseId)!.messages;
+    const t = depsFor("chat-dup-nonlast-unused");
+    const send = (m: unknown) => handleCaseChat(t.deps, caseId, { id: caseId, message: m });
+    expect((await send(userMessage("u1", "pierwsze"))).status).toBe(400); // not the last message
+    expect((await send(userMessage("a1", "odpowiedź"))).status).toBe(400); // stored assistant message
+    expect((await send(userMessage("u2", "inna treść"))).status).toBe(400); // last, but different content
+    expect(t.fetchCalls()).toBe(0);
+    expect(getCaseDetail(reader, caseId)!.messages).toEqual(before);
+  });
+
+  it("R2: regenerate (same id and text as the last stored user message) is a retry, not a 400, and is not stored twice", async () => {
+    const { caseId } = createAssessedCase();
+    repo.appendMessages(caseId, [{ id: "u1", role: "user", parts: [{ type: "text", text: "Jaki jest numer zamówienia?" }] }]);
+    // A fetch that throws: it proves the handler reached the model call without a recording or any cost.
+    let calls = 0;
+    const throwing = (() => {
+      calls++;
+      throw new Error("blocked in test");
+    }) as unknown as typeof fetch;
+    const deps: ChatDeps = { cfg: { uploadsDir: uploads }, repo, reader, kb, policies, models: createModels(cfg, { fetch: throwing }) };
+    const res = await handleCaseChat(deps, caseId, { id: caseId, message: userMessage("u1", "Jaki jest numer zamówienia?") });
+    expect(res.status).not.toBe(400);
+    await res.text();
+    for (let i = 0; i < 50 && calls < 1; i++) await new Promise((r) => setTimeout(r, 50));
+    expect(calls).toBeGreaterThanOrEqual(1);
+    expect(getCaseDetail(reader, caseId)!.messages.filter((m) => m.id === "u1")).toHaveLength(1);
+  });
+
   it("unknown case returns 404 and invalid body 400", async () => {
     const { caseId } = createAssessedCase();
     const t = depsFor("chat-invalid-unused");

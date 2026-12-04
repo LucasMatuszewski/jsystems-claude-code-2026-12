@@ -21,6 +21,7 @@ import type { CaseRepository, UIMessageLike } from "@/server/db/case-repository"
 import { getCaseDetail, type CaseDetail } from "@/server/db/read-queries";
 import { decodeDataUrl, ImageError, processImage, storePhoto } from "@/server/images/core";
 import type { Kb } from "@/server/kb/core";
+import { isRetryOfLastUserMessage } from "@/server/llm/retry";
 import { chatPrompt } from "@/server/llm/prompts/chat-case";
 import type { Models } from "@/server/llm/provider/core";
 import { createCaseTools } from "@/server/llm/tools/core";
@@ -99,7 +100,9 @@ export async function handleCaseChat(deps: ChatDeps, caseId: string, body: unkno
   if (!detail) return fail(404, "CASE_NOT_FOUND", "Nie znaleziono sprawy");
   if (detail.case.status === "closed") return fail(409, "CASE_CLOSED", "Sprawa jest już zamknięta");
 
-  if (detail.messages.some((m) => m.id === incoming.id)) return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
+  // regenerate() resends the last user message with its id: a retry. Any other stored id is a duplicate (T25 F4).
+  const isRetry = isRetryOfLastUserMessage(detail.messages, incoming);
+  if (!isRetry && detail.messages.some((m) => m.id === incoming.id)) return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
 
   // At most one image per message; any other file part is refused.
   const parts = incoming.parts as Part[];
@@ -108,8 +111,9 @@ export async function handleCaseChat(deps: ChatDeps, caseId: string, body: unkno
   if (files.length !== images.length) return fail(400, "UNSUPPORTED_ATTACHMENT", "Dozwolone są tylko zdjęcia");
   if (images.length > 1) return fail(400, "TOO_MANY_PHOTOS", "Dodaj najwyżej jedno zdjęcie w wiadomości");
 
-  let storedParts: Part[] = parts;
-  if (images.length === 1) {
+  // A retry reuses the stored message (its photo is already saved): nothing is processed or stored again.
+  let storedParts: Part[] = isRetry ? (detail.messages[detail.messages.length - 1]!.parts as Part[]) : parts;
+  if (!isRetry && images.length === 1) {
     const decoded = typeof images[0]!.url === "string" ? decodeDataUrl(images[0]!.url) : null;
     if (!decoded) return fail(400, "VALIDATION", "Nieprawidłowe zdjęcie");
     try {
@@ -161,7 +165,7 @@ export async function handleCaseChat(deps: ChatDeps, caseId: string, body: unkno
     return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
   }
 
-  deps.repo.appendMessages(caseId, [userMessage]);
+  if (!isRetry) deps.repo.appendMessages(caseId, [userMessage]);
 
   const modelMessages = await convertToModelMessages(inlinePhotos(validated, detail, path.resolve(deps.cfg.uploadsDir)), { tools });
 

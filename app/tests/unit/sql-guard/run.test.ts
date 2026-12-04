@@ -2,12 +2,12 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DatabaseSync, constants } from "node:sqlite";
 import { readOnlyAuthorizer } from "@/server/db/connections";
 import { createCaseRepository, type CaseRepository } from "@/server/db/case-repository";
-import { WORKER_SOURCE, runSqlGuard } from "@/server/sql-guard";
+import { MAX_CELL_CHARS, MAX_RESULT_BYTES, WORKER_SOURCE, childEnv, runSqlGuard } from "@/server/sql-guard";
 import { createTestDb } from "../../support/db-template";
 
 let tmp: ReturnType<typeof createTestDb>;
 let repo: CaseRepository;
-const deps = (over: Partial<{ rowLimit: number; timeoutMs: number }> = {}) => ({
+const deps = (over: Partial<{ rowLimit: number; timeoutMs: number; maxResultBytes: number }> = {}) => ({
   dbPath: tmp.path,
   rowLimit: 200,
   timeoutMs: 5000,
@@ -108,6 +108,72 @@ describe("sqlGuard.run: row limit", () => {
   it("exactly the limit is not truncated", async () => {
     const r = await runSqlGuard("SELECT * FROM orders LIMIT 200", ctx(), deps());
     expect(r).toMatchObject({ status: "ok", rowCount: 200, truncated: false });
+  });
+});
+
+describe("sqlGuard.run: byte cap (R3)", () => {
+  const payload = (r: { rows: unknown[] }) => JSON.stringify(r.rows).length;
+
+  it("a 100 MB text cell comes back cut to the cell cap, marked truncated, well under the byte cap", async () => {
+    const r = await runSqlGuard("SELECT printf('%.*c', 100000000, 'x') AS big", ctx(), deps());
+    expect(r).toMatchObject({ status: "ok", truncated: true, truncatedReason: "cell", rowCount: 1 });
+    const cell = r.rows[0]!.big as string;
+    expect(cell.length).toBe(MAX_CELL_CHARS + 1);
+    expect(cell.endsWith("…")).toBe(true);
+    expect(payload(r)).toBeLessThan(MAX_RESULT_BYTES);
+  });
+
+  it("stops at the total byte cap with truncatedReason 'bytes' and keeps only whole rows", async () => {
+    const wide = "SELECT printf('%.*c', 1900, 'x') AS a, printf('%.*c', 1900, 'y') AS b FROM orders";
+    const r = await runSqlGuard(wide, ctx(), deps());
+    expect(r).toMatchObject({ status: "ok", truncated: true, truncatedReason: "bytes" });
+    expect(r.rows.length).toBeGreaterThan(0);
+    expect(r.rows.length).toBeLessThan(200);
+    expect(r.rowCount).toBe(r.rows.length);
+    expect(payload(r)).toBeLessThanOrEqual(MAX_RESULT_BYTES);
+  });
+
+  it("the byte cap is configurable through deps", async () => {
+    const r = await runSqlGuard("SELECT id, name FROM products", ctx(), deps({ maxResultBytes: 300 }));
+    expect(r).toMatchObject({ status: "ok", truncated: true, truncatedReason: "bytes" });
+    expect(payload(r)).toBeLessThanOrEqual(300);
+  });
+
+  it("the row limit reports truncatedReason 'rows'", async () => {
+    const r = await runSqlGuard("SELECT * FROM orders", ctx(), deps());
+    expect(r).toMatchObject({ truncated: true, truncatedReason: "rows", rowCount: 200 });
+  });
+
+  it("a normal 200-row query is unchanged: not truncated, no reason", async () => {
+    const r = await runSqlGuard("SELECT id, status FROM orders LIMIT 200", ctx(), deps());
+    expect(r).toMatchObject({ status: "ok", truncated: false, rowCount: 200 });
+    expect(r.truncatedReason).toBeUndefined();
+    expect(r.rows[0]).toEqual({ id: expect.any(Number), status: expect.any(String) });
+  });
+});
+
+describe("sqlGuard.run: worker check 4 (M8)", () => {
+  it("a second statement hidden behind a bracketed identifier with a quote is MULTIPLE_STATEMENTS", async () => {
+    const r = await runSqlGuard("SELECT 1 AS [x'] ; SELECT 2 --']", ctx(), deps());
+    expect(r).toMatchObject({ status: "rejected", reasonCode: "MULTIPLE_STATEMENTS" });
+  });
+});
+
+describe("sqlGuard.run: child environment (M12)", () => {
+  it("copies process.env without NODE_OPTIONS and OPENROUTER_API_KEY", () => {
+    const env = childEnv({ PATH: "p", NODE_OPTIONS: "--inspect", OPENROUTER_API_KEY: "secret", OTHER: "1" });
+    expect(env).toEqual({ PATH: "p", OTHER: "1" });
+    expect("NODE_OPTIONS" in env).toBe(false);
+    expect("OPENROUTER_API_KEY" in env).toBe(false);
+  });
+
+  it("defaults to process.env and does not mutate it", () => {
+    process.env.NODE_OPTIONS_TEST_MARK = "1";
+    const before = process.env.OPENROUTER_API_KEY;
+    const env = childEnv();
+    expect(env.NODE_OPTIONS_TEST_MARK).toBe("1");
+    expect(process.env.OPENROUTER_API_KEY).toBe(before);
+    delete process.env.NODE_OPTIONS_TEST_MARK;
   });
 });
 

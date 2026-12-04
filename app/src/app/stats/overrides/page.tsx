@@ -101,6 +101,8 @@ export default async function OverrideStatsPage({
   const from = isDate(requestedFrom) ? requestedFrom : defaultFrom;
   const to = isDate(requestedTo) ? requestedTo : today;
   const validRange = from <= to;
+  const provided = requestedFrom !== undefined || requestedTo !== undefined || params.from !== undefined || params.to !== undefined;
+  const rangeInvalid = provided && !(isDate(requestedFrom) && isDate(requestedTo) && validRange);
   const effectiveFrom = validRange ? from : defaultFrom;
   const effectiveTo = validRange ? to : today;
   const stats = getOverrideStats(getReader(), { from: effectiveFrom, to: effectiveTo });
@@ -108,6 +110,9 @@ export default async function OverrideStatsPage({
   return (
     <div className="flex flex-col gap-6 rounded-[20px] bg-white p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
       <h1 className="text-[32px] font-bold text-brand-primary">Statystyki nadpisań</h1>
+      <p className="-mt-3 text-sm text-[#333333]">
+        Nadpisanie to sprawa, w której decyzja końcowa różni się od propozycji AI. Sprawy bez propozycji AI liczą się jako zamknięte, nie jako nadpisane.
+      </p>
 
       <form method="get" className="flex flex-wrap items-end gap-4 rounded-2xl bg-surface-light p-5">
         <label className="flex flex-col gap-2 text-sm font-medium text-[#333333]">
@@ -137,6 +142,12 @@ export default async function OverrideStatsPage({
           Pokaż
         </button>
       </form>
+
+      {rangeInvalid && (
+        <p role="alert" className="rounded-xl bg-surface-light p-4 text-sm font-medium text-brand-primary">
+          Nieprawidłowy zakres dat – pokazano bieżący miesiąc
+        </p>
+      )}
 
       <section aria-label="Podsumowanie" className="grid gap-4 md:grid-cols-3">
         <SummaryCard title="Zamknięte sprawy" value={stats.totals.closedCases} />
