@@ -46,3 +46,4 @@ app/eval/reports/
 # `/*` (not `/`) so that project-authored skills below can be re-included.
 .agents/skills/*
 !.agents/skills/write-implementation-plan/
+!.agents/skills/write-implementation-plan-opencode-luna/
