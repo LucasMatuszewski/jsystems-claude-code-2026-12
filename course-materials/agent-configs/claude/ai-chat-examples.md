@@ -1,6 +1,8 @@
-# Przykłady zespołu AI Chat
+# Subagenci w AI Chat: briefy i przykładowe definicje
 
-Te definicje pozostają nieaktywne. W module 2.3 przygotuj własne pliki `.claude/agents/be-developer.md`, `.claude/agents/fe-developer.md` i `.claude/agents/qa-engineer.md` na podstawie PRD, ADR i rzeczywistej struktury aplikacji. Porównaj je z przykładami w `agents/`. Nie kopiuj całej historycznej biblioteki do aktywnego katalogu.
+Rozmawiasz z głównym agentem (orkiestratorem), a on deleguje zadania doraźnym subagentom i nadaje im rolę w briefie: backend, frontend, QA. Gotowe pliki ról nie są do tego potrzebne. Własną definicję w `.claude/agents/` zapisz tylko dla pracy zlecanej wielokrotnie z tymi samymi instrukcjami, modelem lub narzędziami. W module 2.3 robimy to dla roli QA: przygotuj `.claude/agents/qa-engineer.md` na podstawie PRD, ADR i rzeczywistej struktury aplikacji, a potem porównaj go z przykładem w `agents/`.
+
+Pliki `be-developer`, `fe-developer` i `qa-engineer` w `agents/` są nieaktywnymi przykładami definicji, nie obowiązkowym zestawem. Nie kopiuj całej biblioteki do aktywnego katalogu. Subagenci a eksperymentalne Agent Teams (wspólna lista zadań, wiadomości między członkami zespołu): [dokumentacja](https://code.claude.com/docs/en/agent-teams).
 
 Wersja sprawdzona: Claude Code 2.1.302, 18.10.2026. Narzędzie delegowania nazywa się `Agent`; `Task` jest starszą nazwą i aliasem. Definicja zawiera frontmatter `name`, `description`, opcjonalnie `tools`, `model`, `permissionMode` i `memory`. `/agents` w bieżącej wersji wskazuje edycję plików; starszy kreator nie jest uniwersalną instrukcją. Pamięć `project` jest opcjonalna i wymaga kontroli zawartości przed commitem.
 

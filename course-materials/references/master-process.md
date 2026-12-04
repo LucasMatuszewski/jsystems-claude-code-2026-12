@@ -69,7 +69,7 @@
   kroki, macierz zależności między zadaniami i agentami, by mogli pracować
   częściowo równolegle bez wzajemnego przerywania. Commity po każdej fazie.
   Opcjonalnie: workflow script orkiestrujący subagentów.
-- **Czym:** prompt `course-materials/Prompt examples/Plan-SubAgents-matrix-dependency-map.md` (punkt odniesienia dla planu) oraz role `be-developer`, `fe-developer`, `qa-engineer` z Modułu 2.3. Domyślnie rozdziel pliki lub foldery w jednym checkout i zapisz zależności. Worktree to wyjątek dla koniecznych równoległych zmian tych samych plików w osobnych checkoutach: uzgodnij kontrakty, scalaj wyniki kolejno, rozwiąż konflikty i uruchom testy. Zapis Git (gałąź, indeks, staging i commit) wykonuje wyłącznie koordynator. W AGENTS.md zapisz zakaz domyślnego tworzenia worktree: instalacje zależności zużywają dysk i CPU, a sprzątanie bywa pomijane. Przed pokazem sprawdź na VM, czy skrypt orkiestrujący działa.
+- **Czym:** prompt `course-materials/Prompt examples/Plan-SubAgents-matrix-dependency-map.md` (punkt odniesienia dla planu) oraz doraźni subagenci z rolą w briefie (backend, frontend, QA) z Modułu 2.3. Domyślnie rozdziel pliki lub foldery w jednym checkout i zapisz zależności. Worktree to wyjątek dla koniecznych równoległych zmian tych samych plików w osobnych checkoutach: uzgodnij kontrakty, scalaj wyniki kolejno, rozwiąż konflikty i uruchom testy. Zapis Git (gałąź, indeks, staging i commit) wykonuje wyłącznie koordynator. W AGENTS.md zapisz zakaz domyślnego tworzenia worktree: instalacje zależności zużywają dysk i CPU, a sprzątanie bywa pomijane. Przed pokazem sprawdź na VM, czy skrypt orkiestrujący działa.
 - **Etap:** Po PRD i ADR: Task Plan Matrix, podział plików, zależności i ewentualny worktree.
 - **Ukończenie:** dokument planu z fazami, macierzą zależności i briefami per
   agent (tylko wymagany kontekst, bez balastu); każdy agent wie, co robi, bez
@@ -82,8 +82,8 @@
   (MCP lub CLI) / Chrome DevTools; weryfikacja screenshotów vs mockupy i Design
   Guidelines. **LLM testowany na żywo** — żadnych mocków części AI. Tabela:
   Unit = wszystkie zależności mockowane (be/fe-dev); Integration = tylko
-  zewn. LLM API mockowany; E2E = **NIC** nie mockowane (qa-engineer).
-- **Czym:** agent `qa-engineer` (Moduł 2.3); Playwright MCP z kroku 3; skille
+  zewn. LLM API mockowany; E2E = **NIC** nie mockowane (zadanie QA).
+- **Czym:** subagent QA, doraźny lub z definicją `qa-engineer` (Moduł 2.3); Playwright MCP z kroku 3; skille
   `java-junit`/`java-springboot` dla Java devs; Context7 dla aktualnych API.
 - **Etap:** Po zatwierdzeniu planu: TDD z sub-agentami, testowanie i jakość, Playwright MCP w testach, code review.
 - **Ukończenie:** `npm test` / odpowiednik zielone; test E2E po prawdziwym
@@ -95,7 +95,7 @@
 - **Co robimy:** diagnoza usterek wykrytych w testach i w testach manualnych
   agenta. Analiza logów, iteracyjne poprawki, code review z agentem (security,
   jakość). Human review jako ostateczna instancja.
-- **Czym:** `qa-engineer` (code review); Chrome DevTools MCP dla inspekcji;
+- **Czym:** subagent QA (code review); Chrome DevTools MCP dla inspekcji;
   Context7 dla bieżących API; `AGENTS.md` reguły weryfikacji przed commitem.
 - **Etap:** Po wykryciu błędu: ograniczenia AI i human review.
 - **Ukończenie:** wszystkie błędy z pętli TDD zamknięte; lint + build + test
