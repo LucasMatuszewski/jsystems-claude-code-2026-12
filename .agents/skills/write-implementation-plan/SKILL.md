@@ -1,6 +1,6 @@
 ---
 name: write-implementation-plan
-description: Create a reviewable, execution-ready implementation plan from an agreed PRD and ADRs - every decision closed first and fixed in the source docs, an authoritative task dependency matrix (outcome, links, prerequisites, owner/model, editable files, verification, status), TDD per task, recorded-real integration mocks, real-endpoint eval/E2E/manual QA, critical path, hotspots, rollback and Definition of Done - with agent delegation either to the host tool's built-in subagents only, or also to external headless CLI agents (claude -p, codex exec, opencode run, copilot -p). Use whenever the user asks for an implementation plan, execution plan, task or work breakdown, dependency matrix, agent orchestration or delegation plan, or says "plan before we implement", "split this into tasks for agents" or "prepare the plan for a new session", even without the word "plan". Not for writing the PRD or ADRs themselves.
+description: Use when a PRD and ADRs exist and the user wants to plan the implementation before coding starts - for example "plan the implementation", "split this into tasks for agents", "prepare a plan for a new session", "which agent does what and in which order", "orchestrate subagents or codex/claude/opencode CLI agents for this", or a request for an execution plan, work breakdown or dependency matrix. Not for writing the PRD or ADRs, and not for a short todo list for one small change.
 ---
 
 # Write Implementation Plan
