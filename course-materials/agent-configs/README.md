@@ -7,7 +7,7 @@ Each folder has the shape of that tool's own config folder.
 | Folder | What it holds | Where it goes |
 |---|---|---|
 | `codex/` | `config.toml`, `permissions.toml`, `PERMISSIONS.md`, curated `rules/` and inactive comparison in `examples/`, provider profiles `<name>.config.toml` for Ollama, OpenRouter and Z.ai with `models.zai.json`, sub-agents in `agents/` | `~/.codex/` for the config and the profiles; `.codex/agents/` in your project for the sub-agents |
-| `claude/` | `settings.json` (and a commented `settings.jsonc`), `CLAUDE.md`, `statusline.sh`, sub-agents in `agents/`, `mcp-jetbrains.json` (JetBrains MCP server for a default Windows install of IntelliJ IDEA 2025.3.3; set the path of your own IDE) | `~/.claude/` for settings, `CLAUDE.md` and the status line; `.claude/agents/` in your project for the sub-agents |
+| `claude/` | `settings.json` (and a commented `settings.jsonc`), `CLAUDE.md`, `statusline.sh`, sub-agents in `agents/`, `mcp-jetbrains.json` (JetBrains MCP server for a default Windows install of IntelliJ IDEA 2025.3.3; set the path of your own IDE), `windows-tui-editor/` (Ctrl+G fix for terminal editors such as micro on native Windows, with `AGENTS.md` for agent-driven setup) | `~/.claude/` for settings, `CLAUDE.md` and the status line; `~/.claude/bin/` for `tui-edit.cmd` (see its README); `.claude/agents/` in your project for the sub-agents |
 | `copilot/` | start scripts with allowed and denied tools, a custom agent in `agents/` | run the script from the repository root; `.github/agents/` in your project for the agent |
 | `jetbrains-ai-assistant/` | `.aiassistant/rules/pom-security.md`, a project rule for `pom.xml` files, see its README | copy `.aiassistant/` to your repository root |
 | `microsoft-365-copilot/` | the Repository Checker agent from Microsoft 365 Copilot Agent Builder: package ZIP, unpacked definition and two skills, one with a Python script | recreate it in Agent Builder; copy the skills to `.github/skills/` for GitHub Copilot |
@@ -30,7 +30,7 @@ The browser on your own computer cannot hand the login back to a VM, so log in w
 
 ### A course account next to your company account
 
-Give each account its own config directory so logins, settings and history stay apart: `CODEX_HOME` for Codex (functions in [codex/separate-course-account/README.md](codex/separate-course-account/README.md)) and [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/authentication) for Claude Code, for example in PowerShell:
+Give each account its own config directory so logins, settings and history stay apart: `CODEX_HOME` for Codex (functions in [codex/separate-course-account/README.md](codex/separate-course-account/README.md)) and [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/authentication) for Claude Code. Full Claude Code guide with a `claude-course.cmd` wrapper that needs no environment variable or PATH changes, login checks and what stays shared: [claude/separate-course-account/README.md](claude/separate-course-account/README.md). Short PowerShell version:
 
 ```powershell
 function claude-course { $prev = $env:CLAUDE_CONFIG_DIR; try { $env:CLAUDE_CONFIG_DIR = "$HOME\.claude-course"; claude @args } finally { $env:CLAUDE_CONFIG_DIR = $prev } }
