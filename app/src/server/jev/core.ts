@@ -354,6 +354,11 @@ export async function askJev(
       if (a.type === "choice") {
         const sum = Object.values(a.probabilities).reduce((s, p) => s + p, 0);
         if (Math.abs(sum - 1) > 0.01) throw new JevError("JEV_SCHEMA", `Prawdopodobieństwa ${key} nie sumują się do 1`);
+        // An unknown option would be "confident" yet match no routing rule (PR #2 review).
+        const options = Object.keys(JEV_QUESTIONS[key].criteria);
+        if (!options.includes(a.choice) || Object.keys(a.probabilities).some((k) => !options.includes(k))) {
+          throw new JevError("JEV_SCHEMA", `Nieznana opcja w odpowiedzi na pytanie ${key}`);
+        }
         answers.push({ key, type: "choice", choice: a.choice, probabilities: a.probabilities, confidence: a.confidence });
       } else if (a.type === "noul") {
         answers.push({ key, type: "noul", noul: a.noul });

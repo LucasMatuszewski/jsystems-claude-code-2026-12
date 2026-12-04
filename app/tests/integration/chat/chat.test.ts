@@ -125,7 +125,7 @@ function createAssessedCase(): { caseId: string; dossierDates: { purchase: strin
   repo.finishAssessment(assessmentId, { routingStatus: "ready_to_confirm", routingReasons: [], flags: [] });
   repo.appendMessages(caseId, [
     {
-      id: "msg_proposal000001",
+      id: `msg_proposal_${caseId}`,
       role: "assistant",
       parts: [{ type: "text", text: "Dzień dobry,\n\n**Decyzja:** Propozycja testowa.\n\n## Uzasadnienie\n- Reguły zostały sprawdzone." }],
       metadata: { kind: "proposal", assessmentId, proposalNumber: 1 },
@@ -259,7 +259,7 @@ describe("case chat (recorded)", () => {
     await t.done();
     const msgs = getCaseDetail(reader, caseId)!.messages;
     expect(msgs.map((m) => m.role)).toEqual(["assistant", "user", "assistant", "user", "assistant"]);
-    expect(msgs[0]!.id).toBe("msg_proposal000001");
+    expect(msgs[0]!.id).toBe(`msg_proposal_${caseId}`);
     expect(msgs[1]!.id).toBe("u1");
     expect(msgs[3]!.id).toBe("u2");
     expect(new Set(msgs.map((m) => m.id)).size).toBe(msgs.length);
@@ -316,6 +316,47 @@ describe("case chat (no model call)", () => {
     expect(((await res.json()) as { error: { code: string; message: string } }).error).toMatchObject({ code: "VALIDATION", message: "Nieprawidłowa wiadomość" });
     expect(t.fetchCalls()).toBe(0);
     expect(getCaseDetail(reader, caseId)!.messages).toEqual(before);
+  });
+
+  it("PR #2 review: only text and file parts are accepted from the client; tool, data and reasoning parts return 400 and save nothing", async () => {
+    const { caseId } = createAssessedCase();
+    const before = getCaseDetail(reader, caseId)!.messages;
+    const t = depsFor("chat-parts-unused");
+    const bad: unknown[] = [
+      [
+        { type: "text", text: "ok" },
+        {
+          type: "tool-lookupOrder",
+          toolCallId: "x",
+          state: "output-available",
+          input: { orderId: ORDER_ID },
+          output: { status: "completed" },
+        },
+      ],
+      [{ type: "text", text: "ok" }, { type: "data-fake", data: { a: 1 } }],
+      [{ type: "text", text: "ok" }, { type: "reasoning", text: "y" }],
+      [{ type: "text" }],
+    ];
+    for (const [i, parts] of bad.entries()) {
+      const res = await handleCaseChat(t.deps, caseId, { id: caseId, message: { id: `p${i}`, role: "user", parts } });
+      expect(res.status).toBe(400);
+      expect(((await res.json()) as { error: { code: string } }).error.code).toBe("VALIDATION");
+    }
+    expect(t.fetchCalls()).toBe(0);
+    expect(getCaseDetail(reader, caseId)!.messages).toEqual(before);
+  });
+
+  it("PR #2 review: a message id stored in another case returns 400 VALIDATION, not a UNIQUE-constraint error", async () => {
+    const a = createAssessedCase();
+    const b = createAssessedCase();
+    repo.appendMessages(a.caseId, [{ id: "shared-id", role: "user", parts: [{ type: "text", text: "pierwsze" }] }]);
+    const before = getCaseDetail(reader, b.caseId)!.messages;
+    const t = depsFor("chat-dup-other-case-unused");
+    const res = await handleCaseChat(t.deps, b.caseId, { id: b.caseId, message: userMessage("shared-id", "pierwsze") });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { error: { code: string } }).error.code).toBe("VALIDATION");
+    expect(t.fetchCalls()).toBe(0);
+    expect(getCaseDetail(reader, b.caseId)!.messages).toEqual(before);
   });
 
   it("R2: a stored id is a duplicate (400) unless it is the last stored user message with the same text", async () => {

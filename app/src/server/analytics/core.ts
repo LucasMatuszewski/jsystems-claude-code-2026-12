@@ -17,7 +17,7 @@ import type { CaseRepository, UIMessageLike } from "@/server/db/case-repository"
 import { analyticsPrompt } from "@/server/llm/prompts/analytics-agent";
 import type { Models } from "@/server/llm/provider/core";
 import { isRetryOfLastUserMessage } from "@/server/llm/retry";
-import { loadAnalyticsMessages } from "./history";
+import { analyticsMessageIdTaken, loadAnalyticsMessages } from "./history";
 import { createAnalyticsTools } from "./tool";
 
 export type AnalyticsDeps = {
@@ -55,7 +55,9 @@ export async function handleAnalyticsChat(deps: AnalyticsDeps, body: unknown): P
   const history = loadAnalyticsMessages(deps.reader, sessionId);
   // regenerate() resends the last user message with its id: a retry. Any other stored id is a duplicate (T25 F4).
   const isRetry = isRetryOfLastUserMessage(history, incoming);
-  if (!isRetry && history.some((m) => m.id === incoming.id)) return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
+  if (!isRetry && (history.some((m) => m.id === incoming.id) || analyticsMessageIdTaken(deps.reader, incoming.id))) {
+    return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
+  }
 
   const userMessage: UIMessageLike = {
     id: incoming.id,

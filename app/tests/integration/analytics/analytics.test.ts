@@ -232,6 +232,16 @@ describe("analytics chat (no model call)", () => {
     expect(reader.prepare("SELECT COUNT(*) AS n FROM analytics_messages").get()).toEqual({ n: 0 });
   });
 
+  it("PR #2 review: a message id stored in another session returns 400 VALIDATION, not a UNIQUE-constraint error", async () => {
+    const t = depsFor("analytics-dup-other-session-unused");
+    repo.appendAnalyticsMessages("s-other-a", [{ id: "shared-id", role: "user", parts: [{ type: "text", text: "pierwsze" }] }]);
+    const res = await handleAnalyticsChat(t.deps, { id: "s-other-b", message: userMessage("shared-id", "pierwsze") });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { error: { code: string } }).error.code).toBe("VALIDATION");
+    expect(t.fetchCalls()).toBe(0);
+    expect(reader.prepare("SELECT COUNT(*) AS n FROM analytics_messages WHERE session_id = 's-other-b'").get()).toEqual({ n: 0 });
+  });
+
   it("R2: a stored message id is a duplicate (400) unless it is the last stored user message with the same text", async () => {
     const t = depsFor("analytics-dup-unused");
     repo.appendAnalyticsMessages("s-dup", [

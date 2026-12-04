@@ -30,6 +30,11 @@ export type OrderWithItems = {
   items: { productId: number; name: string; category: string; supplier: string; quantity: number; unitPrice: number }[];
 };
 
+/** Message ids are the table's primary key, so an id stored for any case is taken (PR #2 review). */
+export function chatMessageIdTaken(db: DatabaseSync, id: string): boolean {
+  return db.prepare("SELECT 1 FROM chat_messages WHERE id = ?").get(id) !== undefined;
+}
+
 export function getOrderWithItems(db: DatabaseSync, orderId: number): OrderWithItems | null {
   const order = db.prepare("SELECT id, customer_id, order_date, status FROM orders WHERE id = ?").get(orderId) as
     | { id: number; customer_id: number; order_date: string; status: string }

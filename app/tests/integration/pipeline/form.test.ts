@@ -3,7 +3,7 @@ import { openReader } from "@/server/db/connections";
 import { getCaseDetail } from "@/server/db/read-queries";
 import { createPipelineDeps } from "@/server/pipeline/deps";
 import { createCaseWithPhoto, parseCaseForm } from "@/server/pipeline/create-case";
-import { BUSINESS_DATE, makeForm, setupEnv, validFields } from "./support";
+import { BUSINESS_DATE, ORDER_DATE, makeForm, setupEnv, validFields } from "./support";
 
 let env: ReturnType<typeof setupEnv>;
 let reader: ReturnType<typeof openReader>;
@@ -55,6 +55,14 @@ describe("parseCaseForm", () => {
     const e = expectFail(await parseCaseForm(makeForm(validFields({ purchaseDate: "2026-07-02" })), BUSINESS_DATE, reader));
     expect(e.status).toBe(400);
     expect(fieldMsg(e, "purchaseDate")).toContain("późniejsza niż data biznesowa");
+  });
+
+  it("PR #2 review: rejects an order placed after the business date with a field error on orderId", async () => {
+    // AC-57 allows an earlier BUSINESS_DATE; the rules stage would otherwise throw on every retry.
+    const dayBefore = new Date(Date.parse(`${ORDER_DATE}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+    const e = expectFail(await parseCaseForm(makeForm(validFields({ purchaseDate: dayBefore })), dayBefore, reader));
+    expect(e.status).toBe(400);
+    expect(fieldMsg(e, "orderId")).toBe("Zamówienie jest późniejsze niż data biznesowa");
   });
 
   it("rejects an unknown order", async () => {

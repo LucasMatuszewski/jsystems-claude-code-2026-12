@@ -18,7 +18,7 @@ import type { CaseType } from "@/lib/schemas";
 import type { AppConfig } from "@/server/config/parse";
 import { uuidv7 } from "@/server/db/ids";
 import type { CaseRepository, UIMessageLike } from "@/server/db/case-repository";
-import { getCaseDetail, type CaseDetail } from "@/server/db/read-queries";
+import { chatMessageIdTaken, getCaseDetail, type CaseDetail } from "@/server/db/read-queries";
 import { decodeDataUrl, ImageError, processImage, storePhoto } from "@/server/images/core";
 import type { Kb } from "@/server/kb/core";
 import { isRetryOfLastUserMessage } from "@/server/llm/retry";
@@ -41,7 +41,16 @@ const BodySchema = z.object({
   message: z.object({
     id: z.string().min(1).max(200),
     role: z.literal("user"),
-    parts: z.array(z.looseObject({ type: z.string() })).min(1).max(20),
+    // Only text and file parts: tool, data and reasoning parts must never come from the client (PR #2 review).
+    parts: z
+      .array(
+        z.discriminatedUnion("type", [
+          z.object({ type: z.literal("text"), text: z.string() }),
+          z.object({ type: z.literal("file"), mediaType: z.string(), url: z.string(), filename: z.string().optional() }),
+        ]),
+      )
+      .min(1)
+      .max(20),
     metadata: z.unknown().optional(),
   }),
 });
@@ -102,7 +111,9 @@ export async function handleCaseChat(deps: ChatDeps, caseId: string, body: unkno
 
   // regenerate() resends the last user message with its id: a retry. Any other stored id is a duplicate (T25 F4).
   const isRetry = isRetryOfLastUserMessage(detail.messages, incoming);
-  if (!isRetry && detail.messages.some((m) => m.id === incoming.id)) return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
+  if (!isRetry && (detail.messages.some((m) => m.id === incoming.id) || chatMessageIdTaken(deps.reader, incoming.id))) {
+    return fail(400, "VALIDATION", "Nieprawidłowa wiadomość");
+  }
 
   // At most one image per message; any other file part is refused.
   const parts = incoming.parts as Part[];

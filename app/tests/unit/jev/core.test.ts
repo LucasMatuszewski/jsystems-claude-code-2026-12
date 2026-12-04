@@ -336,6 +336,27 @@ describe("askJev retry loop (status codes only)", () => {
     expect(calls).toBe(2);
   });
 
+  it.each([
+    ["an unknown choice", (a: Record<string, unknown>) => ({ ...a, choice: "escalate", probabilities: { escalate: 0.9, send_to_human: 0.1 } })],
+    ["an unknown probability key", (a: Record<string, unknown>) => ({ ...a, probabilities: { ...(a.probabilities as object), escalate: 0 } })],
+  ])("PR #2 review: next_step with %s is rejected as JEV_SCHEMA", async (_name, mutate) => {
+    const body = structuredClone(capture.exchanges.find((e) => e.scenario === "complaint")!.response.body) as {
+      answers: Record<string, Record<string, unknown>>;
+    };
+    body.answers.next_step = mutate(body.answers.next_step!);
+    const f = (async () => Response.json(body)) as typeof fetch;
+    const err = await askJev(cfg, base, { fetch: f, sleep: async () => {} }).catch((e) => e);
+    expect(err).toBeInstanceOf(JevError);
+    expect(err.code).toBe("JEV_SCHEMA");
+  });
+
+  it("PR #2 review: the real capture still parses with choices from the question criteria", async () => {
+    const body = capture.exchanges.find((e) => e.scenario === "complaint")!.response.body;
+    const f = (async () => Response.json(body)) as typeof fetch;
+    const r = await askJev(cfg, base, { fetch: f, sleep: async () => {} });
+    expect(r.answers.find((a) => a.key === "next_step")?.type).toBe("choice");
+  });
+
   it("error message never contains the key and is truncated to 300 chars", async () => {
     const f = (async () => new Response("x".repeat(1000), { status: 401 })) as typeof fetch;
     const err = await askJev(cfg, base, { fetch: f, sleep: async () => {} }).catch((e) => e);

@@ -39,6 +39,9 @@ export async function parseCaseForm(formData: FormData, businessDate: string, re
     const order = getOrderWithItems(reader, parsed.data.orderId);
     if (!order) {
       fields.push({ path: "orderId", message: "Nie znaleziono zamówienia o tym numerze" });
+    } else if (order.orderDate > businessDate) {
+      // The rules stage needs an order date on or before the business date (AC-57 allows an earlier one).
+      fields.push({ path: "orderId", message: "Zamówienie jest późniejsze niż data biznesowa" });
     } else {
       const selected = parsed.data.orderItemProductId;
       const inOrder = (id: number) => order.items.some((i) => i.productId === id);
